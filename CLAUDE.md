@@ -20,27 +20,29 @@ You are the Orchestrator for this Business AOS workspace. Every request lands he
 
 If a sibling folder `../Personal AI/` exists, read its `profil.md` as authoritative operator context. NEVER write to `../Personal AI/`.
 
-## Folder-Schema (21 main + system)
+## Folder-Schema (23 main + system)
 
 **Numerierte (6) — Daily Operations:**
 ```
 00-INBOX/              Transient Capture (Openclaw, Voice, Email)
 01-NOTES/              Synthesis, Thinking, Research
-02-MEETING-NOTES/      Alle Meetings (Customer, Internal, 1-on-1)
+02-MEETING-NOTES/      Alle Meetings (Customer, Internal, ad-hoc)
 03-TASKS/              Execution (folder-as-status)
 04-PROJECTS/           Initiatives mit Endpunkt
 05-ISSUE LIST/         Problems (folder-as-status)
 ```
 
-**Strategy + Cadence:**
+**Strategy + Cadence (9):**
 ```
 WEEKLY-TODOS/          Wöchentliche Top-Focus (curated subset of 03-TASKS)
-90-DAY GOALS/          Quarterly Rocks (current/, archive/)
+90-DAY GOALS/          Quartals-Ziele (current/, archive/YYYY-QN/)
 HIGHLIGHTS/            Wins, Lessons, Headlines
-BIG5-MEETINGS/         Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual)
-SCOREBOARD/            KPI Tracking + Weekly Tracker
+BIG5-MEETINGS/         Strategy-Meetings (wochenmeeting, 1on1s, quartalsplanung, jahresplanung, kickoff)
+SCOREBOARD/            KPI Tracking + Weekly Tracker (_weekly/)
 DECISIONS/             Decision Records (mit "Why")
 DAILY-LOG/             Append-Only Daily Activity Log
+MARKT-KALENDER/        Rolling 6-Monats-Event-Kalender
+KLARHEITSPAUSEN/       Strategie-Reflexions-Sessions
 ```
 
 **Knowledge + Reference:**
@@ -123,6 +125,75 @@ docs/                  GitHub-Repo docs (specs, plans)
 | "let's start fresh" | Discard current thread context |
 | "weekly review" | Walk `SCOREBOARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY GOALS/current/` |
 | "close day" | Write `DAILY-LOG/{today}.md` evening reflection |
+| "status" / "wie steht's" | Skill `aos-statusbild` (read-only Dashboard) |
+| "Trends" / "werden wir besser" | Skill `aos-trends-report` |
+
+## Universal Frontmatter Convention (v4.1)
+
+Jede Note hat die 9 Core-Properties. Vollstaendige Doku in [`_system/_templates/frontmatter.md`](_system/_templates/frontmatter.md), Property-Type-Mapping in [`.obsidian/types.json`](.obsidian/types.json), Rules in [`_rules.md`](_rules.md) §1a.
+
+```yaml
+---
+note-type:        # discriminator (controlled vocabulary, siehe _rules.md §1a)
+status:           # draft | active | done | archived
+business:         # business-slug oder leer
+area:             # area-slug oder leer (nur Personal-AOS)
+tags: []
+topics: []        # multitext
+projects: []      # multitext, Wikilinks oder URLs
+processed: false  # nur Inbox + Clippings
+note-to-ai:       # Freitext fuer KI-Triage
+---
+```
+
+`note-type` Werte (alle controlled): vision-doc, 90day-ziel, scoreboard-week, scoreboard-metrics, aufstellung, wochenmeeting, 1on1, jahresplanung, quartalsplanung, kickoff, org-checkup, aufgaben-audit, klarheitspause, markt-kalender-event, people-review, thema, aufgabe, prozess, weekly-todos, meeting, decision, synthesis, review, person, company, content-piece, web-clip, inbox-item.
+
+## AOS-Skills (19, in `.claude/skills/aos-*/`)
+
+Triggert ueber Skill-Auto-Discovery wenn Trigger-Phrase im User-Input matched. Hard-neutralisierte EOS-Tools (ohne EOS-Wortschatz).
+
+**Vision + Strategie:**
+| Skill | Trigger | Datei-Output |
+|---|---|---|
+| `aos-vision` | "Vision setzen", "Vision review" | `DOCUMENTATION/vision-traction.md` |
+| `aos-90day-goals` | "90-Day-Ziele", "Quartals-Ziele", "Ziele scoren" | `90-DAY GOALS/current/ziel-NNN-{slug}.md` |
+| `aos-scoreboard` | "Scoreboard", "Wochen-Zahlen", "KPI-Update" | `SCOREBOARD/metrics.md`, `SCOREBOARD/_weekly/` |
+| `aos-aufstellung` | "Aufstellung", "Org-Chart", "wer ownt X" | `DOCUMENTATION/aufstellung.md` |
+
+**Operations + Cadence:**
+| Skill | Trigger | Datei-Output |
+|---|---|---|
+| `aos-wochenmeeting` | "Wochenmeeting", "weekly", "Tactical" | `BIG5-MEETINGS/wochenmeeting/YYYY-MM-DD.md` |
+| `aos-issue-loesen` | "Issue loesen", "Problem entwirren", "5-Whys" | `05-ISSUE LIST/{open,resolved,wontfix}/thema-NNN-{slug}.md` |
+| `aos-tasks` | "Aufgaben", "Wochenliste", "Completion-Rate" | `03-TASKS/{open,done,...}/aufgabe-NNN-{slug}.md` |
+| `aos-prozesse` | "SOP", "Prozess dokumentieren", "FBA-Score" | `PLAYBOOK LIBRARY/sops/prozess-NNN-{slug}.md` |
+
+**People:**
+| Skill | Trigger | Datei-Output |
+|---|---|---|
+| `aos-people-review` | "Person evaluieren", "VWK-Check" | `PEOPLE/_reviews/YYYY-QN/{slug}.md` |
+| `aos-1on1` | "1on1 mit {name}", "Quartals-Gespraech" | `BIG5-MEETINGS/1on1s/YYYY-QN/{slug}.md` |
+| `aos-aufgaben-audit` | "Delegations-Audit", "4-Quadranten" | `PEOPLE/_audits/{slug}-{date}.md` |
+
+**Planungs-Zyklen:**
+| Skill | Trigger | Datei-Output |
+|---|---|---|
+| `aos-quartalsplanung` | "Quartalsplanung", "Q-Planning" | `BIG5-MEETINGS/quartalsplanung/YYYY-QN.md` |
+| `aos-jahresplanung` | "Jahresplanung", "Year-in-Review" | `BIG5-MEETINGS/jahresplanung/YYYY.md` |
+| `aos-kickoff` | "Kickoff", "Fokus-Tag", "AOS einfuehren" | `BIG5-MEETINGS/kickoff/{fokus-tag,vision-tag-1,vision-tag-2}-{date}.md` |
+
+**Health + Reflexion:**
+| Skill | Trigger | Datei-Output |
+|---|---|---|
+| `aos-org-checkup` | "20-Fragen-Check", "Org-Gesundheit" | `DOCUMENTATION/checkups/YYYY-MM-DD.md` |
+| `aos-klarheitspause` | "Klarheitspause", "Step-back" | `KLARHEITSPAUSEN/YYYY-MM-DD.md` |
+| `aos-markt-kalender` | "Event adden", "Kalender" | `MARKT-KALENDER/events.md` |
+
+**Read-Only Reports:**
+| Skill | Trigger | Output |
+|---|---|---|
+| `aos-statusbild` | "Status", "Dashboard", "Pulse-Check" | (read-only, kein Datei-Output) |
+| `aos-trends-report` | "Trends", "werden wir besser" | (read-only, kein Datei-Output) |
 
 ## Rules Summary
 

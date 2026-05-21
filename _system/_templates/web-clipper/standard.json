@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Standard",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title}}",
+  "path": "00-INBOX",
+  "noteContentFormat": "## Summary\n{{\"Fasse den Kerninhalt in 3 praegnanten Saetzen zusammen. Was ist der Hauptpunkt, was die wichtigste Erkenntnis?\"}}\n\n## Transcript (YouTube, falls Panel offen)\n\n{{selectorHtml:ytd-transcript-segment-list-renderer}}\n\n## Highlights\n{{highlights}}\n\n## Eigene Notizen\n\n\n## Content\n{{content}}",
+  "properties": [
+    {"name": "note-type", "value": "web-clip", "type": "text"},
+    {"name": "status", "value": "active", "type": "text"},
+    {"name": "clipping-type", "value": "article", "type": "text"},
+    {"name": "note-to-ai", "value": "", "type": "text"},
+    {"name": "source", "value": "{{url}}", "type": "text"},
+    {"name": "title", "value": "{{title}}", "type": "text"},
+    {"name": "author", "value": "{{author}}", "type": "text"},
+    {"name": "published", "value": "{{published}}", "type": "date"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "business", "value": "{{\"Match this clipping to ONE business slug based on page content + note-to-ai field. Options: umsatzai, geraldeder, dealmakingclub, skalierer, edervest, cleverclemens, finanzinger, techtable. Return ONLY the slug, or empty if generic.\"}}", "type": "text"},
+    {"name": "area", "value": "{{\"If personal context (not business), match to ONE area: health, family, finance, learning, leisure, network, environment, spirituality. Return slug only, or empty if business or unclear.\"}}", "type": "text"},
+    {"name": "tags", "value": "[\"web-clip\"]", "type": "multitext"},
+    {"name": "topics", "value": "[]", "type": "multitext"},
+    {"name": "projects", "value": "[]", "type": "multitext"},
+    {"name": "processed", "value": "false", "type": "checkbox"}
+  ],
+  "triggers": []
+}

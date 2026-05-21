@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Product",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} {{title}}",
+  "path": "00-INBOX",
+  "noteContentFormat": "## Snapshot\n\n- Name: {{title}}\n- Brand: {{schema:@Product.brand.name}}\n- Price: {{schema:@Product.offers.price}} {{schema:@Product.offers.priceCurrency}}\n- Availability: {{schema:@Product.offers.availability}}\n- Rating: {{schema:@Product.aggregateRating.ratingValue}} / {{schema:@Product.aggregateRating.bestRating}} ({{schema:@Product.aggregateRating.reviewCount}} reviews)\n- URL: {{url}}\n- Image: ![product]({{schema:@Product.image}})\n\n## Specs\n{{description}}\n\n## Why I'm tracking this\n\n\n## Price History\n\n- {{date|date:\"YYYY-MM-DD\"}}: {{schema:@Product.offers.price}} {{schema:@Product.offers.priceCurrency}}\n\n## Decision Note\n\n\n## Page Dump\n{{content}}",
+  "properties": [
+    {"name": "note-type", "value": "web-clip", "type": "text"},
+    {"name": "status", "value": "active", "type": "text"},
+    {"name": "clipping-type", "value": "product", "type": "text"},
+    {"name": "note-to-ai", "value": "", "type": "text"},
+    {"name": "source", "value": "{{url}}", "type": "text"},
+    {"name": "title", "value": "{{title}}", "type": "text"},
+    {"name": "brand", "value": "{{schema:@Product.brand.name}}", "type": "text"},
+    {"name": "price", "value": "{{schema:@Product.offers.price}}", "type": "number"},
+    {"name": "currency", "value": "{{schema:@Product.offers.priceCurrency}}", "type": "text"},
+    {"name": "availability", "value": "{{schema:@Product.offers.availability}}", "type": "text"},
+    {"name": "vendor", "value": "{{domain}}", "type": "text"},
+    {"name": "image_url", "value": "{{schema:@Product.image}}", "type": "text"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "business", "value": "{{\"Match to ONE business slug based on note-to-ai + product context: umsatzai, geraldeder, dealmakingclub, skalierer, edervest, cleverclemens, finanzinger, techtable. Return slug or empty if personal.\"}}", "type": "text"},
+    {"name": "area", "value": "{{\"If personal product (not for a business), match to ONE area: health, family, finance, learning, leisure, network, environment, spirituality. Return slug or empty.\"}}", "type": "text"},
+    {"name": "intent", "value": "{{\"Based on note-to-ai + context, classify shopping intent. Return ONE: kaufen-jetzt, watchlist, preisbeobachtung, research, recherche-fuer-content. Default: research.\"}}", "type": "text"},
+    {"name": "tags", "value": "[\"web-clip\"]", "type": "multitext"},
+    {"name": "topics", "value": "[]", "type": "multitext"},
+    {"name": "projects", "value": "[]", "type": "multitext"},
+    {"name": "processed", "value": "false", "type": "checkbox"}
+  ],
+  "triggers": ["amazon.de", "amazon.com", "amazon.co.uk", "otto.de", "idealo.de", "geizhals.at", "geizhals.de", "ebay.de", "ebay.com", "willhaben.at", "ricardo.ch", "vinted.com", "vinted.de", "etsy.com", "thalia.de", "thalia.at", "mediamarkt.de", "saturn.de", "interdiscount.ch", "manor.ch"]
+}

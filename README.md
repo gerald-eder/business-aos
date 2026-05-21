@@ -1,26 +1,26 @@
 <!--
-Business AOS v3.0.0 — © 2026 Gerald Eder
+Business AOS v4.1.0 — © 2026 Gerald Eder
 Licensed under MIT License — see LICENSE
 -->
 
 # Business AOS
 
-**Agent Operating System für ein Business.** EOS + scalable.co Company OS + Hormozi, abgebildet als 21-Folder Markdown-Struktur. Klone das Repo, öffne in deinem AI-Tool, und deine KI kennt ab Sekunde 1: deine Firma, deine Goals, deine Kunden, deine Pipelines, deine Skills.
+**Agent Operating System für ein Business.** Hartes EOS-Vokabular weg, AOS-Konvention rein. 23-Folder Markdown-Struktur plus 19 ausführbare Claude-Code-Skills die EOS-Workflows als Trigger-Phrasen verfügbar machen. Plus Universal-Frontmatter-Convention mit 9 Core-Properties + Obsidian-Web-Clipper-Templates. Klone das Repo, öffne in deinem AI-Tool, und deine KI kennt ab Sekunde 1: deine Firma, deine Goals, deine Kunden, deine Pipelines, deine Workflows.
 
 ---
 
 ## Was Business AOS ist
 
-Ein Folder pro Business. 21 Top-Level-Folder mit klarer Konvention:
+Ein Folder pro Business. 23 Top-Level-Folder + 19 AOS-Skills mit klarer Konvention:
 - **00-05 nummeriert** = tägliche Operations (Inbox, Notes, Meetings, Tasks, Projects, Issues)
 - **UPPERCASE** ohne Prefix = Strategy, Knowledge, CRM, Content
 - **lowercase** = System (docs/, .claude/)
 
-Markdown-Files die jede KI nativ liest. EOS-Cascade integriert, Notion-Company-OS-kompatibel.
+Markdown-Files die jede KI nativ liest. AOS-Workflows als `.claude/skills/aos-*/` Trigger-Skills.
 
 ---
 
-## 21-Folder-Schema
+## 23-Folder-Schema
 
 ### Numerierte Daily Operations (6)
 
@@ -33,17 +33,19 @@ Markdown-Files die jede KI nativ liest. EOS-Cascade integriert, Notion-Company-O
 | `04-PROJECTS/` | Initiatives mit Endpunkt |
 | `05-ISSUE LIST/` | Problems (folder-as-status) |
 
-### Strategy + Cadence (7)
+### Strategy + Cadence (9)
 
 | Folder | Inhalt |
 |---|---|
 | `WEEKLY-TODOS/` | Wöchentliche Top-Focus (curated subset of 03-TASKS) |
-| `90-DAY GOALS/` | Quarterly Rocks (current/, archive/) |
+| `90-DAY GOALS/` | Quartals-Ziele (current/, archive/YYYY-QN/) |
 | `HIGHLIGHTS/` | Wins, Lessons, Headlines |
-| `BIG5-MEETINGS/` | Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual) |
-| `SCOREBOARD/` | KPI Tracking + Weekly Tracker |
+| `BIG5-MEETINGS/` | Strategy-Cadences (wochenmeeting, 1on1s, quartalsplanung, jahresplanung, kickoff) |
+| `SCOREBOARD/` | KPI Tracking + `_weekly/YYYY-WNN.md` |
 | `DECISIONS/` | Decision Records (mit "Why") |
 | `DAILY-LOG/` | Append-Only Daily Activity Log |
+| `MARKT-KALENDER/` | Rolling 6-Monats-Event-Kalender (single file) |
+| `KLARHEITSPAUSEN/` | Strategie-Reflexion-Sessions |
 
 ### Knowledge + Reference (4)
 
@@ -81,13 +83,16 @@ Markdown-Files die jede KI nativ liest. EOS-Cascade integriert, Notion-Company-O
 
 | Element | Beschreibung |
 |---|---|
-| **21-Folder-Schema** | EOS + scalable.co + Hormozi, konsolidiert. Klare Naming-Convention. |
-| **EOS-Cascade** | V/TO → Annual → 90-Day Rocks → Projects → Tasks → Weekly-Focus → Daily-Log |
-| **ONE-People-DB** | `PEOPLE/` SSoT. Employees, Contacts, Talents, Leads via `person_type:` Frontmatter |
+| **23-Folder-Schema** | Operations + Strategy + Cadence + Knowledge + CRM + Content. Klare Naming-Convention. |
+| **19 AOS-Skills** | Ausfuehrbare Claude-Code-Skills für Vision, 90-Day-Ziele, Scoreboard, Wochenmeeting, Issue-Loesen, People-Review, 1on1, Quartalsplanung, Jahresplanung, Org-Checkup, Aufgaben-Audit, Klarheitspause, Kickoff, Aufstellung, Aufgaben, Prozesse, Markt-Kalender, Statusbild, Trends-Report. Hart neutralisiert (kein EOS-Vokabular). |
+| **Universal Frontmatter Convention** | 9 Core-Properties (note-type, status, business, area, tags, topics, projects, processed, note-to-ai) für alle Notes. Controlled vocabulary fuer `note-type`. Doku in `_system/_templates/frontmatter.md`, Obsidian-Mapping in `.obsidian/types.json`. |
+| **Web-Clipper-Templates** | 3 Templates (Standard / Swipe / Product) in `_system/_templates/web-clipper/`. Auto-Routing via `business` + `area` Frontmatter, AI-Triage via `note-to-ai` Property. |
+| **Ziel-Cascade** | Vision → 1-Jahres-Plan → 90-Day-Ziele → Projekte → Aufgaben → Wochenliste → Daily-Log |
+| **ONE-People-DB** | `PEOPLE/` SSoT. Employees, Contacts, Talents, Leads via `person_type:` Frontmatter. Plus `_reviews/` + `_audits/` Sub-Container. |
 | **4 Pipelines** | Kunden, Talents, Financing, Mergers & Acquisitions |
-| **BIG5-MEETINGS** | Top-Tier Strategy Cadences (L10, Off-Site, Annual) separat von ad-hoc Meetings |
+| **BIG5-MEETINGS** | Strategy-Cadences mit Sub-Foldern (wochenmeeting, 1on1s, quartalsplanung, jahresplanung, kickoff) |
 | **Sub-Folder CLAUDE.md** | Jeder Top-Level + wichtige Mid-Level Folder hat eigenes Routing-Manifest |
-| **Hormozi-Integration** | Core 4, Value Equation, Grand Slam Offer als Skills in `PLAYBOOK LIBRARY/skills/` |
+| **Hormozi-Integration** | Core 4, Value Equation, Grand Slam Offer als Skills in `PLAYBOOK LIBRARY/skills/` (komplementaer zu AOS-Skills) |
 | **Notion-Mapping** | `docs/notion-mapping.md` dokumentiert Folder ↔ Notion-DB-Mapping (scalable.co + EOS-Minimal) |
 | **Tool-agnostisch** | `AGENTS.md` lesen Claude, Codex, Cursor, Gemini nativ |
 

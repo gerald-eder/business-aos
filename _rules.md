@@ -11,16 +11,76 @@ Behavioral rules for any AI agent working in this Business AOS workspace.
 - **Comments** AI-only: `%%internal note%%`.
 - **Tags** inline `#tag` or frontmatter `tags: [...]`.
 
-**Frontmatter** mandatory on all notes:
+## 1a. Universal Frontmatter Convention (v4.1)
+
+Single Source of Truth: `_system/_templates/frontmatter.md`. Property-Type-Mapping in `.obsidian/types.json`.
+
+**Core 9 Properties** (universell, in jeder Note):
 
 ```yaml
-type: meeting | decision | project | task | issue | goal | content-piece | skill | sop | workflow | ...
-status: ...
-tags: [tag1, tag2]
-created: YYYY-MM-DD
+note-type:    # discriminator, siehe Wertebereich unten
+status:       # draft | active | done | archived
+business:     # leer wenn personal
+area:         # leer wenn business
+tags: []
+topics: []          # multitext, Konzept-Refs
+projects: []        # multitext, Wikilinks zu 04-PROJECTS/ oder Notion-URLs
+processed: false    # nur bei Inbox-Items + Web-Clippings
+note-to-ai: ""      # Freitext fuer KI-Triage
 ```
 
-Common additional: `project:`, `team:`, `priority:`, `owner:`.
+**`note-type` Wertebereich (controlled vocabulary):**
+
+```
+# Operations
+meeting | task | issue | sop | playbook | decision | synthesis | review
+
+# AOS-Cadence (per Skill)
+vision-doc | 90day-ziel | scoreboard-week | scoreboard-metrics | aufstellung |
+wochenmeeting | 1on1 | jahresplanung | quartalsplanung | kickoff |
+org-checkup | aufgaben-audit | klarheitspause | markt-kalender-event |
+people-review | thema | aufgabe | prozess | weekly-todos | scoreboard-entry
+
+# Entities + Content
+person | company | content-piece | content-source | web-clip
+
+# Inbox
+inbox-item
+```
+
+**`business` Wertebereich** (per Customer konfigurierbar; Default-Liste in `DOCUMENTATION/ueberblick.md`):
+
+```
+umsatzai | skalierer | dealmakingclub | geraldeder | edervest | techtable | cleverclemens | finanzinger
+```
+
+**`area` Wertebereich** (nur Personal-AOS):
+
+```
+health | family | finance | learning | leisure | network | environment | spirituality
+```
+
+**`status` Wertebereich** (folder-as-status Skills ausgenommen):
+
+```
+draft | active | done | archived | paused | cancelled
+```
+
+**Type-spezifische Properties** (optional pro `note-type`, siehe `_system/_templates/frontmatter.md`):
+
+| note-type | Pflicht-Extras |
+|---|---|
+| meeting | `attendees`, `date`, `meeting-type` |
+| decision | `decided`, `decision-owner`, `reversibility` |
+| task / aufgabe | `owner`, `due`, `priority`, `source` |
+| issue / thema | `priority` (1-5), `category`, `ids_stage` |
+| 90day-ziel | `id`, `owner`, `quarter`, `due` |
+| scoreboard-week | `week` (YYYY-WNN) |
+| 1on1 | `person`, `manager`, `quarter`, `date` |
+| web-clip | `clipping-type`, `source`, `date` |
+| person | `person_type`, `seat` |
+
+**Migration v4.0 → v4.1:** Skills nutzen jetzt `note-type:` statt `type:`. Beim ersten Read alter Notes: beide Felder akzeptieren, beim Write `note-type:` setzen.
 
 ## 2. Voice
 

@@ -5,6 +5,121 @@ Alle nennenswerten Änderungen an AI OS werden hier dokumentiert.
 Format folgt [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [4.1.0] — 2026-05-22
+
+### Added — Universal Frontmatter Convention
+
+Single Source of Truth fuer YAML-Frontmatter in jedem `.md`-File. Stammt aus der Obsidian-Web-Clipper-Session vom 2026-05-21 wo `note-to-ai`-Property + 3-Ebenen-Klassifikation (`type → note-type → clipping-type`) etabliert wurden. Standardisiert ueber Personal- und Business-AOS.
+
+- **`_rules.md` §1a** — Universal Frontmatter Convention mit 9 Core-Properties:
+  - `note-type` (controlled vocabulary, 29 Werte)
+  - `status` (draft / active / done / archived / paused / cancelled)
+  - `business` (controlled, customer-konfigurierbar)
+  - `area` (controlled, 8 Werte fuer Personal-Layer)
+  - `tags` (multitext)
+  - `topics` (multitext, Konzept-Refs)
+  - `projects` (multitext, vendor-neutral statt `projects_notion`)
+  - `processed` (checkbox, nur Inbox + Clippings)
+  - `note-to-ai` (Freitext fuer KI-Triage)
+- **`_system/_templates/frontmatter.md`** — Vollstaendige Doku mit Property-Details, Type-spezifischen Pflicht-Properties, Examples pro `note-type`.
+- **`.obsidian/types.json`** — Obsidian-Property-Type-Mapping (28 Properties, type-korrekt zugeordnet).
+
+### Added — Web-Clipper-Templates (3) im Repo
+
+- `_system/_templates/web-clipper/standard.json` — Article/Blog/Podcast/YouTube long-form
+- `_system/_templates/web-clipper/swipe.json` — Content zum Nachbauen (Reels/TikTok/Shorts)
+- `_system/_templates/web-clipper/product.json` — E-Commerce mit Schema.org-Extraction
+
+Alle 3 nutzen Universal-Frontmatter + `note-to-ai`-Property fuer deterministische Triage.
+
+### Changed — Web-Clipper-Templates (4 Fixes)
+
+- **`note-to-ai` in allen Templates** (vorher nur in 3/5).
+- **Default-Tags vereinheitlicht** auf nur `["web-clip"]` (vorher inkonsistent: Swipe hatte 4 default-tags, Standard nur 1). Rest beim Triage hinzu.
+- **`recreation_status: swipe` → `pending`** (semantisch korrekt; Wert war zuvor identisch mit Type).
+- **`projects_notion` → `projects`** (vendor-neutral; Notion-IDs sind eine Option, Wikilinks die andere).
+- **`type: note` Legacy-Property entfernt** (war doppelt mit `note-type`).
+- **`area` Wertebereich standardisiert** auf 8 Areas (health / family / finance / learning / leisure / network / environment / spirituality).
+
+### Changed — 19 AOS-Skills migriert
+
+- **`type:` → `note-type:`** in allen YAML-Frontmatter-Beispielen (12 Skills hatten `type:`, 5 ergaenzt um `note-type:` wo zuvor nur `id:` Frontmatter da war).
+- Konsistenz: jede Skill-Note schreibt jetzt `note-type:` mit controlled-vocabulary Wert.
+
+### Migration v4.0 → v4.1
+
+- Bestehende Notes mit `type:` Frontmatter weiter lesbar (Skills akzeptieren beide Felder beim Read).
+- Beim naechsten Write durch Skill: `note-type:` gesetzt, `type:` weggelassen.
+- Web-Clipper-Templates manuell in Obsidian-Plugin importieren (im Plugin: Settings → Templates → Import from JSON).
+
+## [4.0.0] — 2026-05-21
+
+### Added — 19 AOS-Skills (`.claude/skills/aos-*/`)
+
+EOS-Workflows als ausführbare Claude-Code-Skills, hart neutralisiert (kein EOS-Vokabular sichtbar). Adaptiert nach Brad Felds [ceos](https://github.com/bradfeld/ceos), aber gemappt auf v3-Folder-Struktur statt eigener `data/`-Container. Sprache durchgängig DE.
+
+**Vision + Strategie (4):**
+- `aos-vision` — Vision-Doc mit 8 Sektionen (Kernwerte / Sweet-Spot / 10-Jahres-Ziel / Marketing-Strategie / 3-Jahres-Bild / 1-Jahres-Plan / Top-Quartals-Ziele / Themen). Schreibt `DOCUMENTATION/vision-traction.md`.
+- `aos-90day-goals` — Quartals-Prioritäten mit Setting/Tracking/Scoring-Modi, 3-7 pro Person, binary Scoring, 80%+ Completion-Target. Schreibt `90-DAY GOALS/current/ziel-NNN-{slug}.md`.
+- `aos-scoreboard` — 5-15 Wochen-Metriken mit Define/Log/Trend-Modi, 13-Wochen-Trend-Analyse. Schreibt `SCOREBOARD/metrics.md` + `SCOREBOARD/_weekly/`.
+- `aos-aufstellung` — Org-Struktur mit Seats + 5 Rollen pro Seat + Audit-Modus. Schreibt `DOCUMENTATION/aufstellung.md`.
+
+**Operations + Cadence (4):**
+- `aos-wochenmeeting` — 90-Minuten Tactical mit 7-Sektionen-Agenda (Segue/Scoreboard/Ziel-Review/Headlines/Aufgaben-Review/Themen-Lösung/Schluss). Live-Mode + Transcript-Mode (Apple Voice Memos-Workflow mit 2 Break-Points). Schreibt `BIG5-MEETINGS/wochenmeeting/YYYY-MM-DD.md`.
+- `aos-issue-loesen` — Identify-Discuss-Solve 3-Stufen-Verfahren mit 5-Whys-Wurzelanalyse. Schreibt `05-ISSUE LIST/{open,resolved,wontfix}/thema-NNN-{slug}.md`.
+- `aos-tasks` — Aufgaben mit Owner + Faelligkeit + Source, folder-as-status, Completion-Rate-Berechnung, Wochenliste. Schreibt `03-TASKS/{open,in-progress,done,cancelled}/aufgabe-NNN-{slug}.md` + `WEEKLY-TODOS/YYYY-WNN.md`.
+- `aos-prozesse` — SOP-Dokumentation mit FBA-Score (Followed-By-All), Vereinfachen-Modus, Audit-Modus. Schreibt `PLAYBOOK LIBRARY/sops/prozess-NNN-{slug}.md`.
+
+**People (3):**
+- `aos-people-review` — Kernwerte-Rating + VWK-Check (Versteht/Will/Kann), 4 Statuses, Three-Strikes-Regel. Schreibt `PEOPLE/_reviews/YYYY-QN/{slug}.md`.
+- `aos-1on1` — Quartals-Bilateral mit 5-Punkte-Agenda (Kernwerte/VWK/Ziele/Rollen/Feedback). Two-way dialog, kein Performance-Review. Schreibt `BIG5-MEETINGS/1on1s/YYYY-QN/{slug}.md`.
+- `aos-aufgaben-audit` — 4-Quadranten-Matrix (Liebe-Toll / Mag-Gut / Mag-Nicht-Gut / Nicht-Mag-Nicht-Gut). Delegations-Plan + Progress-Review. Ziel 80%+ Zeit in Q1. Schreibt `PEOPLE/_audits/{slug}-{date}.md`.
+
+**Planungs-Zyklen (3):**
+- `aos-quartalsplanung` — Halbtag mit 6-Sektionen-Agenda (Scoring outgoing / Scoreboard-Trends / Vision-Check / Themen-Sweep / Neue Ziele / Schluss). Orchestriert andere Skills. Schreibt `BIG5-MEETINGS/quartalsplanung/YYYY-QN.md`.
+- `aos-jahresplanung` — 2-Tage Offsite mit 7-Sektionen-Agenda. Vollständiger Vision-Refresh + Q1-Ziele-Setting. Schreibt `BIG5-MEETINGS/jahresplanung/YYYY.md`.
+- `aos-kickoff` — Implementation-Kickoff: Fokus-Tag + Vision-Tag 1 + Vision-Tag 2 (~30-Tage-Abstände). Einmalig zur AOS-Einführung. Schreibt `BIG5-MEETINGS/kickoff/`.
+
+**Health + Reflexion (3):**
+- `aos-org-checkup` — 20-Fragen-Assessment über Six-Components (Vision/Team/Daten/Themen/Prozess/Umsetzung), 1-5-Rating pro Person, Score pro Saeule + Overall, Alignment-Gaps. Schreibt `DOCUMENTATION/checkups/YYYY-MM-DD.md`.
+- `aos-klarheitspause` — Strategie-Reflexionen mit 4 offenen Fragen (Was läuft? Was nicht? Was fehlt? Was muss sich ändern?). State-of-the-Business-Kontext am Start. Schreibt `KLARHEITSPAUSEN/YYYY-MM-DD.md`.
+- `aos-markt-kalender` — Rolling 6-Monats-Event-Kalender (partner/markt/funding/constraint). Single-File-Pattern. Schreibt `MARKT-KALENDER/events.md`.
+
+**Read-Only Reports (2):**
+- `aos-statusbild` — Aggregierter Big-Picture-View über alle Components für Pulse-Check. Niemals schreibt.
+- `aos-trends-report` — Longitudinale Health-Trends (Ziel-Completion-Trend, Scoreboard-Konsistenz, Checkup-Progression, Themen-Resolution, Aufgaben-Completion, Wochenmeeting-Gesundheit). Niemals schreibt.
+
+### Added — Neue Folder
+
+- `MARKT-KALENDER/` — Single-File-Event-Kalender.
+- `KLARHEITSPAUSEN/` — Reflexions-Files pro Session.
+- `BIG5-MEETINGS/wochenmeeting/`, `/1on1s/YYYY-QN/`, `/quartalsplanung/`, `/jahresplanung/`, `/kickoff/` — Sub-Folder pro Meeting-Typ.
+- `DOCUMENTATION/checkups/` — Org-Checkup-Results.
+- `PEOPLE/_reviews/YYYY-QN/` und `PEOPLE/_audits/` — Person-Reviews und Aufgaben-Audits.
+
+Total Top-Level-Folder: 23 (war 21).
+
+### Added — Skill-Konvention
+
+- **Hard-neutralisierte EOS-Begriffe:** V/TO → Vision-Doc, Rock → 90-Day-Ziel, L10 → Wochenmeeting, IDS → Issue-Lösen, GWC → VWK (Versteht/Will/Kann), Delegate-Elevate → Aufgaben-Audit, Clarity-Break → Klarheitspause, Accountability-Chart → Aufstellung, V/TO-Refresh → Jahresplanung, Quarterly-Conversation → 1on1.
+- **Sequentielle IDs:** `{type}-NNN-{slug}.md` für Ziele, Themen, Prozesse, Aufgaben. Pro Container zero-padded sequential.
+- **Single-Source-of-Truth pro Skill:** Andere Skills lesen, nur Owner-Skill schreibt. Cross-Validation gegen Aufstellung für Seat-Owner-Matches.
+
+### Changed
+
+- `CLAUDE.md` mit Skill-Trigger-Index erweitert.
+- `Folder-Schema` von 21 auf 23 Top-Level erweitert.
+- Aufstellung von `DOCUMENTATION/team/aufstellung.md` auf `DOCUMENTATION/aufstellung.md` umgezogen (Single-File-Pattern statt verschachtelt).
+
+### Migration
+
+Für Users auf v3.0.0:
+
+1. `git pull` v4.0.0-Branch.
+2. Neue Folder werden bei Skill-Use automatisch angelegt.
+3. Bestehende Inhalte bleiben unverändert; Skills referenzieren existierende Strukturen.
+4. Optional: `DOCUMENTATION/team/aufstellung.md` nach `DOCUMENTATION/aufstellung.md` umziehen wenn schon befüllt.
+
 ## [3.0.0] — 2026-05-20
 
 ### BREAKING

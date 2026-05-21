@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Swipe",
+  "behavior": "create",
+  "noteNameFormat": "{{date|date:\"YYYY-MM-DD\"}} Swipe {{title}}",
+  "path": "00-INBOX",
+  "noteContentFormat": "## Hook & Format\n{{\"Beschreibe in 4-6 Punkten: (1) Hook, erste 3 Sekunden / erste Worte. (2) Strukturmuster, wie ist es aufgebaut. (3) Psychologische Trigger (Pattern-Interrupt, Curiosity-Gap, Social-Proof, Controversy, FOMO, Identity). (4) Was ist replizierbar.\"}}\n\n## Why It Works\n{{\"Erklaere in 1-2 Saetzen warum das funktioniert. Welcher psychologische Mechanismus zieht.\"}}\n\n## Transcript (falls YouTube Panel offen)\n{{selectorHtml:ytd-transcript-segment-list-renderer}}\n\n## Highlights\n{{highlights}}\n\n## My Version\n\n_(Wie adaptier ich das. Welche Variation fuer welche Brand.)_\n\n## Recreation Plan\n\n- [ ] Hook adaptiert: \n- [ ] Format/Aufbau: \n- [ ] Visuals/Setup: \n- [ ] Caption/CTA: \n\n## Original\n\n- Creator: {{author}}\n- URL: {{url}}\n- Caption: {{description}}\n\n{{content}}",
+  "properties": [
+    {"name": "note-type", "value": "web-clip", "type": "text"},
+    {"name": "status", "value": "active", "type": "text"},
+    {"name": "clipping-type", "value": "swipe", "type": "text"},
+    {"name": "note-to-ai", "value": "", "type": "text"},
+    {"name": "source", "value": "{{url}}", "type": "text"},
+    {"name": "creator", "value": "{{author}}", "type": "text"},
+    {"name": "platform", "value": "{{domain}}", "type": "text"},
+    {"name": "title", "value": "{{title}}", "type": "text"},
+    {"name": "date", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date"},
+    {"name": "business", "value": "{{\"Match to ONE business slug based on note-to-ai + content: umsatzai, geraldeder, dealmakingclub, skalierer, cleverclemens, finanzinger, techtable. Return slug or empty.\"}}", "type": "text"},
+    {"name": "area", "value": "", "type": "text"},
+    {"name": "content-source-type", "value": "{{\"Identify content format from URL + page. Return ONE: reel, short, tiktok, carousel, story, post, thread, long-form. Default: post.\"}}", "type": "text"},
+    {"name": "format-template", "value": "{{\"Identify creative format. Return ONE: talking-head, text-overlay, b-roll-narration, meme, duet, tutorial, pov, listicle, screen-record, split-screen, montage. Default: talking-head.\"}}", "type": "text"},
+    {"name": "swipe-category", "value": "{{\"What aspect is most worth recreating? Return ONE: hook (opening pattern), structure (overall flow), visual (design/cuts), cta (conversion ask), tone (voice/energy), full-format (replicate as whole). Default: hook.\"}}", "type": "text"},
+    {"name": "recreation-target", "value": "{{\"Based on note-to-ai, which brand is this for? Return business slug: umsatzai, geraldeder, dealmakingclub, skalierer, cleverclemens, finanzinger. Default: geraldeder.\"}}", "type": "text"},
+    {"name": "estimated-effort", "value": "{{\"Estimate effort to recreate. Return ONE: low (under 30min, simple repost format), medium (30min-2h, needs scripting/setup), high (over 2h, complex production). Default: medium.\"}}", "type": "text"},
+    {"name": "recreation_status", "value": "pending", "type": "text"},
+    {"name": "tags", "value": "[\"web-clip\"]", "type": "multitext"},
+    {"name": "topics", "value": "[]", "type": "multitext"},
+    {"name": "projects", "value": "[]", "type": "multitext"},
+    {"name": "processed", "value": "false", "type": "checkbox"}
+  ],
+  "triggers": ["instagram.com/reel", "instagram.com/p/", "instagram.com/reels", "tiktok.com", "youtube.com/shorts", "facebook.com/reel"]
+}

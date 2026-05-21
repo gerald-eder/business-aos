@@ -1,0 +1,32 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "cssclasses": "multitext",
+    "tags": "tags",
+    "note-type": "text",
+    "status": "text",
+    "business": "text",
+    "area": "text",
+    "topics": "multitext",
+    "projects": "multitext",
+    "processed": "checkbox",
+    "note-to-ai": "text",
+    "clipping-type": "text",
+    "source": "text",
+    "date": "date",
+    "due": "date",
+    "created": "date",
+    "owner": "text",
+    "attendees": "multitext",
+    "priority": "number",
+    "id": "text",
+    "quarter": "text",
+    "week": "text",
+    "fba_score": "number",
+    "person_type": "text",
+    "seat": "text",
+    "meeting-type": "text",
+    "ids_stage": "text",
+    "category": "text"
+  }
+}
