@@ -2127,7 +2127,7 @@ git push origin v1.0.0
 **Files:**
 - Test environment: `/tmp/test-business-aos-standalone/`
 
-- [ ] **Step 1: Fresh clone**
+- [x] **Step 1: Fresh clone**
 
 ```bash
 rm -rf /tmp/test-business-aos-standalone
@@ -2139,7 +2139,7 @@ cd "Business AOS"
 
 Expected: clone succeeds, folder name is `Business AOS`.
 
-- [ ] **Step 2: Verify structure**
+- [x] **Step 2: Verify structure**
 
 ```bash
 ls -F | sort
@@ -2156,7 +2156,7 @@ test ! -d _weitere-unternehmen && echo "OK: no multi-biz folder"
 
 Expected: all "OK" lines.
 
-- [ ] **Step 3: Verify CLAUDE.md sibling-detection block**
+- [x] **Step 3: Verify CLAUDE.md sibling-detection block**
 
 ```bash
 grep -A 3 "Optional: Personal AI Layer" CLAUDE.md
@@ -2164,7 +2164,7 @@ grep -A 3 "Optional: Personal AI Layer" CLAUDE.md
 
 Expected: block exists and mentions `../Personal AI/profil.md`.
 
-- [ ] **Step 4: Verify no broken personal-refs**
+- [x] **Step 4: Verify no broken personal-refs**
 
 ```bash
 grep -rn "personal/" --include="*.md" --exclude-dir=docs --exclude="CHANGELOG.md" .
@@ -2172,7 +2172,7 @@ grep -rn "personal/" --include="*.md" --exclude-dir=docs --exclude="CHANGELOG.md
 
 Expected: zero matches except the sibling-detection block in CLAUDE.md, AGENTS.md, _rules.md, KONTEXT.md (which reference `../Personal AI/`).
 
-- [ ] **Step 5: Verify Python skills still importable**
+- [x] **Step 5: Verify Python skills still importable**
 
 ```bash
 cd .claude/skills/check-sync-status
@@ -2182,7 +2182,7 @@ cd /tmp/test-business-aos-standalone/"Business AOS"
 
 Expected: all tests PASS.
 
-- [ ] **Step 6: Cleanup**
+- [x] **Step 6: Cleanup**
 
 ```bash
 cd ~
@@ -2196,7 +2196,7 @@ rm -rf /tmp/test-business-aos-standalone
 **Files:**
 - Test environment: `/tmp/test-personal-ai-standalone/`
 
-- [ ] **Step 1: Fresh clone**
+- [x] **Step 1: Fresh clone**
 
 ```bash
 rm -rf /tmp/test-personal-ai-standalone
@@ -2206,7 +2206,7 @@ git clone https://github.com/gerald-eder/personal-ai.git "Personal AI"
 cd "Personal AI"
 ```
 
-- [ ] **Step 2: Verify structure**
+- [x] **Step 2: Verify structure**
 
 ```bash
 test -f profil.md && echo "OK: profil.md"
@@ -2229,7 +2229,7 @@ test "$(cat VERSION)" = "1.0.0" && echo "OK: VERSION = 1.0.0"
 
 Expected: all "OK" lines.
 
-- [ ] **Step 3: Verify CLAUDE.md sibling-detection block**
+- [x] **Step 3: Verify CLAUDE.md sibling-detection block**
 
 ```bash
 grep -A 3 "Optional: Business AOS Layer" CLAUDE.md
@@ -2237,7 +2237,7 @@ grep -A 3 "Optional: Business AOS Layer" CLAUDE.md
 
 Expected: block mentions `../Business AOS/ueberblick.md`.
 
-- [ ] **Step 4: Run personal-audit skill against empty workspace**
+- [x] **Step 4: Run personal-audit skill against empty workspace**
 
 ```bash
 cd .claude/skills/personal-audit
@@ -2246,7 +2246,7 @@ python audit.py /tmp/test-personal-ai-standalone/"Personal AI"
 
 Expected: JSON output with profile=0 or 1, tasks=0, journal=0, notes=0, gaps list non-empty.
 
-- [ ] **Step 5: Run personal-audit tests**
+- [x] **Step 5: Run personal-audit tests**
 
 ```bash
 python -m pytest test_audit.py -v
@@ -2254,7 +2254,7 @@ python -m pytest test_audit.py -v
 
 Expected: 3 PASS.
 
-- [ ] **Step 6: Verify no business-layer references**
+- [x] **Step 6: Verify no business-layer references**
 
 ```bash
 cd /tmp/test-personal-ai-standalone/"Personal AI"
@@ -2263,7 +2263,7 @@ grep -rn "ueberblick\|marke\.md\|wunschkunde-icp\|strategie\.md\|kunden/" --incl
 
 Expected: only references inside the explicit `../Business AOS/` sibling block.
 
-- [ ] **Step 7: Cleanup**
+- [x] **Step 7: Cleanup**
 
 ```bash
 cd ~
@@ -2277,7 +2277,7 @@ rm -rf /tmp/test-personal-ai-standalone
 **Files:**
 - Test environment: `/tmp/test-ai-os-combined/`
 
-- [ ] **Step 1: Fresh combined clone**
+- [x] **Step 1: Fresh combined clone**
 
 ```bash
 rm -rf /tmp/test-ai-os-combined
@@ -2294,7 +2294,7 @@ Business AOS/
 Personal AI/
 ```
 
-- [ ] **Step 2: From Business AOS, verify sibling is detectable**
+- [x] **Step 2: From Business AOS, verify sibling is detectable**
 
 ```bash
 cd "Business AOS"
@@ -2302,7 +2302,7 @@ test -d ../"Personal AI" && echo "OK: Personal AI sibling visible from Business 
 test -f ../"Personal AI"/profil.md && echo "OK: profil.md reachable"
 ```
 
-- [ ] **Step 3: From Personal AI, verify sibling is detectable**
+- [x] **Step 3: From Personal AI, verify sibling is detectable**
 
 ```bash
 cd ../"Personal AI"
@@ -2310,13 +2310,13 @@ test -d ../"Business AOS" && echo "OK: Business AOS sibling visible from Persona
 test -f ../"Business AOS"/ueberblick.md && echo "OK: ueberblick.md reachable"
 ```
 
-- [ ] **Step 4: Verify cross-references in routing tables**
+- [x] **Step 4: Verify cross-references in routing tables**
 
 Open `../Business AOS/CLAUDE.md` and confirm the "Optional: Personal AI Layer" section instructs reading `../Personal AI/profil.md`.
 
 Open `../Personal AI/CLAUDE.md` and confirm the "Optional: Business AOS Layer" section instructs reading `../Business AOS/ueberblick.md`.
 
-- [ ] **Step 5: Cleanup**
+- [x] **Step 5: Cleanup**
 
 ```bash
 cd ~
@@ -2327,7 +2327,7 @@ rm -rf /tmp/test-ai-os-combined
 
 ### Task 29: Final cross-cutting verification
 
-- [ ] **Step 1: Both repos public + template-flagged**
+- [x] **Step 1: Both repos public + template-flagged**
 
 ```bash
 gh repo view gerald-eder/business-aos --json isTemplate,visibility,defaultBranchRef,url
@@ -2336,7 +2336,7 @@ gh repo view gerald-eder/personal-ai --json isTemplate,visibility,defaultBranchR
 
 Expected both: `"isTemplate":true, "visibility":"PUBLIC"`.
 
-- [ ] **Step 2: Old `agentic-os` URL redirects**
+- [x] **Step 2: Old `agentic-os` URL redirects**
 
 ```bash
 gh repo view gerald-eder/agentic-os --json url 2>&1
@@ -2344,7 +2344,7 @@ gh repo view gerald-eder/agentic-os --json url 2>&1
 
 Expected: returns `gerald-eder/business-aos` URL (GitHub auto-redirect).
 
-- [ ] **Step 3: Both repos visible on profile**
+- [x] **Step 3: Both repos visible on profile**
 
 ```bash
 gh repo list gerald-eder --limit 20 --json name,isTemplate | grep -E "business-aos|personal-ai"
@@ -2352,16 +2352,16 @@ gh repo list gerald-eder --limit 20 --json name,isTemplate | grep -E "business-a
 
 Expected: both repos listed.
 
-- [ ] **Step 4: Tag both at expected versions**
+- [x] **Step 4: Tag both at expected versions**
 
 ```bash
 gh release list --repo gerald-eder/business-aos | head -3
 gh release list --repo gerald-eder/personal-ai | head -3
 ```
 
-Expected: `v2.0.0` for business-aos, `v1.0.0` for personal-ai.
+Expected: `v2.0.0` for business-aos, `v1.0.0` for personal-ai. Note: `gh release list` returns empty because only git tags were pushed (no GitHub Releases created). Tags confirmed via `gh api repos/{owner}/{repo}/tags`.
 
-- [ ] **Step 5: Cleanup tmp seed**
+- [x] **Step 5: Cleanup tmp seed**
 
 ```bash
 rm -rf /tmp/personal-ai-seed

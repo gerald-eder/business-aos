@@ -5,6 +5,102 @@ Alle nennenswerten Änderungen an AI OS werden hier dokumentiert.
 Format folgt [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versionierung folgt [Semantic Versioning](https://semver.org/lang/de/).
 
+## [3.0.0] — 2026-05-20
+
+### BREAKING
+
+- **Komplettes Folder-Schema neu.** v2 hatte 11 Default-Team-Folder (kunden/, projekte/, mitarbeiter/, marketing/, fulfillment/, finance-hr-admin/, vertrieb/, meetings-intern/, prozesse/, ablage/, 00-inbox/). v3 hat 21 semantisch konsolidierte Folder mit klarer Naming-Convention.
+- **Folder-Naming-Convention:**
+  - `00-05` Prefix: Daily Operations Folder (Inbox, Notes, Meetings, Tasks, Projects, Issues). Numerierung signalisiert Workflow-Reihenfolge.
+  - UPPERCASE ohne Prefix: Strategy, Knowledge, CRM, Content Layers.
+  - lowercase: System-Folder (`docs/`, `.claude/`).
+- **EOS + scalable.co + Hormozi + EOS-Minimal Compatible.** v3 ist 1:1-kompatibel mit EOS-Minimal Notion-Template (Simo) UND scalable.co Company OS (team-e), plus Hormozi-Frameworks als Skills.
+
+### Added — 21-Folder-Schema
+
+**Numerierte Daily Operations (6):**
+
+- `00-INBOX/` — Transient Capture (Openclaw, Voice, Email)
+- `01-NOTES/` — Synthesis, Thinking, Research
+- `02-MEETING-NOTES/` — Alle ad-hoc Meetings (Customer, Internal, 1-on-1)
+- `03-TASKS/` — Execution (folder-as-status: open/in-progress/done/cancelled)
+- `04-PROJECTS/` — Initiatives mit Endpunkt
+- `05-ISSUE LIST/` — Problems (folder-as-status: open/in-progress/resolved/wontfix)
+
+**Strategy + Cadence (7):**
+
+- `WEEKLY-TODOS/` — Wöchentliche Top-Focus (curated subset of 03-TASKS via Wikilinks)
+- `90-DAY GOALS/` — Quarterly Rocks (current/, archive/)
+- `HIGHLIGHTS/` — Wins, Lessons, EOS-Headlines
+- `BIG5-MEETINGS/` — Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual, Board)
+- `SCOREBOARD/` — KPI Scoreboard + Weekly Tracker
+- `DECISIONS/` — Decision Records (mit "Why")
+- `DAILY-LOG/` — Append-Only Daily Activity Log
+
+**Knowledge + Reference (4):**
+
+- `DOCUMENTATION/` — Identity (ueberblick, marke, strategie, wunschkunde-icp, tools, richtlinien), vision-traction, annual-goals/, team/ (aufstellung + teams + job-roles), glossary/, history/, templates/
+- `INTELLIGENCE/` — Competitor + Market Research
+- `VALUE ENGINE MAP/` — Wert-schaffende Mechaniken
+- `PLAYBOOK LIBRARY/` — skills/ (atomic AI capabilities), sops/ (Standard Operating Procedures), workflows/ (orchestrated multi-step)
+
+**CRM (3):**
+
+- `PEOPLE/` — Single source ALLE Personen (frontmatter `person_type:` employee | contact | candidate | lead | partner | vendor)
+- `COMPANIES/` — Single source ALLE Unternehmen
+- `PIPELINES/` — 4 Funnels: kunden, talents (Recruiting), financing, mergers-and-acquisitions
+
+**Content (1):**
+
+- `CONTENT/` — Per-Channel: newsletter, podcast, youtube, instagram, linkedin, internal-comms (Vision Memos, CEO Updates), swipes (External Inspiration), _media (Brand-Assets, Logos, Decks)
+
+### Added — Specs + Docs
+
+- **Folder-as-status für 03-TASKS + 05-ISSUE LIST.** Status ist Folder-Location, nicht Frontmatter-Property. Move file = change status.
+- **Sub-Folder CLAUDE.md per Folder.** Jeder Top-Level + wichtige Mid-Level-Folder hat eigenes Routing-Manifest mit Frontmatter-Spec, Filename-Convention, Lookup-Patterns, Anti-Patterns.
+- **`docs/notion-mapping.md`** — dokumentiert 1:1-Mapping zwischen Folder und Notion Company OS DBs (scalable.co + EOS-Minimal).
+- **Hormozi-Framework-Integration.** Core 4 als atomic Skill in `PLAYBOOK LIBRARY/skills/hormozi-core-4.md`, plus Value-Equation, Grand-Slam-Offer, Money-Models, Lead-Magnets als weitere Skills.
+- **EOS-Cascade explicit.** `_rules.md` §14 dokumentiert Goal-Hierarchy von V/TO → Annual → 90-Day Rocks → Projects → Tasks → Weekly-Focus → Daily-Log.
+
+### Changed
+
+- **Identity-Files moved to `DOCUMENTATION/`.** `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md`, `richtlinien.md` leben jetzt unter `DOCUMENTATION/`.
+- **`company/` Folder abgeschafft.** Inhalt aufgelöst nach `DOCUMENTATION/`, `VALUE ENGINE MAP/`, `01-NOTES/`, `INTELLIGENCE/`.
+- **PEOPLE + COMPANIES als Top-Level.** Vorher `CRM/people/` + `CRM/companies/`, jetzt direkt als Top-Level-Folder.
+- **`GOALS/` aufgesplittet.** Milestones → `90-DAY GOALS/`, Headlines → `HIGHLIGHTS/`, V/TO + Annual → `DOCUMENTATION/`.
+- **`SCORECARDS/` → `SCOREBOARD/`** (EOS-Minimal-Naming).
+- **`PLAYBOOKS/` → `PLAYBOOK LIBRARY/`** (scalable.co-Naming).
+- **`MEETING-NOTES/` → `02-MEETING-NOTES/`** + neu: `BIG5-MEETINGS/` für strategische Cadences separat.
+- **Neue Folder:** `00-INBOX/`, `WEEKLY-TODOS/`, `BIG5-MEETINGS/`, `DAILY-LOG/`, `VALUE ENGINE MAP/`.
+- **CLAUDE.md, AGENTS.md, _rules.md, INSTALL.md, KONTEXT.md, README.md** alle neu geschrieben für v3-Schema.
+
+### Removed
+
+- Alle v2-Default-Team-Folder: `marketing/`, `vertrieb/`, `fulfillment/`, `finance-hr-admin/`, `mitarbeiter/`, `meetings-intern/`, `kunden/`, `projekte/`, `prozesse/`, `ablage/`, `00-inbox/`.
+- v2-Konzept "Team = Mini-Firma mit eigenen Sub-Foldern". v3 trennt Org-Struktur (`DOCUMENTATION/team/`) von Operations (03-TASKS, 04-PROJECTS, 02-MEETING-NOTES, etc.) sauber.
+- `company/` Wrapper-Folder.
+- `CRM/` Wrapper-Folder.
+
+### Migration
+
+For users on v2.0.0:
+
+1. Pull the v3.0.0 main branch.
+2. Sicherung erstellen (`cp -r "Business AOS" "Business AOS v2-backup"`).
+3. Manuell migrieren:
+   - `kunden/unternehmen/` → `COMPANIES/`
+   - `kunden/personen/` → `PEOPLE/` (mit `person_type: contact` Frontmatter ergänzen)
+   - `kunden/meetings/` + `meetings-intern/` → `02-MEETING-NOTES/` (mit `meeting_type:` Frontmatter)
+   - `projekte/{name}/` → `04-PROJECTS/{slug}/`
+   - `mitarbeiter/{name}/` → `PEOPLE/{slug}.md` (mit `person_type: employee`)
+   - `prozesse/sops/` → `PLAYBOOK LIBRARY/sops/`
+   - `prozesse/workflows/` → `PLAYBOOK LIBRARY/workflows/`
+   - `prozesse/richtlinien/` → `DOCUMENTATION/richtlinien.md`
+   - `marketing/`, `vertrieb/`, etc. → Outputs nach `CONTENT/{channel}/` ODER `PIPELINES/kunden/`, Org-Struktur nach `DOCUMENTATION/team/`
+   - `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md` → `DOCUMENTATION/`
+   - `00-inbox/` content → `00-INBOX/`
+4. `.claude/skills/` bleibt unverändert (auto-discovered by Claude Code).
+
 ## [2.0.0] — 2026-05-19
 
 ### BREAKING
