@@ -1,6 +1,9 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-90day-goals
-description: Use when user asks for "90-Day-Ziele setzen", "Quartals-Ziele definieren", "90er", "Ziele tracken", "Quartals-Review", "Ziele scoren", "wie laufen unsere 90er", "Was machen wir die naechsten 90 Tage". Manages 3-7 priorities per person per quarter. Three modes: setting (start of quarter), tracking (weekly), scoring (end of quarter, binary). Writes to "90-DAY GOALS/current/" or archive.
+description: Use when user asks for "90-Day-Ziele setzen", "Quartals-Ziele definieren", "90er", "Ziele tracken", "Quartals-Review", "Ziele scoren", "wie laufen unsere 90er", "Was machen wir die naechsten 90 Tage". Manages 3-7 priorities per person per quarter. Three modes: setting (start of quarter), tracking (weekly), scoring (end of quarter, binary). Writes to "90-DAY-GOALS/current/" or archive.
 ---
 
 # 90-Day-Goals-Skill
@@ -21,8 +24,8 @@ User sagt: "90-Day-Ziele setzen", "Quartals-Ziele", "90er definieren", "Ziele tr
 
 | File | Zweck |
 |---|---|
-| `90-DAY GOALS/current/ziel-NNN-{slug}.md` | Laufende Ziele |
-| `90-DAY GOALS/archive/YYYY-QN/` | Abgeschlossene Quartale |
+| `90-DAY-GOALS/current/ziel-NNN-{slug}.md` | Laufende Ziele |
+| `90-DAY-GOALS/archive/YYYY-QN/` | Abgeschlossene Quartale |
 | `DOCUMENTATION/vision-traction.md` | 1-Jahres-Plan (fuer Alignment-Check) |
 | `DOCUMENTATION/aufstellung.md` | Aufstellung (Seat-Owner-Validation) |
 
@@ -46,7 +49,7 @@ tags: [90-day-goal]
 #     status: todo
 # Optional Anhaenge:
 # attachments:
-#   - path: "90-DAY GOALS/current/spec.pdf"
+#   - path: "90-DAY-GOALS/current/spec.pdf"
 #     label: "Beta-Spec"
 ---
 
@@ -83,7 +86,7 @@ Fortschritt, Blocker, Kontext pro Woche hier.
 
 **Schritt 2.** Read parallel:
 - `DOCUMENTATION/vision-traction.md` (1-Jahres-Plan)
-- `90-DAY GOALS/current/` (bestehende Ziele)
+- `90-DAY-GOALS/current/` (bestehende Ziele)
 - `DOCUMENTATION/aufstellung.md` (Seat-Owner)
 
 **Schritt 3.** Pro Ziel sammle:
@@ -100,7 +103,7 @@ Fortschritt, Blocker, Kontext pro Woche hier.
 - **Faelligkeit.** Letzter Tag des Quartals.
 - **Seat-Alignment.** Cross-check gegen Aufstellung. Wenn Owner nicht zu Seat passt: flag.
 
-**Schritt 5.** ID generieren. Scan `90-DAY GOALS/current/`. Hoechste `ziel-NNN` + 1. Wenn leer: `ziel-001`.
+**Schritt 5.** ID generieren. Scan `90-DAY-GOALS/current/`. Hoechste `ziel-NNN` + 1. Wenn leer: `ziel-001`.
 
 **Schritt 6.** File schreiben. Vorher User-Diff zeigen. Frage: "Anlegen?"
 
@@ -112,7 +115,7 @@ Fortschritt, Blocker, Kontext pro Woche hier.
 
 ### Modus B: Tracking (woechentlich)
 
-**Schritt 1.** Read alle Files in `90-DAY GOALS/current/`. Parse Frontmatter.
+**Schritt 1.** Read alle Files in `90-DAY-GOALS/current/`. Parse Frontmatter.
 
 **Schritt 2.** Status-Tabelle:
 
@@ -131,7 +134,7 @@ Fortschritt, Blocker, Kontext pro Woche hier.
 
 ### Modus C: Scoring (Ende des Quartals)
 
-**Schritt 1.** Read alle in `90-DAY GOALS/current/`.
+**Schritt 1.** Read alle in `90-DAY-GOALS/current/`.
 
 **Schritt 2.** Pro Ziel: **"Fertig oder nicht fertig?"** Binaer. Kein partial credit.
 - Update Status zu `fertig` oder `verworfen`.
@@ -155,7 +158,7 @@ Target: 80%+
 
 Unter 80%: "Unter Target. Wars zu ambitioniert oder Execution-Probleme? Thema fuer naechstes Wochenmeeting."
 
-**Schritt 5.** Archive. Move files von `90-DAY GOALS/current/` nach `90-DAY GOALS/archive/YYYY-QN/`.
+**Schritt 5.** Archive. Move files von `90-DAY-GOALS/current/` nach `90-DAY-GOALS/archive/YYYY-QN/`.
 
 ## Guardrails
 
@@ -172,12 +175,12 @@ Unter 80%: "Unter Target. Wars zu ambitioniert oder Execution-Probleme? Thema fu
 ## Verknuepfte Skills
 
 - `aos-vision` - 1-Jahres-Plan als Quelle
-- `aos-wochenmeeting` - liest Ziele in Sektion 3 (Rock Review)
+- `aos-weekly-scorecard-meeting` - liest Ziele in Sektion 3 (90-Day Goal Review)
 - `aos-1on1` - referenziert Ziel-Progress im 1-on-1
-- `aos-jahresplanung` - End-Q4-Scoring + Q1-Setup
-- `aos-quartalsplanung` - End-Quartal-Scoring + Next-Quartal-Setup
+- `aos-annual-review` - End-Q4-Scoring + Q1-Setup
+- `aos-quarterly-sprint-plan` - End-Quartal-Scoring + Next-Quartal-Setup
 - `aos-tasks` - Meilensteine generieren To-Dos im Wochenmeeting
 
 ## Read-Only-Prinzip
 
-Andere Skills lesen `90-DAY GOALS/`. **Nur dieser Skill schreibt dorthin.** Single Source of Truth fuer Quartals-Prioritaeten.
+Andere Skills lesen `90-DAY-GOALS/`. **Nur dieser Skill schreibt dorthin.** Single Source of Truth fuer Quartals-Prioritaeten.

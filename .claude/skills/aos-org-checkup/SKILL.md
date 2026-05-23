@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-org-checkup
 description: Use when user asks for "Org-Checkup", "Organisations-Gesundheit messen", "Six-Components-Score", "Team-Health-Assessment", "20-Fragen-Check", "wie gesund ist die Firma", "Checkup-Historie", "Score die Saeulen", "Alignment-Gap". 20-Frage Assessment ueber Six Key Components (Vision / Team / Daten / Themen / Prozess / Umsetzung). Each Crew-Member rates 1-5. Quarterly or semi-annually. Writes to "DOCUMENTATION/checkups/YYYY-MM-DD.md".
 ---
@@ -7,7 +10,7 @@ description: Use when user asks for "Org-Checkup", "Organisations-Gesundheit mes
 
 20-Fragen-Assessment der Organisations-Gesundheit ueber die 6 Saeulen. Jeder Crew-Member rated 1-5. Scores pro Saeule + Overall. Quartalsweise oder halbjaehrlich. Misst Alignment-Gaps.
 
-**Nicht fuer:** Einzel-Crew-Evaluation (`aos-people-review`), Vision-Refresh (`aos-jahresplanung`), Ziel-Setting (`aos-quartalsplanung`).
+**Nicht fuer:** Einzel-Crew-Evaluation (`aos-people-review`), Vision-Refresh (`aos-annual-review`), Ziel-Setting (`aos-quarterly-sprint-plan`).
 
 ## Trigger
 
@@ -24,10 +27,10 @@ User sagt: "Org-Checkup", "Organisations-Gesundheit", "20-Fragen-Check", "Six-Co
 | `DOCUMENTATION/checkups/YYYY-MM-DD.md` | Checkup-Result-File pro Session |
 | `DOCUMENTATION/vision-traction.md` | Vision-Context (read) |
 | `DOCUMENTATION/aufstellung.md` | Team-Struktur (read) |
-| `90-DAY GOALS/` | Umsetzung-Context |
-| `SCOREBOARD/` | Daten-Context |
+| `90-DAY-GOALS/` | Umsetzung-Context |
+| `SCORECARD/` | Daten-Context |
 | `PEOPLE/` | Team-Context |
-| `05-ISSUE LIST/` | Themen-Context |
+| `ISSUES/` | Themen-Context |
 
 ## Checkup-File-Format
 
@@ -170,7 +173,7 @@ Frage 8 "right-person/right-seat":
 ```
 
 **Schritt 7.** Aktionen:
-- Saeule < 3.0: Pflicht-Thema in `05-ISSUE LIST/open/` via `aos-issue-loesen`.
+- Saeule < 3.0: Pflicht-Thema in `ISSUES/open/` via `aos-issue-fixing`.
 - Saeule 3.0-3.9: Schwacher Bereich, in naechster Quartalsplanung adressieren.
 - Alignment-Gaps: in naechstes Wochenmeeting Sektion 6.
 
@@ -222,9 +225,9 @@ User sagt "Compare letzte Checkups".
 ## Verknuepfte Skills
 
 - `aos-vision` - Source fuer Vision-Saeule
-- `aos-aufstellung` - Source fuer Team-Saeule
+- `aos-teamaufstellung` - Source fuer Team-Saeule
 - `aos-scoreboard` - Source fuer Daten-Saeule
-- `aos-issue-loesen` - Source fuer Themen-Saeule
-- `aos-prozesse` - Source fuer Prozess-Saeule
+- `aos-issue-fixing` - Source fuer Themen-Saeule
+- `aos-playbooks` - Source fuer Prozess-Saeule
 - `aos-90day-goals` - Source fuer Umsetzung-Saeule
 - `aos-people-review` - referenziert in Team-Fragen

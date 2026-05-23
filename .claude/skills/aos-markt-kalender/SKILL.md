@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-markt-kalender
 description: Use when user asks for "Markt-Kalender", "Event hinzufuegen", "Konferenz schedulen", "Markt-Events", "Funding-Milestone", "Partner-Event", "was kommt im Quartal", "Team-Constraint", "Urlaubsblock", "Kalender". Manages rolling 6-month market calendar - conferences, launches, fundraising milestones, partner events, and team constraints. Single file with all events. Writes to "MARKT-KALENDER/events.md".
 ---
@@ -21,7 +24,7 @@ User sagt: "Markt-Kalender", "Event adden", "Konferenz schedulen", "Markt-Events
 |---|---|
 | `MARKT-KALENDER/events.md` | Single File mit Tabelle aller Events |
 | `DOCUMENTATION/vision-traction.md` | Strategischer Kontext fuer Event-Relevanz |
-| `90-DAY GOALS/current/` | Aktuelle Ziele (Alignment-Check) |
+| `90-DAY-GOALS/current/` | Aktuelle Ziele (Alignment-Check) |
 | `DOCUMENTATION/aufstellung.md` | Owner-Validation |
 
 ## Daten-Format
@@ -125,7 +128,7 @@ Juli 2026:
 
 **Schritt 3.** Alignment-Check.
 - Conflict mit existing constraint? Wenn jemand am 20.02. SaaStr ist und am 22.02. Investor-Meeting: ok.
-- Funding-Milestone vor Quartals-Ende: Quartals-Ziel betroffen? `90-DAY GOALS/current/` checken.
+- Funding-Milestone vor Quartals-Ende: Quartals-Ziel betroffen? `90-DAY-GOALS/current/` checken.
 
 **Schritt 4.** Zeile zur Tabelle adden. Sort nach Datum.
 
@@ -183,7 +186,7 @@ Jun  28.06. Quartalsplanung -> Q3 (constraint) - Q2-Ziele scoren
 
 ## Verknuepfte Skills
 
-- `aos-quartalsplanung` - referenziert Quartal-View
+- `aos-quarterly-sprint-plan` - referenziert Quartal-View
 - `aos-90day-goals` - Alignment-Check
 - `aos-klarheitspause` - Schedule recurring Sessions
-- `aos-jahresplanung` - reviewt Jahres-Kalender
+- `aos-annual-review` - reviewt Jahres-Kalender

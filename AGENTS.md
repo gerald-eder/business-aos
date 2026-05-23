@@ -22,17 +22,17 @@ If a folder `../Personal AI/` exists next to this one, that is the operator's pr
 
 **Numerierte Daily Operations (6):**
 ```
-00-INBOX, 01-NOTES, 02-MEETING-NOTES, 03-TASKS, 04-PROJECTS, 05-ISSUE LIST
+INBOX, NOTES, MEETING-NOTES, TODOS, PROJECTS, ISSUES
 ```
 
 **Strategy + Cadence (7):**
 ```
-WEEKLY-TODOS, 90-DAY GOALS, HIGHLIGHTS, BIG5-MEETINGS, SCOREBOARD, DECISIONS, DAILY-LOG
+TODOS, 90-DAY-GOALS, HIGHLIGHTS, TEAM-MEETINGS, SCORECARD, DECISIONS, DAILY-LOG
 ```
 
 **Knowledge + Reference (4):**
 ```
-DOCUMENTATION, INTELLIGENCE, VALUE ENGINE MAP, PLAYBOOK LIBRARY
+DOCUMENTATION, INTELLIGENCE, VALUE-ENGINE, PLAYBOOKS
 ```
 
 **CRM (3):**
@@ -52,11 +52,11 @@ CONTENT
 
 ## How to do work
 
-- **Projects**: each project gets a folder under `04-PROJECTS/{slug}/` with `_context.md` + sub-files.
-- **Tasks**: one file per task in `03-TASKS/{status}/{slug}.md`. Move file between status-folders to change status.
-- **Issues**: similar pattern in `05-ISSUE LIST/{status}/`.
+- **Projects**: each project gets a folder under `PROJECTS/{slug}/` with `_context.md` + sub-files.
+- **Tasks**: one file per task in `TODOS/{status}/{slug}.md`. Move file between status-folders to change status.
+- **Issues**: similar pattern in `ISSUES/{status}/`.
 - **Decisions**: company-level decisions in `DECISIONS/{YYYY-MM-DD}-{slug}.md`.
-- **Meetings**: ad-hoc + customer + 1-on-1 in `02-MEETING-NOTES/{YYYY-MM-DD}-{slug}.md`. Strategy-Cadences in `BIG5-MEETINGS/{type}/`.
+- **Meetings**: ad-hoc + customer + 1-on-1 in `MEETING-NOTES/{YYYY-MM-DD}-{slug}.md`. Strategy-Cadences in `TEAM-MEETINGS/{type}/`.
 - **People**: ONE folder `PEOPLE/{slug}.md`. Differentiated via `person_type:` frontmatter.
 - **Companies**: `COMPANIES/{slug}.md`.
 - **Deals**: `PIPELINES/{kunden|talents|financing|mergers-and-acquisitions}/{slug}.md`.
@@ -65,11 +65,11 @@ Never invent a "scratch" or "workspace" folder. Never write to workspace root.
 
 ## Skills + SOPs + Workflows
 
-Three capability layers under `PLAYBOOK LIBRARY/`:
+Three capability layers under `PLAYBOOKS/`:
 
-- **`PLAYBOOK LIBRARY/skills/`** — atomic AI capabilities (Hormozi-Core-4, Value-Equation, Grand-Slam-Offer, Decision-Toolkit, etc.)
-- **`PLAYBOOK LIBRARY/sops/`** — Standard Operating Procedures (manual processes)
-- **`PLAYBOOK LIBRARY/workflows/`** — Orchestrated multi-step workflows
+- **`PLAYBOOKS/skills/`** — atomic AI capabilities (Hormozi-Core-4, Value-Equation, Grand-Slam-Offer, Decision-Toolkit, etc.)
+- **`PLAYBOOKS/sops/`** — Standard Operating Procedures (manual processes)
+- **`PLAYBOOKS/workflows/`** — Orchestrated multi-step workflows
 
 Plus Claude-Code-specific skills under `.claude/skills/` (auto-discovered by Claude Code).
 
@@ -82,13 +82,13 @@ DOCUMENTATION/vision-traction.md      (V/TO: 10-year + 3-year picture)
   ↓
 DOCUMENTATION/annual-goals/{slug}.md   (Annual Company Goals)
   ↓
-90-DAY GOALS/current/{slug}.md         (Quarterly Rocks)
+90-DAY-GOALS/current/{slug}.md         (Quarterly 90-Day Goals)
   ↓
-04-PROJECTS/{slug}/                    (Initiatives)
+PROJECTS/{slug}/                    (Initiatives)
   ↓
-03-TASKS/open/{slug}.md                (Execution)
+TODOS/open/{slug}.md                (Execution)
   ↓
-WEEKLY-TODOS/{week}.md                 (Weekly Top-Focus — wikilinks to 03-TASKS)
+TODOS/{week}.md                 (Weekly Top-Focus — wikilinks to TODOS)
   ↓
 DAILY-LOG/{date}.md                    (Daily activity)
 ```

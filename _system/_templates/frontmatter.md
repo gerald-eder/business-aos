@@ -49,20 +49,20 @@ Discriminator-Property. Welcher Typ Note ist das. Bestimmt:
 | `90day-ziel` | Quartals-Ziel | aos-90day-goals |
 | `scoreboard-week` | Wochen-Scoreboard-Eintrag | aos-scoreboard |
 | `scoreboard-metrics` | Metric-Definitionen | aos-scoreboard |
-| `aufstellung` | Org-Chart | aos-aufstellung |
-| `wochenmeeting` | 90-min Tactical | aos-wochenmeeting |
+| `aufstellung` | Org-Chart | aos-teamaufstellung |
+| `weekly-scorecard-meeting` | 90-min Tactical | aos-weekly-scorecard-meeting |
 | `1on1` | Quartals-1on1 | aos-1on1 |
-| `jahresplanung` | Jahres-Offsite | aos-jahresplanung |
-| `quartalsplanung` | Halbtag Quartals-Session | aos-quartalsplanung |
+| `annual-review` | Jahres-Offsite | aos-annual-review |
+| `quarterly-sprint-plan` | Halbtag Quartals-Session | aos-quarterly-sprint-plan |
 | `kickoff` | AOS-Einfuehrungs-Session | aos-kickoff |
 | `org-checkup` | 20-Fragen-Health-Assessment | aos-org-checkup |
 | `aufgaben-audit` | 4-Quadranten-Delegations-Audit | aos-aufgaben-audit |
 | `klarheitspause` | Strategie-Reflexion | aos-klarheitspause |
 | `markt-kalender-event` | Event im Kalender | aos-markt-kalender |
 | `people-review` | Quartals-Personen-Review | aos-people-review |
-| `thema` | Issue im Issue-Loesen-Prozess | aos-issue-loesen |
+| `thema` | Issue im Issue-Loesen-Prozess | aos-issue-fixing |
 | `aufgabe` | Aufgabe / Task | aos-tasks |
-| `prozess` | SOP / Prozess-Doku | aos-prozesse |
+| `prozess` | SOP / Prozess-Doku | aos-playbooks |
 | `weekly-todos` | Wochenliste | aos-tasks |
 | `meeting` | Ad-hoc Meeting (Customer, Vendor, etc.) | - |
 | `decision` | Decision Record | - |
@@ -77,7 +77,7 @@ Discriminator-Property. Welcher Typ Note ist das. Bestimmt:
 
 ### `status` (text)
 
-Workflow-Status. Folder-as-Status-Folders (`03-TASKS/`, `05-ISSUE LIST/`) ignorieren das.
+Workflow-Status. Folder-as-Status-Folders (`TODOS/`, `ISSUES/`) ignorieren das.
 
 **Wertebereich:**
 - `draft` — Entwurf
@@ -119,7 +119,7 @@ Konzept-Referenzen. Cross-Cutting Topics die ueber Tag-Hierarchie hinausgehen. H
 
 ### `projects` (multitext)
 
-Projekt-Referenzen. Wikilinks zu `04-PROJECTS/{slug}/` oder Notion-URLs.
+Projekt-Referenzen. Wikilinks zu `PROJECTS/{slug}/` oder Notion-URLs.
 
 ### `processed` (checkbox)
 
@@ -142,12 +142,12 @@ Beim Triage-Workflow parst die KI dieses Feld deterministisch (siehe `_rules.md`
 |---|---|
 | `meeting` | `attendees: []`, `date: YYYY-MM-DD`, `meeting-type: customer\|internal\|1on1\|board` |
 | `decision` | `decided: YYYY-MM-DD`, `decision-owner: [[PEOPLE/...]]`, `reversibility: reversible\|irreversible` |
-| `aufgabe` | `id: aufgabe-NNN`, `owner: [[PEOPLE/...]]`, `due: YYYY-MM-DD`, `source: wochenmeeting\|issue-loesung\|1on1\|adhoc` |
+| `aufgabe` | `id: aufgabe-NNN`, `owner: [[PEOPLE/...]]`, `due: YYYY-MM-DD`, `source: weekly-scorecard-meeting\|issue-loesung\|1on1\|adhoc` |
 | `thema` | `id: thema-NNN`, `priority: 1-5`, `category: team\|prozess\|daten\|vision\|umsetzung`, `ids_stage: identifiziert\|diskutiert\|geloest` |
 | `90day-ziel` | `id: ziel-NNN`, `owner: [[PEOPLE/...]]`, `quarter: YYYY-QN`, `due: YYYY-MM-DD` |
 | `scoreboard-week` | `week: YYYY-WNN`, `recorded: YYYY-MM-DD`, `recorded_by: [[PEOPLE/...]]` |
 | `1on1` | `person: [[PEOPLE/...]]`, `manager: [[PEOPLE/...]]`, `quarter: YYYY-QN`, `date: YYYY-MM-DD` |
-| `wochenmeeting` | `date: YYYY-MM-DD`, `attendees: []`, `avg_rating: float` |
+| `weekly-scorecard-meeting` | `date: YYYY-MM-DD`, `attendees: []`, `avg_rating: float` |
 | `org-checkup` | `date: YYYY-MM-DD`, `participants: []`, `overall_score: float`, `component_scores: {}` |
 | `web-clip` | `clipping-type: article\|swipe\|product\|competitor\|youtube`, `source: URL`, `date: YYYY-MM-DD` |
 | `person` | `person_type: employee\|contact\|candidate\|lead\|partner\|vendor`, `seat: [[DOCUMENTATION/aufstellung]]` |
@@ -166,7 +166,7 @@ business: umsatzai
 area:
 tags: [meeting, customer]
 topics: [onboarding]
-projects: [[04-PROJECTS/umsatzai-onboarding-v2]]
+projects: [[PROJECTS/umsatzai-onboarding-v2]]
 processed: true
 note-to-ai:
 attendees: [[[PEOPLE/anna-mueller]], [[PEOPLE/gerald-eder]], [[PEOPLE/markus-knoll]]]
@@ -206,7 +206,7 @@ business: umsatzai
 area:
 tags: [90-day-goal]
 topics: [beta-launch]
-projects: [[04-PROJECTS/umsatzai-beta-program]]
+projects: [[PROJECTS/umsatzai-beta-program]]
 processed: true
 note-to-ai:
 id: ziel-001

@@ -24,7 +24,7 @@ business:     # leer wenn personal
 area:         # leer wenn business
 tags: []
 topics: []          # multitext, Konzept-Refs
-projects: []        # multitext, Wikilinks zu 04-PROJECTS/ oder Notion-URLs
+projects: []        # multitext, Wikilinks zu PROJECTS/ oder Notion-URLs
 processed: false    # nur bei Inbox-Items + Web-Clippings
 note-to-ai: ""      # Freitext fuer KI-Triage
 ```
@@ -37,7 +37,7 @@ meeting | task | issue | sop | playbook | decision | synthesis | review
 
 # AOS-Cadence (per Skill)
 vision-doc | 90day-ziel | scoreboard-week | scoreboard-metrics | aufstellung |
-wochenmeeting | 1on1 | jahresplanung | quartalsplanung | kickoff |
+weekly-scorecard-meeting | 1on1 | annual-review | quarterly-sprint-plan | kickoff |
 org-checkup | aufgaben-audit | klarheitspause | markt-kalender-event |
 people-review | thema | aufgabe | prozess | weekly-todos | scoreboard-entry
 
@@ -94,14 +94,14 @@ Default DE. Denglish OK. Never force translation. Match the user's language.
 
 ## 4. Folder-as-Status
 
-For `03-TASKS/` and `05-ISSUE LIST/`, status equals folder location:
+For `TODOS/` and `ISSUES/`, status equals folder location:
 
-- `03-TASKS/open/`, `03-TASKS/in-progress/`, `03-TASKS/done/`, `03-TASKS/cancelled/`
-- `05-ISSUE LIST/open/`, `05-ISSUE LIST/in-progress/`, `05-ISSUE LIST/resolved/`, `05-ISSUE LIST/wontfix/`
+- `TODOS/open/`, `TODOS/in-progress/`, `TODOS/done/`, `TODOS/cancelled/`
+- `ISSUES/open/`, `ISSUES/in-progress/`, `ISSUES/resolved/`, `ISSUES/wontfix/`
 
 Move files between folders to change status; don't edit `status:` frontmatter for these.
 
-For `04-PROJECTS/`, `90-DAY GOALS/`, `DECISIONS/`, etc.: `status:` lives in frontmatter.
+For `PROJECTS/`, `90-DAY-GOALS/`, `DECISIONS/`, etc.: `status:` lives in frontmatter.
 
 `owner:` frontmatter wikilink to `PEOPLE/{slug}` mandatory for actionable items.
 
@@ -109,18 +109,18 @@ For `04-PROJECTS/`, `90-DAY GOALS/`, `DECISIONS/`, etc.: `status:` lives in fron
 
 | Phrase | Action |
 |---|---|
-| "what's open?" | Walk `03-TASKS/open/` + `03-TASKS/in-progress/` + `05-ISSUE LIST/open/` |
-| "what did I miss?" | Scan `02-MEETING-NOTES/` last 7d + `00-INBOX/` |
+| "what's open?" | Walk `TODOS/open/` + `TODOS/in-progress/` + `ISSUES/open/` |
+| "what did I miss?" | Scan `MEETING-NOTES/` last 7d + `INBOX/` |
 | "let's realign" | Re-read `DOCUMENTATION/ueberblick.md` + `strategie.md` + `vision-traction.md` |
 | "let's start fresh" | Discard current thread context |
-| "weekly review" | Walk `SCOREBOARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY GOALS/current/` |
+| "weekly review" | Walk `SCORECARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY-GOALS/current/` |
 | "close day" | Write `DAILY-LOG/{today}.md` evening reflection |
 
 ## 6. Wiki Operations
 
 Three-ops model:
 
-- **Ingest**: capture new info into right folder (00-INBOX, 02-MEETING-NOTES, etc.) with frontmatter and Wikilinks.
+- **Ingest**: capture new info into right folder (INBOX, MEETING-NOTES, etc.) with frontmatter and Wikilinks.
 - **Query**: read existing notes. Use `grep` for keyword scan. Read full file only when scan identifies relevance.
 - **Lint**: maintenance. Find orphan notes, broken Wikilinks, stale entries, missing frontmatter.
 
@@ -171,10 +171,10 @@ Goal-Hierarchy ist EOS-Style:
 ```
 DOCUMENTATION/vision-traction.md (V/TO: 10y + 3y picture)
   └─ DOCUMENTATION/annual-goals/{slug}.md (Annual Company Goals)
-      └─ 90-DAY GOALS/current/{slug}.md (Quarterly Rocks)
-          └─ 04-PROJECTS/{slug}/ (Initiatives)
-              └─ 03-TASKS/open/{slug}.md (Execution)
-                  └─ WEEKLY-TODOS/{week}.md (Weekly Top-Focus, Wikilinks)
+      └─ 90-DAY-GOALS/current/{slug}.md (Quarterly 90-Day Goals)
+          └─ PROJECTS/{slug}/ (Initiatives)
+              └─ TODOS/open/{slug}.md (Execution)
+                  └─ TODOS/{week}.md (Weekly Top-Focus, Wikilinks)
                       └─ DAILY-LOG/{date}.md (Daily Activity)
 ```
 

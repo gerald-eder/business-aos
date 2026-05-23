@@ -26,26 +26,24 @@ Markdown-Files die jede KI nativ liest. AOS-Workflows als `.claude/skills/aos-*/
 
 | Folder | Inhalt |
 |---|---|
-| `00-INBOX/` | Transient Capture (Openclaw, Voice, Email) |
-| `01-NOTES/` | Synthesis, Thinking, Research |
-| `02-MEETING-NOTES/` | Alle Meetings (Customer, Internal, 1-on-1, Calls) |
-| `03-TASKS/` | Execution (folder-as-status) |
-| `04-PROJECTS/` | Initiatives mit Endpunkt |
-| `05-ISSUE LIST/` | Problems (folder-as-status) |
+| `INBOX/` | Transient Capture (Openclaw, Voice, Email) |
+| `NOTES/` | Synthesis, Thinking, Research |
+| `MEETING-NOTES/` | Alle Meetings (Customer, Internal, 1-on-1, Calls) |
+| `TODOS/` | Execution (folder-as-status) |
+| `PROJECTS/` | Initiatives mit Endpunkt |
+| `ISSUES/` | Problems (folder-as-status) |
 
 ### Strategy + Cadence (9)
 
 | Folder | Inhalt |
 |---|---|
-| `WEEKLY-TODOS/` | Wöchentliche Top-Focus (curated subset of 03-TASKS) |
-| `90-DAY GOALS/` | Quartals-Ziele (current/, archive/YYYY-QN/) |
+| `TODOS/` | Wöchentliche Top-Focus (curated subset of TODOS) |
+| `90-DAY-GOALS/` | Quartals-Ziele (current/, archive/YYYY-QN/) |
 | `HIGHLIGHTS/` | Wins, Lessons, Headlines |
-| `BIG5-MEETINGS/` | Strategy-Cadences (wochenmeeting, 1on1s, quartalsplanung, jahresplanung, kickoff) |
-| `SCOREBOARD/` | KPI Tracking + `_weekly/YYYY-WNN.md` |
+| `TEAM-MEETINGS/` | Strategy-Cadences (weekly-scorecard-meeting, 1on1s, quarterly-sprint-plan, annual-review, kickoff) |
+| `SCORECARD/` | KPI Tracking + `_weekly/YYYY-WNN.md` |
 | `DECISIONS/` | Decision Records (mit "Why") |
 | `DAILY-LOG/` | Append-Only Daily Activity Log |
-| `MARKT-KALENDER/` | Rolling 6-Monats-Event-Kalender (single file) |
-| `KLARHEITSPAUSEN/` | Strategie-Reflexion-Sessions |
 
 ### Knowledge + Reference (4)
 
@@ -53,8 +51,8 @@ Markdown-Files die jede KI nativ liest. AOS-Workflows als `.claude/skills/aos-*/
 |---|---|
 | `DOCUMENTATION/` | Identity (ueberblick, marke, strategie, icp, tools, richtlinien), vision-traction, annual-goals/, team/, glossary/, history/, templates/ |
 | `INTELLIGENCE/` | Competitors + Market Research |
-| `VALUE ENGINE MAP/` | Wert-schaffende Mechaniken |
-| `PLAYBOOK LIBRARY/` | Skills + SOPs + Workflows |
+| `VALUE-ENGINE/` | Wert-schaffende Mechaniken |
+| `PLAYBOOKS/` | Skills + SOPs + Workflows |
 
 ### CRM (3)
 
@@ -90,9 +88,9 @@ Markdown-Files die jede KI nativ liest. AOS-Workflows als `.claude/skills/aos-*/
 | **Ziel-Cascade** | Vision → 1-Jahres-Plan → 90-Day-Ziele → Projekte → Aufgaben → Wochenliste → Daily-Log |
 | **ONE-People-DB** | `PEOPLE/` SSoT. Employees, Contacts, Talents, Leads via `person_type:` Frontmatter. Plus `_reviews/` + `_audits/` Sub-Container. |
 | **4 Pipelines** | Kunden, Talents, Financing, Mergers & Acquisitions |
-| **BIG5-MEETINGS** | Strategy-Cadences mit Sub-Foldern (wochenmeeting, 1on1s, quartalsplanung, jahresplanung, kickoff) |
+| **TEAM-MEETINGS** | Strategy-Cadences mit Sub-Foldern (weekly-scorecard-meeting, 1on1s, quarterly-sprint-plan, annual-review, kickoff) |
 | **Sub-Folder CLAUDE.md** | Jeder Top-Level + wichtige Mid-Level Folder hat eigenes Routing-Manifest |
-| **Hormozi-Integration** | Core 4, Value Equation, Grand Slam Offer als Skills in `PLAYBOOK LIBRARY/skills/` (komplementaer zu AOS-Skills) |
+| **Hormozi-Integration** | Core 4, Value Equation, Grand Slam Offer als Skills in `PLAYBOOKS/skills/` (komplementaer zu AOS-Skills) |
 | **Notion-Mapping** | `docs/notion-mapping.md` dokumentiert Folder ↔ Notion-DB-Mapping (scalable.co + EOS-Minimal) |
 | **Tool-agnostisch** | `AGENTS.md` lesen Claude, Codex, Cursor, Gemini nativ |
 
@@ -115,10 +113,10 @@ Details in [`INSTALL.md`](INSTALL.md).
 
 | Framework | Integration |
 |---|---|
-| **EOS (Entrepreneurial Operating System)** | `DOCUMENTATION/vision-traction.md` (V/TO), `90-DAY GOALS/` (Rocks), `SCOREBOARD/`, `05-ISSUE LIST/`, `DOCUMENTATION/team/aufstellung.md` (Accountability Chart), `BIG5-MEETINGS/weekly-l10/`, `HIGHLIGHTS/` (Headlines) |
+| **EOS (Entrepreneurial Operating System)** | `DOCUMENTATION/vision-traction.md` (V/TO), `90-DAY-GOALS/` (90-Day Goals), `SCORECARD/`, `ISSUES/`, `DOCUMENTATION/team/aufstellung.md` (Accountability Chart), `TEAM-MEETINGS/weekly-l10/`, `HIGHLIGHTS/` (Headlines) |
 | **scalable.co Company OS** | 1:1 Folder-Mapping siehe [`docs/notion-mapping.md`](docs/notion-mapping.md) |
-| **Hormozi Core 4** | `PLAYBOOK LIBRARY/skills/hormozi-core-4.md` (Framework) + per-Channel SOPs in `PLAYBOOK LIBRARY/sops/` |
-| **Hormozi Value Equation, Grand Slam Offer** | `PLAYBOOK LIBRARY/skills/hormozi-*.md` |
+| **Hormozi Core 4** | `PLAYBOOKS/skills/hormozi-core-4.md` (Framework) + per-Channel SOPs in `PLAYBOOKS/sops/` |
+| **Hormozi Value Equation, Grand Slam Offer** | `PLAYBOOKS/skills/hormozi-*.md` |
 | **Karpathy 3-Ops (Ingest/Query/Lint)** | `_rules.md` §6 |
 
 ---

@@ -7,7 +7,7 @@ Diese Datei dokumentiert die 1:1-Korrespondenz zwischen Business AOS Folder-Stru
 | Template | Quelle | Style |
 |---|---|---|
 | **scalable.co Company OS** | team-e.notion.site | Komplettes Company OS mit 4 Pipelines, Job Roles, Wiki |
-| **EOS Minimal Template** | team-e.notion.site (Simo) | EOS-Pure: V/TO, Goals, Rocks, Scorecard, Issues, To-Dos, L10-Meetings, People, Documentation |
+| **EOS Minimal Template** | team-e.notion.site (Simo) | EOS-Pure: V/TO, Goals, 90-Day Goals, Scorecard, Issues, To-Dos, L10-Meetings, People, Documentation |
 | **Thomas Frank Ultimate Brain** | thomasjfrank.com | Tasks, Notes, Projects, Goals, People — universal |
 
 ## Mapping: Business AOS Folder ↔ Notion DBs
@@ -16,25 +16,25 @@ Diese Datei dokumentiert die 1:1-Korrespondenz zwischen Business AOS Folder-Stru
 
 | Business AOS | scalable Company OS | EOS Minimal |
 |---|---|---|
-| `00-INBOX/` | (Quick-Capture Page) | (n/a) |
-| `01-NOTES/` | **„Notizen"** DB (Firmen Wiki) | (Documentation) |
-| `02-MEETING-NOTES/` | **„Meetings"** + **„Calls & Meetings Log"** | (Documentation pages) |
-| `03-TASKS/` | **„Tasks"** (private nav) | **„To-Dos"** DB ⭐ |
-| `04-PROJECTS/` | **„Projekte"** DB ⭐ | (n/a) |
-| `05-ISSUE LIST/` | **„Probleme"** DB ⭐ | **„Issues List"** DB ⭐ |
+| `INBOX/` | (Quick-Capture Page) | (n/a) |
+| `NOTES/` | **„Notizen"** DB (Firmen Wiki) | (Documentation) |
+| `MEETING-NOTES/` | **„Meetings"** + **„Calls & Meetings Log"** | (Documentation pages) |
+| `TODOS/` | **„Tasks"** (private nav) | **„To-Dos"** DB ⭐ |
+| `PROJECTS/` | **„Projekte"** DB ⭐ | (n/a) |
+| `ISSUES/` | **„Probleme"** DB ⭐ | **„Issues List"** DB ⭐ |
 
 ### Strategy + Cadence
 
 | Business AOS | scalable | EOS Minimal |
 |---|---|---|
-| `WEEKLY-TODOS/{week}.md` | **„Weekly To-Dos"** DB ⭐ | (Weekly view of To-Dos) |
-| `90-DAY GOALS/current/{slug}.md` | **„90-Tage Sprint"** DB ⭐ | **„Rocks"** DB ⭐ |
+| `TODOS/{week}.md` | **„Weekly To-Dos"** DB ⭐ | (Weekly view of To-Dos) |
+| `90-DAY-GOALS/current/{slug}.md` | **„90-Tage Sprint"** DB ⭐ | **„90-Day Goals"** DB ⭐ |
 | `HIGHLIGHTS/{week}-{slug}.md` | **„Updates & Announcements"** | **„Headlines"** DB ⭐ |
-| `BIG5-MEETINGS/weekly-l10/{date}.md` | **„Meetings"** DB (Department = L10) | **„Level-10 Meetings"** DB ⭐ |
-| `BIG5-MEETINGS/quarterly-offsite/` | (Off-Site Page) | (Quarterly Page) |
-| `BIG5-MEETINGS/annual-planning/` | (Annual Planning Page) | (Annual Planning) |
-| `SCOREBOARD/{metric}.md` | **„Company KPI Scoreboard"** DB ⭐ | **„Scorecard"** DB ⭐ |
-| `SCOREBOARD/_weekly/{week}-{metric}.md` | (Weekly Update) | **„Scorecard Weekly Tracker"** ⭐ |
+| `TEAM-MEETINGS/weekly-l10/{date}.md` | **„Meetings"** DB (Department = L10) | **„Level-10 Meetings"** DB ⭐ |
+| `TEAM-MEETINGS/quarterly-offsite/` | (Off-Site Page) | (Quarterly Page) |
+| `TEAM-MEETINGS/annual-planning/` | (Annual Planning Page) | (Annual Planning) |
+| `SCORECARD/{metric}.md` | **„Company KPI Scoreboard"** DB ⭐ | **„Scorecard"** DB ⭐ |
+| `SCORECARD/_weekly/{week}-{metric}.md` | (Weekly Update) | **„Scorecard Weekly Tracker"** ⭐ |
 | `DECISIONS/{date}-{slug}.md` | (kein direktes Equivalent) | (Documentation) |
 | `DAILY-LOG/{date}.md` | (Daily Note) | (n/a) |
 
@@ -58,10 +58,10 @@ Diese Datei dokumentiert die 1:1-Korrespondenz zwischen Business AOS Folder-Stru
 | `DOCUMENTATION/templates/` | (per-DB Templates) | (Page templates) |
 | `INTELLIGENCE/competitors/` | (Wiki) | (n/a) |
 | `INTELLIGENCE/market/` | (Wiki) | (n/a) |
-| `VALUE ENGINE MAP/{engine}.md` | **„Value Engines"** Page ⭐ | (n/a) |
-| `PLAYBOOK LIBRARY/skills/` | (Wiki Frameworks) | (Documentation) |
-| `PLAYBOOK LIBRARY/sops/` | **„Playbook Library"** ⭐ | (Documentation) |
-| `PLAYBOOK LIBRARY/workflows/` | „Playbook Library" | (Documentation) |
+| `VALUE-ENGINE/{engine}.md` | **„Value Engines"** Page ⭐ | (n/a) |
+| `PLAYBOOKS/skills/` | (Wiki Frameworks) | (Documentation) |
+| `PLAYBOOKS/sops/` | **„Playbook Library"** ⭐ | (Documentation) |
+| `PLAYBOOKS/workflows/` | „Playbook Library" | (Documentation) |
 
 ### CRM
 
@@ -87,11 +87,11 @@ Diese Datei dokumentiert die 1:1-Korrespondenz zwischen Business AOS Folder-Stru
 
 | Convention | Beispiel | Begründung |
 |---|---|---|
-| `00-05` Prefix | `00-INBOX`, `03-TASKS` | Daily Operations Workflow-Reihenfolge sichtbar |
+| `00-05` Prefix | `INBOX`, `TODOS` | Daily Operations Workflow-Reihenfolge sichtbar |
 | UPPERCASE | `DECISIONS`, `PEOPLE` | Top-Level Operational + Knowledge Folders |
 | lowercase | `docs/`, `.claude/` | System-Folders (nicht business-content) |
-| Leerzeichen erlaubt | `05-ISSUE LIST`, `90-DAY GOALS`, `VALUE ENGINE MAP`, `PLAYBOOK LIBRARY` | Lesbarkeit > Shell-Quoting |
-| kebab-case (Sub-Folder) | `90-DAY GOALS/current/`, `PIPELINES/mergers-and-acquisitions/` | Konsistenz |
+| Leerzeichen erlaubt | `ISSUES`, `90-DAY-GOALS`, `VALUE-ENGINE`, `PLAYBOOKS` | Lesbarkeit > Shell-Quoting |
+| kebab-case (Sub-Folder) | `90-DAY-GOALS/current/`, `PIPELINES/mergers-and-acquisitions/` | Konsistenz |
 
 ## Bidirektionaler Sync — Konzept
 

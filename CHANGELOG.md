@@ -60,25 +60,25 @@ EOS-Workflows als ausführbare Claude-Code-Skills, hart neutralisiert (kein EOS-
 
 **Vision + Strategie (4):**
 - `aos-vision` — Vision-Doc mit 8 Sektionen (Kernwerte / Sweet-Spot / 10-Jahres-Ziel / Marketing-Strategie / 3-Jahres-Bild / 1-Jahres-Plan / Top-Quartals-Ziele / Themen). Schreibt `DOCUMENTATION/vision-traction.md`.
-- `aos-90day-goals` — Quartals-Prioritäten mit Setting/Tracking/Scoring-Modi, 3-7 pro Person, binary Scoring, 80%+ Completion-Target. Schreibt `90-DAY GOALS/current/ziel-NNN-{slug}.md`.
-- `aos-scoreboard` — 5-15 Wochen-Metriken mit Define/Log/Trend-Modi, 13-Wochen-Trend-Analyse. Schreibt `SCOREBOARD/metrics.md` + `SCOREBOARD/_weekly/`.
-- `aos-aufstellung` — Org-Struktur mit Seats + 5 Rollen pro Seat + Audit-Modus. Schreibt `DOCUMENTATION/aufstellung.md`.
+- `aos-90day-goals` — Quartals-Prioritäten mit Setting/Tracking/Scoring-Modi, 3-7 pro Person, binary Scoring, 80%+ Completion-Target. Schreibt `90-DAY-GOALS/current/ziel-NNN-{slug}.md`.
+- `aos-scoreboard` — 5-15 Wochen-Metriken mit Define/Log/Trend-Modi, 13-Wochen-Trend-Analyse. Schreibt `SCORECARD/metrics.md` + `SCORECARD/_weekly/`.
+- `aos-teamaufstellung` — Org-Struktur mit Seats + 5 Rollen pro Seat + Audit-Modus. Schreibt `DOCUMENTATION/aufstellung.md`.
 
 **Operations + Cadence (4):**
-- `aos-wochenmeeting` — 90-Minuten Tactical mit 7-Sektionen-Agenda (Segue/Scoreboard/Ziel-Review/Headlines/Aufgaben-Review/Themen-Lösung/Schluss). Live-Mode + Transcript-Mode (Apple Voice Memos-Workflow mit 2 Break-Points). Schreibt `BIG5-MEETINGS/wochenmeeting/YYYY-MM-DD.md`.
-- `aos-issue-loesen` — Identify-Discuss-Solve 3-Stufen-Verfahren mit 5-Whys-Wurzelanalyse. Schreibt `05-ISSUE LIST/{open,resolved,wontfix}/thema-NNN-{slug}.md`.
-- `aos-tasks` — Aufgaben mit Owner + Faelligkeit + Source, folder-as-status, Completion-Rate-Berechnung, Wochenliste. Schreibt `03-TASKS/{open,in-progress,done,cancelled}/aufgabe-NNN-{slug}.md` + `WEEKLY-TODOS/YYYY-WNN.md`.
-- `aos-prozesse` — SOP-Dokumentation mit FBA-Score (Followed-By-All), Vereinfachen-Modus, Audit-Modus. Schreibt `PLAYBOOK LIBRARY/sops/prozess-NNN-{slug}.md`.
+- `aos-weekly-scorecard-meeting` — 90-Minuten Tactical mit 7-Sektionen-Agenda (Segue/Scoreboard/Ziel-Review/Headlines/Aufgaben-Review/Themen-Lösung/Schluss). Live-Mode + Transcript-Mode (Apple Voice Memos-Workflow mit 2 Break-Points). Schreibt `TEAM-MEETINGS/weekly-scorecard-meeting/YYYY-MM-DD.md`.
+- `aos-issue-fixing` — Identify-Discuss-Solve 3-Stufen-Verfahren mit 5-Whys-Wurzelanalyse. Schreibt `ISSUES/{open,resolved,wontfix}/thema-NNN-{slug}.md`.
+- `aos-tasks` — Aufgaben mit Owner + Faelligkeit + Source, folder-as-status, Completion-Rate-Berechnung, Wochenliste. Schreibt `TODOS/{open,in-progress,done,cancelled}/aufgabe-NNN-{slug}.md` + `TODOS/YYYY-WNN.md`.
+- `aos-playbooks` — SOP-Dokumentation mit FBA-Score (Followed-By-All), Vereinfachen-Modus, Audit-Modus. Schreibt `PLAYBOOKS/sops/prozess-NNN-{slug}.md`.
 
 **People (3):**
 - `aos-people-review` — Kernwerte-Rating + VWK-Check (Versteht/Will/Kann), 4 Statuses, Three-Strikes-Regel. Schreibt `PEOPLE/_reviews/YYYY-QN/{slug}.md`.
-- `aos-1on1` — Quartals-Bilateral mit 5-Punkte-Agenda (Kernwerte/VWK/Ziele/Rollen/Feedback). Two-way dialog, kein Performance-Review. Schreibt `BIG5-MEETINGS/1on1s/YYYY-QN/{slug}.md`.
+- `aos-1on1` — Quartals-Bilateral mit 5-Punkte-Agenda (Kernwerte/VWK/Ziele/Rollen/Feedback). Two-way dialog, kein Performance-Review. Schreibt `TEAM-MEETINGS/1on1s/YYYY-QN/{slug}.md`.
 - `aos-aufgaben-audit` — 4-Quadranten-Matrix (Liebe-Toll / Mag-Gut / Mag-Nicht-Gut / Nicht-Mag-Nicht-Gut). Delegations-Plan + Progress-Review. Ziel 80%+ Zeit in Q1. Schreibt `PEOPLE/_audits/{slug}-{date}.md`.
 
 **Planungs-Zyklen (3):**
-- `aos-quartalsplanung` — Halbtag mit 6-Sektionen-Agenda (Scoring outgoing / Scoreboard-Trends / Vision-Check / Themen-Sweep / Neue Ziele / Schluss). Orchestriert andere Skills. Schreibt `BIG5-MEETINGS/quartalsplanung/YYYY-QN.md`.
-- `aos-jahresplanung` — 2-Tage Offsite mit 7-Sektionen-Agenda. Vollständiger Vision-Refresh + Q1-Ziele-Setting. Schreibt `BIG5-MEETINGS/jahresplanung/YYYY.md`.
-- `aos-kickoff` — Implementation-Kickoff: Fokus-Tag + Vision-Tag 1 + Vision-Tag 2 (~30-Tage-Abstände). Einmalig zur AOS-Einführung. Schreibt `BIG5-MEETINGS/kickoff/`.
+- `aos-quarterly-sprint-plan` — Halbtag mit 6-Sektionen-Agenda (Scoring outgoing / Scoreboard-Trends / Vision-Check / Themen-Sweep / Neue Ziele / Schluss). Orchestriert andere Skills. Schreibt `TEAM-MEETINGS/quarterly-sprint-plan/YYYY-QN.md`.
+- `aos-annual-review` — 2-Tage Offsite mit 7-Sektionen-Agenda. Vollständiger Vision-Refresh + Q1-Ziele-Setting. Schreibt `TEAM-MEETINGS/annual-review/YYYY.md`.
+- `aos-kickoff` — Implementation-Kickoff: Fokus-Tag + Vision-Tag 1 + Vision-Tag 2 (~30-Tage-Abstände). Einmalig zur AOS-Einführung. Schreibt `TEAM-MEETINGS/kickoff/`.
 
 **Health + Reflexion (3):**
 - `aos-org-checkup` — 20-Fragen-Assessment über Six-Components (Vision/Team/Daten/Themen/Prozess/Umsetzung), 1-5-Rating pro Person, Score pro Saeule + Overall, Alignment-Gaps. Schreibt `DOCUMENTATION/checkups/YYYY-MM-DD.md`.
@@ -93,7 +93,7 @@ EOS-Workflows als ausführbare Claude-Code-Skills, hart neutralisiert (kein EOS-
 
 - `MARKT-KALENDER/` — Single-File-Event-Kalender.
 - `KLARHEITSPAUSEN/` — Reflexions-Files pro Session.
-- `BIG5-MEETINGS/wochenmeeting/`, `/1on1s/YYYY-QN/`, `/quartalsplanung/`, `/jahresplanung/`, `/kickoff/` — Sub-Folder pro Meeting-Typ.
+- `TEAM-MEETINGS/weekly-scorecard-meeting/`, `/1on1s/YYYY-QN/`, `/quarterly-sprint-plan/`, `/annual-review/`, `/kickoff/` — Sub-Folder pro Meeting-Typ.
 - `DOCUMENTATION/checkups/` — Org-Checkup-Results.
 - `PEOPLE/_reviews/YYYY-QN/` und `PEOPLE/_audits/` — Person-Reviews und Aufgaben-Audits.
 
@@ -101,7 +101,7 @@ Total Top-Level-Folder: 23 (war 21).
 
 ### Added — Skill-Konvention
 
-- **Hard-neutralisierte EOS-Begriffe:** V/TO → Vision-Doc, Rock → 90-Day-Ziel, L10 → Wochenmeeting, IDS → Issue-Lösen, GWC → VWK (Versteht/Will/Kann), Delegate-Elevate → Aufgaben-Audit, Clarity-Break → Klarheitspause, Accountability-Chart → Aufstellung, V/TO-Refresh → Jahresplanung, Quarterly-Conversation → 1on1.
+- **Hard-neutralisierte EOS-Begriffe:** V/TO → Vision-Doc, 90-Day Goal → 90-Day-Ziel, L10 → Wochenmeeting, IDS → Issue-Lösen, GWC → VWK (Versteht/Will/Kann), Delegate-Elevate → Aufgaben-Audit, Clarity-Break → Klarheitspause, Accountability-Chart → Aufstellung, V/TO-Refresh → Jahresplanung, Quarterly-Conversation → 1on1.
 - **Sequentielle IDs:** `{type}-NNN-{slug}.md` für Ziele, Themen, Prozesse, Aufgaben. Pro Container zero-padded sequential.
 - **Single-Source-of-Truth pro Skill:** Andere Skills lesen, nur Owner-Skill schreibt. Cross-Validation gegen Aufstellung für Seat-Owner-Matches.
 
@@ -135,20 +135,20 @@ Für Users auf v3.0.0:
 
 **Numerierte Daily Operations (6):**
 
-- `00-INBOX/` — Transient Capture (Openclaw, Voice, Email)
-- `01-NOTES/` — Synthesis, Thinking, Research
-- `02-MEETING-NOTES/` — Alle ad-hoc Meetings (Customer, Internal, 1-on-1)
-- `03-TASKS/` — Execution (folder-as-status: open/in-progress/done/cancelled)
-- `04-PROJECTS/` — Initiatives mit Endpunkt
-- `05-ISSUE LIST/` — Problems (folder-as-status: open/in-progress/resolved/wontfix)
+- `INBOX/` — Transient Capture (Openclaw, Voice, Email)
+- `NOTES/` — Synthesis, Thinking, Research
+- `MEETING-NOTES/` — Alle ad-hoc Meetings (Customer, Internal, 1-on-1)
+- `TODOS/` — Execution (folder-as-status: open/in-progress/done/cancelled)
+- `PROJECTS/` — Initiatives mit Endpunkt
+- `ISSUES/` — Problems (folder-as-status: open/in-progress/resolved/wontfix)
 
 **Strategy + Cadence (7):**
 
-- `WEEKLY-TODOS/` — Wöchentliche Top-Focus (curated subset of 03-TASKS via Wikilinks)
-- `90-DAY GOALS/` — Quarterly Rocks (current/, archive/)
+- `TODOS/` — Wöchentliche Top-Focus (curated subset of TODOS via Wikilinks)
+- `90-DAY-GOALS/` — Quarterly 90-Day Goals (current/, archive/)
 - `HIGHLIGHTS/` — Wins, Lessons, EOS-Headlines
-- `BIG5-MEETINGS/` — Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual, Board)
-- `SCOREBOARD/` — KPI Scoreboard + Weekly Tracker
+- `TEAM-MEETINGS/` — Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual, Board)
+- `SCORECARD/` — KPI Scoreboard + Weekly Tracker
 - `DECISIONS/` — Decision Records (mit "Why")
 - `DAILY-LOG/` — Append-Only Daily Activity Log
 
@@ -156,8 +156,8 @@ Für Users auf v3.0.0:
 
 - `DOCUMENTATION/` — Identity (ueberblick, marke, strategie, wunschkunde-icp, tools, richtlinien), vision-traction, annual-goals/, team/ (aufstellung + teams + job-roles), glossary/, history/, templates/
 - `INTELLIGENCE/` — Competitor + Market Research
-- `VALUE ENGINE MAP/` — Wert-schaffende Mechaniken
-- `PLAYBOOK LIBRARY/` — skills/ (atomic AI capabilities), sops/ (Standard Operating Procedures), workflows/ (orchestrated multi-step)
+- `VALUE-ENGINE/` — Wert-schaffende Mechaniken
+- `PLAYBOOKS/` — skills/ (atomic AI capabilities), sops/ (Standard Operating Procedures), workflows/ (orchestrated multi-step)
 
 **CRM (3):**
 
@@ -171,28 +171,28 @@ Für Users auf v3.0.0:
 
 ### Added — Specs + Docs
 
-- **Folder-as-status für 03-TASKS + 05-ISSUE LIST.** Status ist Folder-Location, nicht Frontmatter-Property. Move file = change status.
+- **Folder-as-status für TODOS + ISSUES.** Status ist Folder-Location, nicht Frontmatter-Property. Move file = change status.
 - **Sub-Folder CLAUDE.md per Folder.** Jeder Top-Level + wichtige Mid-Level-Folder hat eigenes Routing-Manifest mit Frontmatter-Spec, Filename-Convention, Lookup-Patterns, Anti-Patterns.
 - **`docs/notion-mapping.md`** — dokumentiert 1:1-Mapping zwischen Folder und Notion Company OS DBs (scalable.co + EOS-Minimal).
-- **Hormozi-Framework-Integration.** Core 4 als atomic Skill in `PLAYBOOK LIBRARY/skills/hormozi-core-4.md`, plus Value-Equation, Grand-Slam-Offer, Money-Models, Lead-Magnets als weitere Skills.
-- **EOS-Cascade explicit.** `_rules.md` §14 dokumentiert Goal-Hierarchy von V/TO → Annual → 90-Day Rocks → Projects → Tasks → Weekly-Focus → Daily-Log.
+- **Hormozi-Framework-Integration.** Core 4 als atomic Skill in `PLAYBOOKS/skills/hormozi-core-4.md`, plus Value-Equation, Grand-Slam-Offer, Money-Models, Lead-Magnets als weitere Skills.
+- **EOS-Cascade explicit.** `_rules.md` §14 dokumentiert Goal-Hierarchy von V/TO → Annual → 90-Day 90-Day Goals → Projects → Tasks → Weekly-Focus → Daily-Log.
 
 ### Changed
 
 - **Identity-Files moved to `DOCUMENTATION/`.** `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md`, `richtlinien.md` leben jetzt unter `DOCUMENTATION/`.
-- **`company/` Folder abgeschafft.** Inhalt aufgelöst nach `DOCUMENTATION/`, `VALUE ENGINE MAP/`, `01-NOTES/`, `INTELLIGENCE/`.
+- **`company/` Folder abgeschafft.** Inhalt aufgelöst nach `DOCUMENTATION/`, `VALUE-ENGINE/`, `NOTES/`, `INTELLIGENCE/`.
 - **PEOPLE + COMPANIES als Top-Level.** Vorher `CRM/people/` + `CRM/companies/`, jetzt direkt als Top-Level-Folder.
-- **`GOALS/` aufgesplittet.** Milestones → `90-DAY GOALS/`, Headlines → `HIGHLIGHTS/`, V/TO + Annual → `DOCUMENTATION/`.
-- **`SCORECARDS/` → `SCOREBOARD/`** (EOS-Minimal-Naming).
-- **`PLAYBOOKS/` → `PLAYBOOK LIBRARY/`** (scalable.co-Naming).
-- **`MEETING-NOTES/` → `02-MEETING-NOTES/`** + neu: `BIG5-MEETINGS/` für strategische Cadences separat.
-- **Neue Folder:** `00-INBOX/`, `WEEKLY-TODOS/`, `BIG5-MEETINGS/`, `DAILY-LOG/`, `VALUE ENGINE MAP/`.
+- **`GOALS/` aufgesplittet.** Milestones → `90-DAY-GOALS/`, Headlines → `HIGHLIGHTS/`, V/TO + Annual → `DOCUMENTATION/`.
+- **`SCORECARDS/` → `SCORECARD/`** (EOS-Minimal-Naming).
+- **`PLAYBOOKS/` → `PLAYBOOKS/`** (scalable.co-Naming).
+- **`MEETING-NOTES/` → `MEETING-NOTES/`** + neu: `TEAM-MEETINGS/` für strategische Cadences separat.
+- **Neue Folder:** `INBOX/`, `TODOS/`, `TEAM-MEETINGS/`, `DAILY-LOG/`, `VALUE-ENGINE/`.
 - **CLAUDE.md, AGENTS.md, _rules.md, INSTALL.md, KONTEXT.md, README.md** alle neu geschrieben für v3-Schema.
 
 ### Removed
 
 - Alle v2-Default-Team-Folder: `marketing/`, `vertrieb/`, `fulfillment/`, `finance-hr-admin/`, `mitarbeiter/`, `meetings-intern/`, `kunden/`, `projekte/`, `prozesse/`, `ablage/`, `00-inbox/`.
-- v2-Konzept "Team = Mini-Firma mit eigenen Sub-Foldern". v3 trennt Org-Struktur (`DOCUMENTATION/team/`) von Operations (03-TASKS, 04-PROJECTS, 02-MEETING-NOTES, etc.) sauber.
+- v2-Konzept "Team = Mini-Firma mit eigenen Sub-Foldern". v3 trennt Org-Struktur (`DOCUMENTATION/team/`) von Operations (TODOS, PROJECTS, MEETING-NOTES, etc.) sauber.
 - `company/` Wrapper-Folder.
 - `CRM/` Wrapper-Folder.
 
@@ -205,15 +205,15 @@ For users on v2.0.0:
 3. Manuell migrieren:
    - `kunden/unternehmen/` → `COMPANIES/`
    - `kunden/personen/` → `PEOPLE/` (mit `person_type: contact` Frontmatter ergänzen)
-   - `kunden/meetings/` + `meetings-intern/` → `02-MEETING-NOTES/` (mit `meeting_type:` Frontmatter)
-   - `projekte/{name}/` → `04-PROJECTS/{slug}/`
+   - `kunden/meetings/` + `meetings-intern/` → `MEETING-NOTES/` (mit `meeting_type:` Frontmatter)
+   - `projekte/{name}/` → `PROJECTS/{slug}/`
    - `mitarbeiter/{name}/` → `PEOPLE/{slug}.md` (mit `person_type: employee`)
-   - `prozesse/sops/` → `PLAYBOOK LIBRARY/sops/`
-   - `prozesse/workflows/` → `PLAYBOOK LIBRARY/workflows/`
+   - `prozesse/sops/` → `PLAYBOOKS/sops/`
+   - `prozesse/workflows/` → `PLAYBOOKS/workflows/`
    - `prozesse/richtlinien/` → `DOCUMENTATION/richtlinien.md`
    - `marketing/`, `vertrieb/`, etc. → Outputs nach `CONTENT/{channel}/` ODER `PIPELINES/kunden/`, Org-Struktur nach `DOCUMENTATION/team/`
    - `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md` → `DOCUMENTATION/`
-   - `00-inbox/` content → `00-INBOX/`
+   - `00-inbox/` content → `INBOX/`
 4. `.claude/skills/` bleibt unverändert (auto-discovered by Claude Code).
 
 ## [2.0.0] — 2026-05-19

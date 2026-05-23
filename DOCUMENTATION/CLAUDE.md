@@ -8,7 +8,7 @@ applies_to: DOCUMENTATION/ — Business AOS
 
 Firmen-Dokumentation. Was die Firma definiert (Identity), wie sie organisiert ist (Team), was sie weiß (Glossary, History), welche Templates sie nutzt.
 
-NICHT hier: Wettbewerber/Markt (→ `../INTELLIGENCE/`), Skills/SOPs (→ `../PLAYBOOK LIBRARY/`), Value-Engines (→ `../VALUE ENGINE MAP/`).
+NICHT hier: Wettbewerber/Markt (→ `../INTELLIGENCE/`), Skills/SOPs (→ `../PLAYBOOKS/`), Value-Engines (→ `../VALUE-ENGINE/`).
 
 Im EOS Minimal entspricht das der „Documentation" Page. Im scalable.co verteilt auf Who-We-Are + Wiki + Team.
 
@@ -23,7 +23,7 @@ DOCUMENTATION/
 ├── tools.md                Tech-Stack + Vendors
 ├── richtlinien.md          Verbindliche Policies
 ├── vision-traction.md      EOS V/TO (10y + 3y + 1y)
-├── annual-goals/           Annual Company Goals (cascade-source für 90-DAY GOALS)
+├── annual-goals/           Annual Company Goals (cascade-source für 90-DAY-GOALS)
 ├── team/                   Org-Struktur: aufstellung, teams, job-roles
 ├── glossary/               Firmen-Begriffe + Definitionen
 ├── history/                Wichtige Firmen-Events, Pivots, Milestones
@@ -57,7 +57,7 @@ owner: "[[../../PEOPLE/{name}]]"
 key_results:
   - "KR1: ..."
 linked_rocks:
-  - "[[../../90-DAY GOALS/current/{slug}]]"
+  - "[[../../90-DAY-GOALS/current/{slug}]]"
 target_date: 2026-12-31
 created: 2026-01-01
 ---
@@ -65,7 +65,7 @@ created: 2026-01-01
 
 ## Anti-Patterns
 
-- KEINE Tasks hier. Tasks → `../03-TASKS/`
+- KEINE Tasks hier. Tasks → `../TODOS/`
 - KEINE Decisions hier. Decisions → `../DECISIONS/`
 - KEIN duplicate Inhalt zwischen `strategie.md` und `vision-traction.md`. Strategie = aktuelle Periode, V/TO = langfristiges Framework.
 - KEIN Profile von Personen hier. Personen → `../PEOPLE/{slug}.md`

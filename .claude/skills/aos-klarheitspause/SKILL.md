@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-klarheitspause
 description: Use when user asks for "Klarheitspause", "Klarheitsbreak", "Step-back", "Strategie-Zeit", "Auszeit", "an der Firma arbeiten nicht in der Firma", "auf das grosse Ganze schauen", "reflektieren", "Klarheits-Historie", "Themen die immer wieder kommen". Scheduled time to step away from day-to-day work and think strategically. Unstructured by design. Provides just enough framework to be habitual. Writes to "KLARHEITSPAUSEN/YYYY-MM-DD.md".
 ---
@@ -21,9 +24,9 @@ User sagt: "Klarheitspause", "Klarheitsbreak", "Step-back", "Strategie-Zeit", "A
 |---|---|
 | `KLARHEITSPAUSEN/YYYY-MM-DD.md` | Notes pro Session |
 | `DOCUMENTATION/vision-traction.md` | Vision-Kontext |
-| `90-DAY GOALS/current/` | Aktuelle Ziele |
-| `SCOREBOARD/_weekly/` | Recent Scoreboard |
-| `05-ISSUE LIST/open/` | Offene Themen |
+| `90-DAY-GOALS/current/` | Aktuelle Ziele |
+| `SCORECARD/_weekly/` | Recent Scoreboard |
+| `ISSUES/open/` | Offene Themen |
 | `DOCUMENTATION/aufstellung.md` | Org-Struktur |
 
 ## File-Naming
@@ -83,9 +86,9 @@ issues_identified: []   # Themen fuer naechstes Wochenmeeting
 Aktuelle Daten lesen fuer strategischen Snapshot. Jede Sektion 2-3 Zeilen. Kontext, kein Report.
 
 1. **Vision-Check.** Read `DOCUMENTATION/vision-traction.md`. Summarize 1-Jahres-Plan und Fortschritt.
-2. **Ziel-Check.** Read `90-DAY GOALS/current/`. Wieviele on-track / off-track. Pro Off-Track 1 Zeile warum.
-3. **Scoreboard-Pulse.** Read juengstes `SCOREBOARD/_weekly/`. Welche Metrics ausserhalb_plan diese Woche.
-4. **Themen-Awareness.** Read `05-ISSUE LIST/open/`. Welche Top-Prio-Themen sind offen.
+2. **Ziel-Check.** Read `90-DAY-GOALS/current/`. Wieviele on-track / off-track. Pro Off-Track 1 Zeile warum.
+3. **Scoreboard-Pulse.** Read juengstes `SCORECARD/_weekly/`. Welche Metrics ausserhalb_plan diese Woche.
+4. **Themen-Awareness.** Read `ISSUES/open/`. Welche Top-Prio-Themen sind offen.
 5. **Org.** Read `DOCUMENTATION/aufstellung.md`. Leere Sitze? Wer hat zu viele?
 
 Ausgabe als kompakte Snapshot:
@@ -113,7 +116,7 @@ Pro Frage User-Input sammeln. Nicht draengen. Pausen erlauben.
 
 **Schritt 4.** Themen extrahieren.
 
-Aus den Reflexionen: gibt es konkrete Themen die als File in `05-ISSUE LIST/open/` landen sollten? Wenn ja: User fragen, dann `aos-issue-loesen` Modus B antriggern.
+Aus den Reflexionen: gibt es konkrete Themen die als File in `ISSUES/open/` landen sollten? Wenn ja: User fragen, dann `aos-issue-fixing` Modus B antriggern.
 
 **Schritt 5.** Free-form Notizen. "Was sonst willst du festhalten?"
 
@@ -147,7 +150,7 @@ strategy              in 3 Sessions (25%)
 ```
 
 **Schritt 3.** Pattern flaggen:
-- Theme in 50%+ Sessions ueber letzte 3 Monate: chronisches Thema. Empfehlung: konkretes Thema-File in `05-ISSUE LIST/open/` + Aktion.
+- Theme in 50%+ Sessions ueber letzte 3 Monate: chronisches Thema. Empfehlung: konkretes Thema-File in `ISSUES/open/` + Aktion.
 - Issues_identified die immer wieder gleich sind: gibt's Loesungs-Versuche oder bleibt es nur Notiz?
 
 **Schritt 4.** Cadence-Check: Wie oft macht der User Klarheitspausen? Wenn < monatlich: erinnerung dass das eine der 5 Leadership-Faehigkeiten ist.
@@ -165,7 +168,7 @@ User sagt "schedule Klarheitspausen" oder "Reminder fuer naechste Klarheitspause
 - **Unstrukturiert by design.** Nicht uebersystematisieren. 4 Fragen ist Maximum-Framework.
 - **Keine Aktion-Pflicht.** Wenn keine Themen rauskommen: ok. Reflexion alleine ist Wert.
 - **Privacy.** Klarheitspausen-Files sind privater als Meeting-Notes. Privates Repo.
-- **Issue-Routing.** Wenn Thema konkret ist: in `05-ISSUE LIST/open/`. Sonst nur als Notiz.
+- **Issue-Routing.** Wenn Thema konkret ist: in `ISSUES/open/`. Sonst nur als Notiz.
 - **Frequenz pflegen.** Wochenlich + zweiwoechentlich + monatlich sind alle ok. Weniger als monatlich: warnen.
 - **Niemals em-dashes.**
 
@@ -174,6 +177,6 @@ User sagt "schedule Klarheitspausen" oder "Reminder fuer naechste Klarheitspause
 - `aos-vision` - State-Snapshot
 - `aos-90day-goals` - Ziel-Status
 - `aos-scoreboard` - Metric-Pulse
-- `aos-issue-loesen` - extrahierte Themen
-- `aos-aufstellung` - Org-Snapshot
+- `aos-issue-fixing` - extrahierte Themen
+- `aos-teamaufstellung` - Org-Snapshot
 - `aos-markt-kalender` - Scheduling

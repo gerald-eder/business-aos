@@ -1,6 +1,9 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-scoreboard
-description: Use when user asks for "Scoreboard eintragen", "KPI Update", "Wochenmetrics", "Zahlen der Woche", "Metric definieren", "Metric anlegen", "wie laufen unsere Zahlen", "Trend-Analyse", "welche Metrics sind ausserhalb Plan". Manages weekly Scoreboard. Three modes: define metrics, log weekly, trend-analysis. Writes to "SCOREBOARD/metrics.md" + "SCOREBOARD/_weekly/".
+description: Use when user asks for "Scoreboard eintragen", "KPI Update", "Wochenmetrics", "Zahlen der Woche", "Metric definieren", "Metric anlegen", "wie laufen unsere Zahlen", "Trend-Analyse", "welche Metrics sind ausserhalb Plan". Manages weekly Scoreboard. Three modes: define metrics, log weekly, trend-analysis. Writes to "SCORECARD/metrics.md" + "SCORECARD/_weekly/".
 ---
 
 # Scoreboard-Skill
@@ -20,8 +23,8 @@ User sagt: "Scoreboard eintragen", "Zahlen der Woche", "KPI-Update", "Metric def
 
 | File | Zweck |
 |---|---|
-| `SCOREBOARD/metrics.md` | Metric-Definitionen (Name, Owner, Ziel, Schwellen) |
-| `SCOREBOARD/_weekly/YYYY-WNN.md` | Woechentliche Eintraege |
+| `SCORECARD/metrics.md` | Metric-Definitionen (Name, Owner, Ziel, Schwellen) |
+| `SCORECARD/_weekly/YYYY-WNN.md` | Woechentliche Eintraege |
 | `DOCUMENTATION/aufstellung.md` | Seat-Owner-Validation |
 
 **Wochen-Format:** ISO 8601 `YYYY-WNN`. Beispiel `2026-W07`. Woche 1 ist die mit dem ersten Donnerstag des Jahres.
@@ -38,7 +41,7 @@ Pro Metric wird der aktuelle Wert gegen das Ziel geprueft:
 
 Wenn Scoreboard neu oder Metric hinzu.
 
-**Schritt 1.** Read `SCOREBOARD/metrics.md`. Wenn nicht existiert: anlegen.
+**Schritt 1.** Read `SCORECARD/metrics.md`. Wenn nicht existiert: anlegen.
 
 Aktuelle Tabelle zeigen.
 
@@ -58,9 +61,9 @@ Aktuelle Tabelle zeigen.
 - **Leading Indicators bevorzugen.** Aktivitaet (Calls, Demos) ist besser als Ergebnis (Umsatz) weil frueher.
 - **Seat-Alignment.** Cross-check gegen `DOCUMENTATION/aufstellung.md`. Wenn Metric nicht zu Seat passt: flag.
 
-**Schritt 4.** Update `SCOREBOARD/metrics.md` mit neuer Zeile. Diff zeigen.
+**Schritt 4.** Update `SCORECARD/metrics.md` mit neuer Zeile. Diff zeigen.
 
-Format `SCOREBOARD/metrics.md`:
+Format `SCORECARD/metrics.md`:
 
 ```markdown
 ---
@@ -80,9 +83,9 @@ last_review: 2026-04-01
 
 **Schritt 1.** Bestimme Woche. User-Angabe oder aktuelle ISO-Woche.
 
-Wenn `SCOREBOARD/_weekly/YYYY-WNN.md` existiert: fragen "Woche NN existiert schon. Updaten oder andere Woche?".
+Wenn `SCORECARD/_weekly/YYYY-WNN.md` existiert: fragen "Woche NN existiert schon. Updaten oder andere Woche?".
 
-**Schritt 2.** Read `SCOREBOARD/metrics.md`.
+**Schritt 2.** Read `SCORECARD/metrics.md`.
 
 **Schritt 3.** Pro Metric: "Wert fuer {Metric-Name} diese Woche?"
 
@@ -90,7 +93,7 @@ Wert annehmen und automatisch Status berechnen:
 - Vergleich gegen Gruen/Rot-Schwellen.
 - Set `im_plan` oder `ausserhalb_plan`.
 
-**Schritt 4.** Write `SCOREBOARD/_weekly/YYYY-WNN.md`.
+**Schritt 4.** Write `SCORECARD/_weekly/YYYY-WNN.md`.
 
 Format:
 
@@ -115,11 +118,11 @@ recorded_by: gerald
 
 Diff zeigen. User-Approval.
 
-**Schritt 5.** Off-Track-Hinweis. Pro ausserhalb_plan-Metric: "Sollte in naechstem Wochenmeeting diskutiert werden. Bei 3+ Wochen in Folge: Thema via `aos-issue-loesen` anlegen."
+**Schritt 5.** Off-Track-Hinweis. Pro ausserhalb_plan-Metric: "Sollte in naechstem Wochenmeeting diskutiert werden. Bei 3+ Wochen in Folge: Thema via `aos-issue-fixing` anlegen."
 
 ### Modus C: Trend-Analyse
 
-**Schritt 1.** Read alle Files in `SCOREBOARD/_weekly/`. Sort nach Wochen-Nummer. Fokus auf letzte 13 Wochen (ein Quartal).
+**Schritt 1.** Read alle Files in `SCORECARD/_weekly/`. Sort nach Wochen-Nummer. Fokus auf letzte 13 Wochen (ein Quartal).
 
 **Schritt 2.** Trend-Tabelle pro Metric:
 
@@ -135,13 +138,13 @@ Aktuelle Serie: 1 Woche im Plan
 ```
 
 **Schritt 3.** Patterns flaggen:
-- **3+ Wochen in Folge ausserhalb_plan:** "Metric '{Name}' seit {N} Wochen ausserhalb. Systemisches Problem. Thema via `aos-issue-loesen` anlegen."
+- **3+ Wochen in Folge ausserhalb_plan:** "Metric '{Name}' seit {N} Wochen ausserhalb. Systemisches Problem. Thema via `aos-issue-fixing` anlegen."
 - **Trending down ueber 4+ Wochen:** auch wenn einzelne Wochen ok, fallender Trend flaggen.
 - **>50% ausserhalb_plan:** "Ist das Ziel realistisch? Oder dahinter ein groesseres Problem?"
 
 **Schritt 4.** Eskalation. Bei 3+ Wochen Off-Track:
 "Metric '{Name}' seit {N} Wochen ausserhalb_plan. Das ist Pattern, nicht One-Off.
-1. Thema anlegen zur Ursachen-Analyse (Skill `aos-issue-loesen`).
+1. Thema anlegen zur Ursachen-Analyse (Skill `aos-issue-fixing`).
 2. Pruefen ob Ziel angepasst werden muss.
 3. In naechstem Wochenmeeting diskutieren."
 
@@ -157,12 +160,12 @@ Aktuelle Serie: 1 Woche im Plan
 
 ## Verknuepfte Skills
 
-- `aos-wochenmeeting` - liest aktuelles Scoreboard in Sektion 2
-- `aos-issue-loesen` - off-track Metrics werden zu Issues
-- `aos-jahresplanung` - reviewt Metric-Set jaehrlich
-- `aos-quartalsplanung` - reviewt Trends pro Quartal
-- `aos-aufstellung` - Seat-Owner-Validation
+- `aos-weekly-scorecard-meeting` - liest aktuelles Scoreboard in Sektion 2
+- `aos-issue-fixing` - off-track Metrics werden zu Issues
+- `aos-annual-review` - reviewt Metric-Set jaehrlich
+- `aos-quarterly-sprint-plan` - reviewt Trends pro Quartal
+- `aos-teamaufstellung` - Seat-Owner-Validation
 
 ## Read-Only-Prinzip
 
-Andere Skills lesen `SCOREBOARD/`. **Nur dieser Skill schreibt dorthin.**
+Andere Skills lesen `SCORECARD/`. **Nur dieser Skill schreibt dorthin.**

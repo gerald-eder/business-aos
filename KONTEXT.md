@@ -29,8 +29,8 @@ Add folder paths here that the current AI role should NOT touch. Examples:
 # PIPELINES/mergers-and-acquisitions/         (only CEO + legal)
 # PEOPLE/                                     (read-only for marketing role, write-OK for sales/HR)
 # DOCUMENTATION/team/job-roles/               (read-only for non-HR)
-# SCOREBOARD/                                 (read-only for non-leadership)
-# BIG5-MEETINGS/board-update/                 (only CEO + board)
+# SCORECARD/                                 (read-only for non-leadership)
+# TEAM-MEETINGS/board-update/                 (only CEO + board)
 ```
 
 ## Role-based Defaults (suggestions)
@@ -38,11 +38,11 @@ Add folder paths here that the current AI role should NOT touch. Examples:
 | Role | Can write to |
 |---|---|
 | `ceo` | All folders |
-| `sales` | `03-TASKS/`, `PEOPLE/`, `COMPANIES/`, `PIPELINES/kunden/`, `02-MEETING-NOTES/`, `HIGHLIGHTS/` |
-| `marketing` | `CONTENT/`, `03-TASKS/`, `02-MEETING-NOTES/`, `COMPANIES/`, `HIGHLIGHTS/` |
-| `product` | `04-PROJECTS/`, `03-TASKS/`, `05-ISSUE LIST/`, `DECISIONS/` |
-| `operations` | `PLAYBOOK LIBRARY/sops/`, `PLAYBOOK LIBRARY/workflows/`, `03-TASKS/`, `SCOREBOARD/` |
-| `finance-hr` | `PIPELINES/financing/`, `PIPELINES/talents/`, `DOCUMENTATION/team/`, `SCOREBOARD/` |
+| `sales` | `TODOS/`, `PEOPLE/`, `COMPANIES/`, `PIPELINES/kunden/`, `MEETING-NOTES/`, `HIGHLIGHTS/` |
+| `marketing` | `CONTENT/`, `TODOS/`, `MEETING-NOTES/`, `COMPANIES/`, `HIGHLIGHTS/` |
+| `product` | `PROJECTS/`, `TODOS/`, `ISSUES/`, `DECISIONS/` |
+| `operations` | `PLAYBOOKS/sops/`, `PLAYBOOKS/workflows/`, `TODOS/`, `SCORECARD/` |
+| `finance-hr` | `PIPELINES/financing/`, `PIPELINES/talents/`, `DOCUMENTATION/team/`, `SCORECARD/` |
 
 ## Sibling Workspace Awareness
 

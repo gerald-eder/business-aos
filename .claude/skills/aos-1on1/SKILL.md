@@ -1,6 +1,6 @@
 ---
 name: aos-1on1
-description: Use when user asks for "1-on-1 fuer {name}", "Quartals-1on1", "Manager-Direct-Check-in", "wer braucht 1on1", "1on1 schedulen", "1on1 Review", "Bilateral mit X", "Quartals-Gespraech". Formal quarterly check-in between manager and direct report. Two-way dialogue with 5-point agenda. Not a performance review. Writes to "BIG5-MEETINGS/1on1s/YYYY-QN/{slug}.md".
+description: Use when user asks for "1-on-1 fuer {name}", "Quartals-1on1", "Manager-Direct-Check-in", "wer braucht 1on1", "1on1 schedulen", "1on1 Review", "Bilateral mit X", "Quartals-Gespraech". Formal quarterly check-in between manager and direct report. Two-way dialogue with 5-point agenda. Not a performance review. Writes to "TEAM-MEETINGS/1on1s/YYYY-QN/{slug}.md".
 ---
 
 # 1-on-1-Skill
@@ -20,10 +20,10 @@ User sagt: "1on1 fuer {name}", "Quartals-1on1 mit {name}", "Manager-Check-in", "
 
 | File | Zweck |
 |---|---|
-| `BIG5-MEETINGS/1on1s/YYYY-QN/{slug}.md` | 1on1-Files pro Quartal |
+| `TEAM-MEETINGS/1on1s/YYYY-QN/{slug}.md` | 1on1-Files pro Quartal |
 | `DOCUMENTATION/vision-traction.md` | Kernwerte (read-only) |
 | `DOCUMENTATION/aufstellung.md` | Sitze + Reporting-Struktur |
-| `90-DAY GOALS/current/` | Ziele fuer Rocks-Review-Sektion |
+| `90-DAY-GOALS/current/` | Ziele fuer 90-Day Goals-Review-Sektion |
 | `PEOPLE/{slug}.md` | People-Analyzer-Profil (read-only) |
 
 ## 1on1-File-Format
@@ -93,11 +93,11 @@ Was laeuft, was nicht, was braucht sie.
 **Schritt 1.** Setup:
 - Datum (default heute).
 - Person + Manager bestimmen.
-- Quartal-Folder anlegen: `BIG5-MEETINGS/1on1s/YYYY-QN/`.
+- Quartal-Folder anlegen: `TEAM-MEETINGS/1on1s/YYYY-QN/`.
 
 **Schritt 2.** Kontext laden:
 - `PEOPLE/{slug}.md` - aktuelles Status + Kernwerte-Ratings + VWK.
-- `90-DAY GOALS/current/` - alle Ziele wo Person = Owner.
+- `90-DAY-GOALS/current/` - alle Ziele wo Person = Owner.
 - `DOCUMENTATION/aufstellung.md` - aktueller Sitz + 5 Rollen.
 
 **Schritt 3.** Sektion 1 Kernwerte (5 min):
@@ -112,7 +112,7 @@ Was laeuft, was nicht, was braucht sie.
 
 **Schritt 5.** Sektion 3 Ziel-Review (10 min):
 - Pro Ziel: Status + Lessons + Blocker.
-- Kein Re-Scoring (nicht hier, das geht ueber `aos-90day-goals` oder `aos-quartalsplanung`).
+- Kein Re-Scoring (nicht hier, das geht ueber `aos-90day-goals` oder `aos-quarterly-sprint-plan`).
 
 **Schritt 6.** Sektion 4 Rollen-Erwartungen (10 min):
 - 5 Rollen aus Aufstellung durchgehen.
@@ -133,7 +133,7 @@ Was laeuft, was nicht, was braucht sie.
 
 User fragt "wer braucht 1on1".
 
-**Schritt 1.** Read `BIG5-MEETINGS/1on1s/YYYY-QN/` (laufendes Quartal).
+**Schritt 1.** Read `TEAM-MEETINGS/1on1s/YYYY-QN/` (laufendes Quartal).
 
 **Schritt 2.** Read alle `PEOPLE/{slug}.md` mit `person_type: employee`.
 
@@ -160,7 +160,7 @@ Quartal endet 2026-03-31. Empfehlung: in den naechsten 4 Wochen alle 3 fuehren.
 
 User sagt "1on1-Historie fuer {Person}".
 
-**Schritt 1.** Glob `BIG5-MEETINGS/1on1s/*/{slug}.md`. Sort nach Quartal.
+**Schritt 1.** Glob `TEAM-MEETINGS/1on1s/*/{slug}.md`. Sort nach Quartal.
 
 **Schritt 2.** Trend-Tabelle:
 
@@ -190,10 +190,10 @@ Quartal     Kernwerte   VWK     Ziel-Completion
 
 - `aos-people-review` - Kernwerte + VWK-Source
 - `aos-90day-goals` - Ziele die Person ownt
-- `aos-aufstellung` - Sitz + 5 Rollen
+- `aos-teamaufstellung` - Sitz + 5 Rollen
 - `aos-tasks` - Aktionen aus dem 1on1
 - `aos-vision` - Kernwerte-Source (read)
 
 ## Read-Only-Prinzip
 
-Andere Skills lesen `BIG5-MEETINGS/1on1s/`. **Nur dieser Skill schreibt 1on1-Files.**
+Andere Skills lesen `TEAM-MEETINGS/1on1s/`. **Nur dieser Skill schreibt 1on1-Files.**

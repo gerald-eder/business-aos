@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-people-review
 description: Use when user asks for "Person evaluieren", "People-Review", "Quartals-People-Review", "ist X richtige Person richtiger Sitz", "VWK-Check", "wer ist unter der Latte", "team review", "Person {name} bewerten", "Kernwerte-Check fuer X". Evaluates team members on Core Values alignment plus VWK (Verstehen / Wollen / Kann). Three statuses: right-person-right-seat / under-bar / falscher-sitz. Writes to "PEOPLE/_reviews/YYYY-QN/{slug}.md".
 ---
@@ -128,7 +131,7 @@ Mit Beispiel oder Beobachtung erlaeutern.
 
 Drei mogliche Pfade:
 1. Klare Erwartungen + Coaching-Plan (30-60 Tage Frist)
-2. Sitz wechseln (Skill aos-aufstellung)
+2. Sitz wechseln (Skill aos-teamaufstellung)
 3. Person off-board
 
 Welcher Pfad?
@@ -194,7 +197,7 @@ Mike Torres       Marketing     under-bar                    Coaching-Plan 30 Ta
 Gerald Eder       Visionary     right-person-right-seat      -
 ```
 
-**Schritt 5.** Eskalation: under-bar Faelle als Thema in `05-ISSUE LIST/open/` anlegen (via `aos-issue-loesen`).
+**Schritt 5.** Eskalation: under-bar Faelle als Thema in `ISSUES/open/` anlegen (via `aos-issue-fixing`).
 
 ### Modus C: Under-Bar List
 
@@ -226,7 +229,7 @@ Wenn Person die Crew verlaesst.
 
 **Schritt 2.** Frontmatter updaten: `departed: true`, `departed_on:`.
 
-**Schritt 3.** `DOCUMENTATION/aufstellung.md`: Owner-Zeile auf `[Name]` setzen falls die Person Sitz-Owner war. Skill `aos-aufstellung` antriggern fuer Update.
+**Schritt 3.** `DOCUMENTATION/aufstellung.md`: Owner-Zeile auf `[Name]` setzen falls die Person Sitz-Owner war. Skill `aos-teamaufstellung` antriggern fuer Update.
 
 ## Guardrails
 
@@ -240,9 +243,9 @@ Wenn Person die Crew verlaesst.
 ## Verknuepfte Skills
 
 - `aos-vision` - Kernwerte-Source
-- `aos-aufstellung` - Sitze + Owner
+- `aos-teamaufstellung` - Sitze + Owner
 - `aos-1on1` - Quartals-1-on-1 referenziert People-Review
-- `aos-issue-loesen` - under-bar wird Thema
+- `aos-issue-fixing` - under-bar wird Thema
 - `aos-aufgaben-audit` - Delegate-Audit pro Person
 - `aos-org-checkup` - "People"-Saeule
 

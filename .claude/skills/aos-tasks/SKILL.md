@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-tasks
 description: Use when user asks for "Aufgaben anzeigen", "Was steht offen", "Aufgabe anlegen", "Aufgabe abhaken", "Aufgabe markieren als erledigt", "Wochenliste", "ueberfaellig", "Completion-Rate", "Meine Aufgaben", "Wochen-Top-Fokus". Manages concrete actions with owner, due date, source. Target completion-rate 90%+ pro Woche. File-per-task with folder-as-status.
 ---
@@ -19,11 +22,11 @@ User sagt: "Aufgaben", "Was steht offen", "Was ist heute auf meiner Liste", "Auf
 
 | File | Zweck |
 |---|---|
-| `03-TASKS/open/aufgabe-NNN-{slug}.md` | Offen |
-| `03-TASKS/in-progress/` | In Bearbeitung |
-| `03-TASKS/done/` | Fertig |
-| `03-TASKS/cancelled/` | Storniert |
-| `WEEKLY-TODOS/YYYY-WNN.md` | Wochen-Top-Fokus (kurierte Subset, Wikilinks zu 03-TASKS) |
+| `TODOS/open/aufgabe-NNN-{slug}.md` | Offen |
+| `TODOS/in-progress/` | In Bearbeitung |
+| `TODOS/done/` | Fertig |
+| `TODOS/cancelled/` | Storniert |
+| `TODOS/YYYY-WNN.md` | Wochen-Top-Fokus (kurierte Subset, Wikilinks zu TODOS) |
 
 ## Aufgabe-File-Format
 
@@ -33,7 +36,7 @@ id: aufgabe-001
 title: "Proposal an Acme schicken"
 owner: gerald
 due: 2026-02-20
-source: wochenmeeting   # wochenmeeting | issue-loesung | 1on1 | adhoc
+source: weekly-scorecard-meeting   # weekly-scorecard-meeting | issue-loesung | 1on1 | adhoc
 created: 2026-02-13
 completed_on:           # gefuellt beim Abhaken
 ---
@@ -52,7 +55,7 @@ Verlauf, Updates.
 **Status:** Folder-Location. Move = Status-Change. Frontmatter trackt nicht den Status.
 
 **Source-Werte:**
-- `wochenmeeting` - erzeugt im Wochenmeeting Sektion 7
+- `weekly-scorecard-meeting` - erzeugt im Wochenmeeting Sektion 7
 - `issue-loesung` - aus Identify-Discuss-Solve
 - `1on1` - aus 1-on-1
 - `adhoc` - ausserhalb Meeting
@@ -67,7 +70,7 @@ Verlauf, Updates.
 
 User fragt was offen ist.
 
-**Schritt 1.** Read alle Files in `03-TASKS/open/` + `03-TASKS/in-progress/`. Parse Frontmatter.
+**Schritt 1.** Read alle Files in `TODOS/open/` + `TODOS/in-progress/`. Parse Frontmatter.
 
 Wenn leer: "Keine offenen Aufgaben. Saubere Crew. Use diesen Skill oder Wochenmeeting/Issue-Loesung um neue anzulegen."
 
@@ -113,17 +116,17 @@ Ueberfaellig: 2 (Gerald 1, Lukas 1)
 1. **Titel** mit Verb starten: "Senden", "Reviewn", "Implementieren"
 2. **Owner** eine Person
 3. **Faelligkeit** YYYY-MM-DD. Default 7 Tage.
-4. **Source** wochenmeeting / issue-loesung / 1on1 / adhoc
+4. **Source** weekly-scorecard-meeting / issue-loesung / 1on1 / adhoc
 5. **Kontext** 1-2 Saetze warum
 
-**Schritt 2.** ID generieren. Scan `03-TASKS/*/`. Hoechste `aufgabe-NNN` + 1.
+**Schritt 2.** ID generieren. Scan `TODOS/*/`. Hoechste `aufgabe-NNN` + 1.
 
 **Schritt 3.** Validate.
 - **Owner ist eine Person.** Nicht geteilt.
 - **Faelligkeit ist realistisch.** Nicht 6 Monate in der Zukunft (das ist ein Projekt, kein Task).
 - **Titel ist aktion-orientiert.** Wenn vage: praezisieren.
 
-**Schritt 4.** Write `03-TASKS/open/aufgabe-NNN-slug.md`. Diff zeigen.
+**Schritt 4.** Write `TODOS/open/aufgabe-NNN-slug.md`. Diff zeigen.
 
 ### Modus C: Complete
 
@@ -131,7 +134,7 @@ Ueberfaellig: 2 (Gerald 1, Lukas 1)
 
 **Schritt 2.** Read File. Set `completed_on: today`. Move von `open/` oder `in-progress/` nach `done/`.
 
-**Schritt 3.** Wenn aus `wochenmeeting`-Source: notieren fuer naechste Wochen-Completion-Rate.
+**Schritt 3.** Wenn aus `weekly-scorecard-meeting`-Source: notieren fuer naechste Wochen-Completion-Rate.
 
 ### Modus D: Cancel
 
@@ -143,11 +146,11 @@ Ueberfaellig: 2 (Gerald 1, Lukas 1)
 
 Curated Subset der wichtigsten Aufgaben fuer die laufende Woche.
 
-**Schritt 1.** Read alle in `03-TASKS/open/` + `in-progress/`. Sortiert nach Faelligkeit.
+**Schritt 1.** Read alle in `TODOS/open/` + `in-progress/`. Sortiert nach Faelligkeit.
 
 **Schritt 2.** User waehlt: "Welche kommen auf die Wochenliste?" Typisch 5-10.
 
-**Schritt 3.** Write `WEEKLY-TODOS/YYYY-WNN.md` mit Wikilinks:
+**Schritt 3.** Write `TODOS/YYYY-WNN.md` mit Wikilinks:
 
 ```markdown
 ---
@@ -158,8 +161,8 @@ created: 2026-02-13
 
 # Top-Fokus Woche 07
 
-1. [[03-TASKS/open/aufgabe-003-proposal-schicken]] - faellig 20.02. (gerald)
-2. [[03-TASKS/open/aufgabe-005-dashboard-fixen]] - faellig 22.02. (anna)
+1. [[TODOS/open/aufgabe-003-proposal-schicken]] - faellig 20.02. (gerald)
+2. [[TODOS/open/aufgabe-005-dashboard-fixen]] - faellig 22.02. (anna)
 ...
 
 ## Notizen Wochen-Anfang
@@ -169,7 +172,7 @@ Was ist diese Woche der Erfolg.
 
 ### Modus F: Completion-Rate
 
-**Schritt 1.** Read letzte Woche WEEKLY-TODOS file.
+**Schritt 1.** Read letzte Woche TODOS file.
 
 **Schritt 2.** Pro referenzierte Aufgabe: pruefen ob jetzt in `done/`.
 
@@ -189,13 +192,13 @@ Unter 90%: Thema fuer naechstes Wochenmeeting Sektion 5.
 - **Folder-as-Status.** Frontmatter-`status:` wird nicht gepflegt. Move = Status.
 - **Ein Owner.** Niemals geteilt.
 - **Spezifischer Titel.** Mit Verb. Wenn vague: praezisieren.
-- **Realistische Faelligkeit.** Multi-Monat-Aufgaben sind Projekte (`04-PROJECTS/`).
+- **Realistische Faelligkeit.** Multi-Monat-Aufgaben sind Projekte (`PROJECTS/`).
 - **Source nicht inferieren.** Wenn unklar: fragen.
 - **Niemals em-dashes.**
 
 ## Verknuepfte Skills
 
-- `aos-wochenmeeting` - erzeugt Aufgaben in Sektion 7, prueft Completion in Sektion 5
-- `aos-issue-loesen` - erzeugt Aufgaben aus Solve-Stage
+- `aos-weekly-scorecard-meeting` - erzeugt Aufgaben in Sektion 7, prueft Completion in Sektion 5
+- `aos-issue-fixing` - erzeugt Aufgaben aus Solve-Stage
 - `aos-1on1` - erzeugt Aufgaben aus 1-on-1
 - `aos-90day-goals` - Meilensteine generieren Aufgaben

@@ -33,13 +33,13 @@ created: 2026-05-20
 ```markdown
 ## Morning Brief
 - Top focus heute: ...
-- Open from Weekly: → [[../WEEKLY-TODOS/2026-W21-...]]
+- Open from Weekly: → [[../TODOS/2026-W21-...]]
 
 ## Activity
-- 09:00 — meeting with [[../PEOPLE/{name}]] → [[../02-MEETING-NOTES/2026-05-20-...]]
-- 11:00 — closed task [[../03-TASKS/done/...]]
+- 09:00 — meeting with [[../PEOPLE/{name}]] → [[../MEETING-NOTES/2026-05-20-...]]
+- 11:00 — closed task [[../TODOS/done/...]]
 - 14:00 — decision: [[../DECISIONS/2026-05-20-...]]
-- 16:00 — started project [[../04-PROJECTS/{slug}]]
+- 16:00 — started project [[../PROJECTS/{slug}]]
 
 ## Evening Reflection
 - What worked: ...

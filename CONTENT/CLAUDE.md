@@ -34,7 +34,7 @@ status: idea | drafting | review | scheduled | published | archived
 publish_date: 2026-06-01
 posted_url: https://...
 owner: "[[../../PEOPLE/{name}]]"
-related_project: "[[../../04-PROJECTS/{slug}]]"     # optional
+related_project: "[[../../PROJECTS/{slug}]]"     # optional
 target_audience: ICP | warm-leads | customers | team
 hook: "Erster Satz oder Headline-Hook"
 tags: [topic, format]
@@ -85,13 +85,13 @@ Hormozi's 4 Acquisition-Channels finden hier ihre Output-Heimat:
 
 - **Warm Outreach** → CRM-Notes + `PIPELINES/kunden/` (kein Content-Folder)
 - **Cold Outreach** → Templates in `internal-comms/` oder `swipes/`, Sequences via Lemlist o.ä.
-- **Paid Ads** → Ad-Creatives in `_media/`, Strategy in `PLAYBOOK LIBRARY/sops/paid-ads.md`
+- **Paid Ads** → Ad-Creatives in `_media/`, Strategy in `PLAYBOOKS/sops/paid-ads.md`
 - **Content** → newsletter, podcast, youtube, instagram, linkedin
 
-Framework-Erklärung selbst: `../PLAYBOOK LIBRARY/skills/hormozi-core-4.md`.
+Framework-Erklärung selbst: `../PLAYBOOKS/skills/hormozi-core-4.md`.
 
 ## Anti-Patterns
 
 - KEINE People-Profile hier. Author wird via Wikilink zu `../PEOPLE/{name}` referenziert.
-- KEINE Tasks hier. Production-Tasks gehören nach `../03-TASKS/` mit `project:` Frontmatter.
+- KEINE Tasks hier. Production-Tasks gehören nach `../TODOS/` mit `project:` Frontmatter.
 - KEINE großen Binary-Assets ungated commiten. `.gitignore` + git-lfs Hinweis im README.

@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-statusbild
 description: Use when user asks for "Status", "Statusbild", "Dashboard", "State of the Business", "wie steht's", "wo stehen wir", "Pulse-Check", "Ueberblick", "Quick-Snapshot", "Big-Picture", "State der Firma". Read-only aggregated view across all AOS components. Used before Wochenmeetings, Weekly-Reviews, or any time leadership needs the big picture. Never writes data files.
 ---
@@ -22,13 +25,13 @@ User sagt: "Status", "Statusbild", "Dashboard", "State of the Business", "wie st
 | File | Zweck |
 |---|---|
 | `DOCUMENTATION/vision-traction.md` | V-Doc (Sweet-Spot, Plaene) |
-| `90-DAY GOALS/current/` | Ziele aktuelles Quartal |
-| `SCOREBOARD/metrics.md` | Metric-Defs |
-| `SCOREBOARD/_weekly/YYYY-WNN.md` | Wochen-Werte |
-| `05-ISSUE LIST/open/` | Offene Themen |
+| `90-DAY-GOALS/current/` | Ziele aktuelles Quartal |
+| `SCORECARD/metrics.md` | Metric-Defs |
+| `SCORECARD/_weekly/YYYY-WNN.md` | Wochen-Werte |
+| `ISSUES/open/` | Offene Themen |
 | `PEOPLE/` | Personen-Files |
 | `DOCUMENTATION/aufstellung.md` | Org-Struktur |
-| `03-TASKS/open/` + `in-progress/` | Aktuelle Aufgaben |
+| `TODOS/open/` + `in-progress/` | Aktuelle Aufgaben |
 | `MARKT-KALENDER/events.md` | Bevorstehende Events |
 
 ## Design-Prinzipien
@@ -59,7 +62,7 @@ Wenn nicht existiert: "Kein Vision-Doc. Run `aos-vision` to create one."
 
 ### Schritt 3: 90-Day-Ziele-Snapshot
 
-Read alle `90-DAY GOALS/current/`.
+Read alle `90-DAY-GOALS/current/`.
 
 Display:
 ```
@@ -74,14 +77,14 @@ Ausserhalb Plan:
   ziel-004 Onboarding-Redesign (anna) - 1/4 Meilensteine, 1 ueberfaellig
   ziel-005 Partner-Programm (gerald) - 0/3 Meilensteine
 
-Aktion: `aos-90day-goals` Modus B fuer Tracking-Update, oder `aos-issue-loesen` fuer Off-Track-Ursache.
+Aktion: `aos-90day-goals` Modus B fuer Tracking-Update, oder `aos-issue-fixing` fuer Off-Track-Ursache.
 ```
 
-Wenn leer: "Keine 90-Day-Ziele fuers Quartal. `aos-quartalsplanung` oder `aos-90day-goals` Modus A."
+Wenn leer: "Keine 90-Day-Ziele fuers Quartal. `aos-quarterly-sprint-plan` oder `aos-90day-goals` Modus A."
 
 ### Schritt 4: Scoreboard-Snapshot
 
-Read juengstes `SCOREBOARD/_weekly/*.md`.
+Read juengstes `SCORECARD/_weekly/*.md`.
 
 Display:
 ```
@@ -94,14 +97,14 @@ Scoreboard Woche 07 (5/5 Metrics)
 | Pipeline-EUR | anna | 200K | 180K | ausserhalb_plan |
 | MRR | gerald | 30K | 31K | im_plan |
 
-Aktion: `aos-scoreboard` Modus C fuer Trend, oder `aos-issue-loesen` bei persistenten Off-Track.
+Aktion: `aos-scoreboard` Modus C fuer Trend, oder `aos-issue-fixing` bei persistenten Off-Track.
 ```
 
 Wenn fehlt: "Keine Scoreboard-Daten Woche {NN}. `aos-scoreboard` Modus B."
 
 ### Schritt 5: Themen-Snapshot
 
-Read alle `05-ISSUE LIST/open/`.
+Read alle `ISSUES/open/`.
 
 Display:
 ```
@@ -111,7 +114,7 @@ P1  thema-007  Key-Account churned         [team]       diskutiert
 P2  thema-001  Reporting-Luecken           [daten]      identifiziert
 P3  thema-005  Marketing-Spend             [vision]     identifiziert
 
-Aktion: `aos-issue-loesen` Modus C bei Themen die diskutiert sind.
+Aktion: `aos-issue-fixing` Modus C bei Themen die diskutiert sind.
 ```
 
 Wenn leer: "Keine offenen Themen."
@@ -131,12 +134,12 @@ evaluating                          0
 
 Aufstellung: 5 Sitze, 4 besetzt, 1 leer (VP Finance).
 
-Aktion: `aos-people-review` fuer under-bar/falscher-sitz, `aos-aufstellung` fuer leeren Sitz.
+Aktion: `aos-people-review` fuer under-bar/falscher-sitz, `aos-teamaufstellung` fuer leeren Sitz.
 ```
 
 ### Schritt 7: Aufgaben-Snapshot
 
-Read `03-TASKS/open/` + `in-progress/`.
+Read `TODOS/open/` + `in-progress/`.
 
 Display:
 ```
@@ -202,9 +205,9 @@ Liest aus:
 - `aos-vision`
 - `aos-90day-goals`
 - `aos-scoreboard`
-- `aos-issue-loesen`
+- `aos-issue-fixing`
 - `aos-people-review`
-- `aos-aufstellung`
+- `aos-teamaufstellung`
 - `aos-tasks`
 - `aos-markt-kalender`
 

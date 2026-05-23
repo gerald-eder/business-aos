@@ -60,7 +60,7 @@ Pro Sektion: kurze Erklaerung, dann User-Input einholen oder bestehenden Wert re
 
 **7. Top-Quartals-Ziele.** 3-7 Ziele fuer das laufende Quartal die das 1-Jahres-Ziel sichern. Diese werden spaeter via `aos-90day-goals` als einzelne Ziel-Files angelegt.
 
-**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Spaeter via `aos-issue-loesen` aufgeloest.
+**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Spaeter via `aos-issue-fixing` aufgeloest.
 
 ### Schritt 3: File schreiben
 
@@ -97,4 +97,4 @@ Knapper Output:
 ## Ressourcen
 
 - Template: keine separate Template-Datei. Sektionen-Liste lebt in diesem Skill.
-- Verknuepfte Skills: `aos-90day-goals`, `aos-jahresplanung`, `aos-quartalsplanung`, `aos-kickoff`.
+- Verknuepfte Skills: `aos-90day-goals`, `aos-annual-review`, `aos-quarterly-sprint-plan`, `aos-kickoff`.

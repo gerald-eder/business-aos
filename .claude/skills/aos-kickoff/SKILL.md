@@ -25,14 +25,14 @@ User sagt: "Kickoff", "Fokus-Tag", "Vision-Tag 1", "Vision-Tag 2", "Start AOS", 
 
 | File | Zweck |
 |---|---|
-| `BIG5-MEETINGS/kickoff/fokus-tag-YYYY-MM-DD.md` | Fokus-Tag Session |
-| `BIG5-MEETINGS/kickoff/vision-tag-1-YYYY-MM-DD.md` | Vision-Tag 1 |
-| `BIG5-MEETINGS/kickoff/vision-tag-2-YYYY-MM-DD.md` | Vision-Tag 2 |
+| `TEAM-MEETINGS/kickoff/fokus-tag-YYYY-MM-DD.md` | Fokus-Tag Session |
+| `TEAM-MEETINGS/kickoff/vision-tag-1-YYYY-MM-DD.md` | Vision-Tag 1 |
+| `TEAM-MEETINGS/kickoff/vision-tag-2-YYYY-MM-DD.md` | Vision-Tag 2 |
 | `DOCUMENTATION/vision-traction.md` | Vision-Doc (read + update) |
 | `DOCUMENTATION/aufstellung.md` | Aufstellung (read + update) |
-| `90-DAY GOALS/current/` | erste Ziele aus Vision-Tag 2 |
-| `SCOREBOARD/metrics.md` | erste Metric-Defs |
-| `05-ISSUE LIST/open/` | erste Themen-Liste |
+| `90-DAY-GOALS/current/` | erste Ziele aus Vision-Tag 2 |
+| `SCORECARD/metrics.md` | erste Metric-Defs |
+| `ISSUES/open/` | erste Themen-Liste |
 
 ## File-Naming
 
@@ -40,7 +40,7 @@ User sagt: "Kickoff", "Fokus-Tag", "Vision-Tag 1", "Vision-Tag 2", "Start AOS", 
 - `vision-tag-1-YYYY-MM-DD.md`
 - `vision-tag-2-YYYY-MM-DD.md`
 
-Alle in `BIG5-MEETINGS/kickoff/`.
+Alle in `TEAM-MEETINGS/kickoff/`.
 
 ## Modi
 
@@ -53,7 +53,7 @@ Die erste Vollzeit-Session zum AOS-Start.
 #### Setup
 
 1. Datum + Anwesende abfragen.
-2. Check ob File schon existiert: `BIG5-MEETINGS/kickoff/fokus-tag-*.md`. Wenn ja: "Eine Fokus-Tag-Session existiert schon ({date}). Oeffnen, anhaengen, oder neu?"
+2. Check ob File schon existiert: `TEAM-MEETINGS/kickoff/fokus-tag-*.md`. Wenn ja: "Eine Fokus-Tag-Session existiert schon ({date}). Oeffnen, anhaengen, oder neu?"
 3. Check Vision-Doc: `DOCUMENTATION/vision-traction.md`. Wenn schon gefuellt: "Vision-Doc hat schon Inhalt. Fokus-Tag laeuft typisch wenn AOS frisch startet. Weiter?"
 
 #### Agenda Fokus-Tag (1 Tag)
@@ -75,13 +75,13 @@ Die erste Vollzeit-Session zum AOS-Start.
 
 **2. Sweet-Spot draften.** `aos-vision` Modus partial. Nur Sektion 2 (Sweet-Spot): Antrieb + Nische. Erste Version. Wird in Vision-Tag 1 verfeinert.
 
-**3. Aufstellung draften.** `aos-aufstellung` Modus B Sub-Modus "Sitz anlegen" mehrfach. Pro Crew-Member: aktuelle Sitze identifizieren. 5 Rollen pro Sitz drafted. Wird in Vision-Tag 1 verfeinert.
+**3. Aufstellung draften.** `aos-teamaufstellung` Modus B Sub-Modus "Sitz anlegen" mehrfach. Pro Crew-Member: aktuelle Sitze identifizieren. 5 Rollen pro Sitz drafted. Wird in Vision-Tag 1 verfeinert.
 
 **4. Scoreboard erste Metrics.** `aos-scoreboard` Modus A. 5-10 Metrics drafted. Owner + Ziel-Schwellen. Detail-Refinement spaeter.
 
 **5. 90-Day-Ziele-Konzept erklaeren.** Noch keine echten Ziele setzen, das passiert in Vision-Tag 2. Aber: erklaeren was ein 90-Day-Ziel ist, dass es ein Owner + messbares Ergebnis braucht.
 
-**6. Themen-Liste erste Themen.** `aos-issue-loesen` Modus B. Alle Themen die der Crew einfallen jetzt aufschreiben. Roh, ohne IDS-Stage.
+**6. Themen-Liste erste Themen.** `aos-issue-fixing` Modus B. Alle Themen die der Crew einfallen jetzt aufschreiben. Roh, ohne IDS-Stage.
 
 **7. Wochenmeeting-Cadence festlegen.** Wann ist das wochentliche Tactical? Wer ist dabei?
 
@@ -103,7 +103,7 @@ next_session_target_date: 2026-03-15
 ---
 ```
 
-Body: jede Sektion mit Output. Drafts werden auch in die zugehoerigen Files geschrieben (`DOCUMENTATION/vision-traction.md`, `DOCUMENTATION/aufstellung.md`, `SCOREBOARD/metrics.md`, `05-ISSUE LIST/open/`).
+Body: jede Sektion mit Output. Drafts werden auch in die zugehoerigen Files geschrieben (`DOCUMENTATION/vision-traction.md`, `DOCUMENTATION/aufstellung.md`, `SCORECARD/metrics.md`, `ISSUES/open/`).
 
 ### Modus 2: Vision-Tag 1
 
@@ -113,7 +113,7 @@ Body: jede Sektion mit Output. Drafts werden auch in die zugehoerigen Files gesc
 
 1. Check ob Fokus-Tag existiert. Wenn nicht: "Vor Vision-Tag 1 kommt Fokus-Tag. Erst der oder direkt weiter?"
 2. Datum + Anwesende.
-3. File `BIG5-MEETINGS/kickoff/vision-tag-1-YYYY-MM-DD.md` anlegen.
+3. File `TEAM-MEETINGS/kickoff/vision-tag-1-YYYY-MM-DD.md` anlegen.
 
 #### Agenda Vision-Tag 1
 
@@ -194,14 +194,14 @@ session: vision-tag-2
 date: 2026-04-15
 attendees: [gerald, anna, lukas]
 kickoff_complete: true
-next_quartalsplanung: 2026-06-28
-next_jahresplanung: 2026-12-15
+next_quarterly-sprint-plan: 2026-06-28
+next_annual-review: 2026-12-15
 ---
 ```
 
 ## Guardrails
 
-- **3 Sessions, einmalig.** Nicht jaehrlich wiederholen. Jaehrlich kommt `aos-jahresplanung`.
+- **3 Sessions, einmalig.** Nicht jaehrlich wiederholen. Jaehrlich kommt `aos-annual-review`.
 - **30-Tage-Abstand.** Nicht in einer Woche durchpressen. Crew braucht Zeit zum Leben + Beobachten.
 - **Drafts ok in Fokus-Tag.** Vision-Doc + Aufstellung + Scoreboard duerfen Draft sein. Polish kommt in Vision-Tag 1+2.
 - **Echte 90-Day-Ziele erst in Vision-Tag 2.** Vorher sind Ziele Konzept, nicht commitment.
@@ -214,9 +214,9 @@ next_jahresplanung: 2026-12-15
 Orchestrator. Triggert:
 
 - `aos-vision` (Vision-Doc bauen)
-- `aos-aufstellung` (Aufstellung erstellen)
+- `aos-teamaufstellung` (Aufstellung erstellen)
 - `aos-scoreboard` (Metrics definieren)
 - `aos-90day-goals` (erste Ziele setzen)
-- `aos-issue-loesen` (Themen-Liste anlegen)
-- `aos-wochenmeeting` (Cadence start)
-- `aos-quartalsplanung` (next-up schedule)
+- `aos-issue-fixing` (Themen-Liste anlegen)
+- `aos-weekly-scorecard-meeting` (Cadence start)
+- `aos-quarterly-sprint-plan` (next-up schedule)

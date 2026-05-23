@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-aufgaben-audit
 description: Use when user asks for "Aufgaben-Audit", "Delegations-Audit", "was sollte ich delegieren", "Audit fuer {name}", "Delegate-Plan", "wo bin ich Energie-Sink", "4-Quadranten-Audit", "Aufgaben kategorisieren", "wo verdiene ich meinen Stundenlohn". Categorizes a leader's tasks into the 4-Quadrant matrix based on Mag-es / Kann-es. Ziel: 80%+ Zeit in Quadrant 1. Writes to "PEOPLE/_audits/{slug}-{date}.md".
 ---
@@ -7,7 +10,7 @@ description: Use when user asks for "Aufgaben-Audit", "Delegations-Audit", "was 
 
 Kategorisiert die Aufgaben + Verantwortungen einer Person in eine 4-Quadranten-Matrix basierend auf Freude + Faehigkeit. Identifiziert was zu behalten ist, was delegiert werden soll, und erstellt Aktionsplaene um Aufgaben abzugeben die nicht zur "Liebe-es-und-bin-toll-darin"-Quadrant gehoeren.
 
-**Nicht fuer:** People-Evaluation (`aos-people-review`), Org-Struktur (`aos-aufstellung`), Performance-Konversationen (`aos-1on1`). Dies ist ein **Leadership-Development-Tool**, um Fokus zu schaerfen.
+**Nicht fuer:** People-Evaluation (`aos-people-review`), Org-Struktur (`aos-teamaufstellung`), Performance-Konversationen (`aos-1on1`). Dies ist ein **Leadership-Development-Tool**, um Fokus zu schaerfen.
 
 ## Trigger
 
@@ -74,8 +77,8 @@ User sagt "Aufgaben-Audit fuer {name}".
 
 Quellen pro Person:
 - 5 Rollen aus ihrer Sitz-Sektion (Aufstellung).
-- Aktuelle laufende Projekte aus `04-PROJECTS/`.
-- Wiederkehrende Verantwortungen aus `PLAYBOOK LIBRARY/sops/` mit `owner: {slug}`.
+- Aktuelle laufende Projekte aus `PROJECTS/`.
+- Wiederkehrende Verantwortungen aus `PLAYBOOKS/sops/` mit `owner: {slug}`.
 - Top-Down: "Was machst du in einer typischen Woche?" als 10-20 Aktivitaeten sammeln.
 
 Liste mit 15-30 Aufgaben/Verantwortungen pro Person ist Standard.
@@ -142,7 +145,7 @@ Pro Q3+Q4-Aufgabe:
 - Wann delegieren? Konkretes Datum.
 - Was muss vorher passieren? Training? Aufstellungs-Update? Hire?
 
-Aufgabe pro Delegation in `03-TASKS/open/` via `aos-tasks`.
+Aufgabe pro Delegation in `TODOS/open/` via `aos-tasks`.
 
 **Schritt 8.** File schreiben. Diff zeigen.
 
@@ -202,7 +205,7 @@ Stale: > 180 Tage seit `last_reviewed`.
 
 ## Verknuepfte Skills
 
-- `aos-aufstellung` - Sitz-Rollen-Source
+- `aos-teamaufstellung` - Sitz-Rollen-Source
 - `aos-people-review` - Person-Profil
 - `aos-tasks` - Delegation-Aufgaben
 - `aos-org-checkup` - Saeule "Umsetzung" + "Team"

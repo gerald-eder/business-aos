@@ -23,7 +23,7 @@ Im EOS entspricht das den „Headlines" (Customer-Headlines + Employee-Headlines
 type: highlight
 highlight_type: customer-win | team-win | product-milestone | revenue-milestone | lesson
 week: 2026-W21
-related_goal: "[[../90-DAY GOALS/current/{slug}]]"   # optional
+related_goal: "[[../90-DAY-GOALS/current/{slug}]]"   # optional
 related_person: "[[../PEOPLE/{name}]]"               # optional
 related_company: "[[../COMPANIES/{name}]]"           # optional
 tags: [win, sales]
@@ -56,5 +56,5 @@ Max 3-5 Sätze. Kurz, spezifisch, mit Datum + Person + Outcome.
 ## Anti-Patterns
 
 - KEINE Lobhudelei ohne Substanz. Highlight muss messbar / sichtbar sein.
-- KEINE negativen Items hier. Probleme → `../05-ISSUE LIST/open/`. Lessons sind OK (positive Framing).
+- KEINE negativen Items hier. Probleme → `../ISSUES/open/`. Lessons sind OK (positive Framing).
 - Maximal 1 Highlight pro Item-Type pro Woche. Wenn zu viele "Wins" → die wichtigsten 3 wählen.

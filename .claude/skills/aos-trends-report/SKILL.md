@@ -1,4 +1,7 @@
 ---
+deprecated: true
+deprecation-note: Consolidated into meeting-routine skills. See PHASE2-MIGRATION.md.
+
 name: aos-trends-report
 description: Use when user asks for "Trends", "Werden wir besser", "Quartals-Vergleich", "Ziel-Completion-History", "Scoreboard-Trends", "Org-Checkup-Vergleich", "Themen-Resolution-Pattern", "Progress-Report", "AOS-Gesundheit ueber Zeit". Longitudinal analysis across all components. Answers "are we getting better?". While statusbild zeigt heute, trends report zeigt die Bewegung. Read-only.
 ---
@@ -19,13 +22,13 @@ User sagt: "Trends", "Werden wir besser", "Progress-Report", "Quartals-Vergleich
 
 | File | Zweck |
 |---|---|
-| `90-DAY GOALS/current/` + `archive/YYYY-QN/` | Ziele pro Quartal |
-| `SCOREBOARD/_weekly/YYYY-WNN.md` | Wochen-Werte ueber Zeit |
-| `SCOREBOARD/metrics.md` | Metric-Defs |
+| `90-DAY-GOALS/current/` + `archive/YYYY-QN/` | Ziele pro Quartal |
+| `SCORECARD/_weekly/YYYY-WNN.md` | Wochen-Werte ueber Zeit |
+| `SCORECARD/metrics.md` | Metric-Defs |
 | `DOCUMENTATION/checkups/*.md` | Org-Checkup-Results |
-| `05-ISSUE LIST/open/` + `resolved/` | Themen-Resolution-Rate |
-| `03-TASKS/done/` + Counts in `open/` | Aufgaben-Completion |
-| `BIG5-MEETINGS/wochenmeeting/*.md` | Wochenmeeting-Ratings + Cadence |
+| `ISSUES/open/` + `resolved/` | Themen-Resolution-Rate |
+| `TODOS/done/` + Counts in `open/` | Aufgaben-Completion |
+| `TEAM-MEETINGS/weekly-scorecard-meeting/*.md` | Wochenmeeting-Ratings + Cadence |
 
 ## Design-Prinzipien
 
@@ -38,14 +41,14 @@ User sagt: "Trends", "Werden wir besser", "Progress-Report", "Quartals-Vergleich
 
 - **Aktuelles Quartal:** Jan-Mar = Q1, Apr-Jun = Q2, Jul-Sep = Q3, Oct-Dec = Q4. Format `YYYY-QN`.
 - **Aktuelle ISO-Woche:** Format `YYYY-WNN`.
-- **Verfuegbare Quartale:** scan `90-DAY GOALS/archive/` Subdirectory-Namen.
+- **Verfuegbare Quartale:** scan `90-DAY-GOALS/archive/` Subdirectory-Namen.
 - **Trailing Periods:** "Letzte 4 Wochen" = juengste 4 Wochen-Files. "Letzte 13 Wochen" = juengste 13 (eines Quartals).
 
 ## Workflow
 
 ### Sektion 1: Ziel-Completion-Trend
 
-Read alle Quartale aus `90-DAY GOALS/archive/`. Skip `current/`.
+Read alle Quartale aus `90-DAY-GOALS/archive/`. Skip `current/`.
 
 Pro Quartal:
 - Total Ziele.
@@ -70,7 +73,7 @@ Pattern flaggen:
 
 ### Sektion 2: Scoreboard-Konsistenz
 
-Read alle `SCOREBOARD/_weekly/*.md`. Sort nach Woche.
+Read alle `SCORECARD/_weekly/*.md`. Sort nach Woche.
 
 Pro Metric:
 - Wochen-Files mit Daten / Total-Wochen seit Definition (Konsistenz).
@@ -86,7 +89,7 @@ NPS               24/26     90%       trend up (+10 ppts)
 Pipeline-EUR      22/26     70%       trend down (-5 ppts) [WARN]
 MRR               26/26     92%       trend up (+8 ppts)
 
-Aktion bei Pipeline-EUR: `aos-issue-loesen` fuer Ursachen-Analyse.
+Aktion bei Pipeline-EUR: `aos-issue-fixing` fuer Ursachen-Analyse.
 ```
 
 Pattern:
@@ -111,14 +114,14 @@ Umsetzung     4.0      4.2      4.3      trend up
 
 Overall       3.5      3.8      4.2      trend up
 
-Aktion bei Prozess (Saeule < 4 nach 3 Checkups): `aos-prozesse` Modus C/D.
+Aktion bei Prozess (Saeule < 4 nach 3 Checkups): `aos-playbooks` Modus C/D.
 ```
 
 Wenn weniger als 2 Checkups: "Mehr Checkups noetig fuer Trend. `aos-org-checkup`."
 
 ### Sektion 4: Themen-Resolution
 
-Read `05-ISSUE LIST/resolved/`. Parse Frontmatter fuer Resolution-Datum.
+Read `ISSUES/resolved/`. Parse Frontmatter fuer Resolution-Datum.
 
 Pro Quartal:
 - Themen-Erstellungs-Count.
@@ -138,10 +141,10 @@ Backlog: leicht wachsend (2 -> 4).
 
 ### Sektion 5: Aufgaben-Completion
 
-Read `03-TASKS/done/` mit `completed_on` Frontmatter + `WEEKLY-TODOS/` Historie.
+Read `TODOS/done/` mit `completed_on` Frontmatter + `TODOS/` Historie.
 
 Pro Woche letzte 8:
-- Aufgaben referenced in WEEKLY-TODOS.
+- Aufgaben referenced in TODOS.
 - Davon in `done/`.
 - Completion-Rate %.
 
@@ -163,7 +166,7 @@ lukas    78% [WARN]
 
 ### Sektion 6: Wochenmeeting-Gesundheit
 
-Read alle `BIG5-MEETINGS/wochenmeeting/*.md`. Parse avg_rating + Datum.
+Read alle `TEAM-MEETINGS/weekly-scorecard-meeting/*.md`. Parse avg_rating + Datum.
 
 ```
 Wochenmeeting-Gesundheit (letzte 13 Wochen)
@@ -221,8 +224,8 @@ Liest aus:
 - `aos-90day-goals` (Quartale)
 - `aos-scoreboard` (Wochen-Files)
 - `aos-org-checkup` (Checkup-Files)
-- `aos-issue-loesen` (Themen-Resolution)
+- `aos-issue-fixing` (Themen-Resolution)
 - `aos-tasks` (Completion-Rate)
-- `aos-wochenmeeting` (Ratings + Cadence)
+- `aos-weekly-scorecard-meeting` (Ratings + Cadence)
 
 Schreibt nichts.

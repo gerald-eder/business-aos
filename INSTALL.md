@@ -36,22 +36,22 @@ After bootstrap, your workspace has 21 top-level folders + system folders.
 
 | Folder | Purpose |
 |---|---|
-| `00-INBOX/` | Transient capture |
-| `01-NOTES/` | Synthesis + thinking |
-| `02-MEETING-NOTES/` | All meetings |
-| `03-TASKS/` | Execution (folder-as-status) |
-| `04-PROJECTS/` | Initiatives |
-| `05-ISSUE LIST/` | Problems (folder-as-status) |
+| `INBOX/` | Transient capture |
+| `NOTES/` | Synthesis + thinking |
+| `MEETING-NOTES/` | All meetings |
+| `TODOS/` | Execution (folder-as-status) |
+| `PROJECTS/` | Initiatives |
+| `ISSUES/` | Problems (folder-as-status) |
 
 **Strategy + Cadence:**
 
 | Folder | Purpose |
 |---|---|
-| `WEEKLY-TODOS/` | Weekly Top-Focus |
-| `90-DAY GOALS/` | Quarterly Rocks |
+| `TODOS/` | Weekly Top-Focus |
+| `90-DAY-GOALS/` | Quarterly 90-Day Goals |
 | `HIGHLIGHTS/` | Wins + Lessons |
-| `BIG5-MEETINGS/` | Top-Tier Strategy Cadences |
-| `SCOREBOARD/` | KPI Tracking |
+| `TEAM-MEETINGS/` | Top-Tier Strategy Cadences |
+| `SCORECARD/` | KPI Tracking |
 | `DECISIONS/` | Decision Records |
 | `DAILY-LOG/` | Daily Activity Log |
 
@@ -61,8 +61,8 @@ After bootstrap, your workspace has 21 top-level folders + system folders.
 |---|---|
 | `DOCUMENTATION/` | Identity + Team + Wiki + Templates |
 | `INTELLIGENCE/` | Competitors + Market Research |
-| `VALUE ENGINE MAP/` | Value-Creating Mechanics |
-| `PLAYBOOK LIBRARY/` | Skills + SOPs + Workflows |
+| `VALUE-ENGINE/` | Value-Creating Mechanics |
+| `PLAYBOOKS/` | Skills + SOPs + Workflows |
 
 **CRM:**
 
@@ -82,15 +82,15 @@ After bootstrap, your workspace has 21 top-level folders + system folders.
 
 Use the Knowledge Routing Table in [`CLAUDE.md`](CLAUDE.md). Quick guide:
 
-- "I had a meeting" → `02-MEETING-NOTES/{date}-{slug}.md`
-- "I had a Level-10 meeting" → `BIG5-MEETINGS/weekly-l10/{date}.md`
-- "I have a new task" → `03-TASKS/open/{slug}.md`
-- "This is the top-focus this week" → `WEEKLY-TODOS/{week}.md`
+- "I had a meeting" → `MEETING-NOTES/{date}-{slug}.md`
+- "I had a Level-10 meeting" → `TEAM-MEETINGS/weekly-l10/{date}.md`
+- "I have a new task" → `TODOS/open/{slug}.md`
+- "This is the top-focus this week" → `TODOS/{week}.md`
 - "I made a strategic decision" → `DECISIONS/{date}-{slug}.md`
 - "I met a new person" → `PEOPLE/{slug}.md`
 - "I have a new sales lead" → `PIPELINES/kunden/{slug}.md`
 - "I'm writing a newsletter" → `CONTENT/newsletter/{slug}.md`
-- "I want to document a process" → `PLAYBOOK LIBRARY/sops/{slug}.md`
+- "I want to document a process" → `PLAYBOOKS/sops/{slug}.md`
 - "We had a customer win" → `HIGHLIGHTS/{week}-{slug}.md`
 
 ## Combined Install (with Personal AI)

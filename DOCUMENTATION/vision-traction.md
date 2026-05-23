@@ -81,7 +81,7 @@ Top long-term issues siehe [[../ISSUES/]] folder.
 - [[../company/ueberblick]] Who We Are
 - [[../company/strategie]] Annual Strategy detail
 - [[annual/]] Annual Goals
-- [[milestones/]] Quarterly Milestones (was Rocks heißt im EOS)
+- [[milestones/]] Quarterly Milestones (was 90-Day Goals heißt im EOS)
 - [[headlines/]] Wins & Lessons
 - [[../ISSUES/]] Issues List
 - [[../SCORECARDS/]] KPI Tracking
