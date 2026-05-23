@@ -123,8 +123,8 @@ docs/                  GitHub-Repo docs (specs, plans)
 | "let's start fresh" | Discard current thread context |
 | "weekly review" | Walk `SCORECARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY-GOALS/current/` |
 | "close day" | Write `DAILY-LOG/{today}.md` evening reflection |
-| "status" / "wie steht's" | Skill `aos-statusbild` (read-only Dashboard) |
-| "Trends" / "werden wir besser" | Skill `aos-trends-report` |
+| "status" / "wie steht's" | Read aggregated `SCORECARD/_weekly/` + `90-DAY-GOALS/current/` + `ISSUES/open/` |
+| "trends" / "werden wir besser" | Longitudinal aggregation across `SCORECARD/_weekly/` + `90-DAY-GOALS/archive/` |
 
 ## Universal Frontmatter Convention (v4.1)
 
@@ -144,52 +144,41 @@ note-to-ai:       # Freitext fuer KI-Triage
 ---
 ```
 
-`note-type` Werte (alle controlled): vision-doc, 90day-ziel, scoreboard-week, scoreboard-metrics, aufstellung, weekly-scorecard-meeting, 1on1, annual-review, quarterly-sprint-plan, kickoff, org-checkup, aufgaben-audit, klarheitspause, markt-kalender-event, people-review, thema, aufgabe, prozess, weekly-todos, meeting, decision, synthesis, review, person, company, content-piece, web-clip, inbox-item.
+`note-type` Werte (alle controlled): vision-doc, 90day-goal, scorecard-week, scorecard-metrics, aufstellung, daily-huddle, weekly-scorecard-meeting, monthly-business-review, quarterly-sprint-plan, annual-review, 12-quarter-plan, 1on1, kickoff, todo, issue, playbook, skill, meeting, decision, synthesis, review, person, company, content-piece, web-clip, inbox-item.
 
-## AOS-Skills (19, in `.claude/skills/aos-*/`)
+## AOS-Skills (10, in `.claude/skills/aos-*/`)
 
-Triggert ueber Skill-Auto-Discovery wenn Trigger-Phrase im User-Input matched. Hard-neutralisierte EOS-Tools (ohne EOS-Wortschatz).
+Triggert ueber Skill-Auto-Discovery wenn Trigger-Phrase im User-Input matched. Scalable OS + EOS aligned naming. Operative Sub-Skills sind in die Meeting-Routinen gefaltet (siehe `.claude/skills/PHASE2-MIGRATION.md` fuer Folding-Map).
 
-**Vision + Strategie:**
+**Meeting-Routinen (8):**
+| Skill | Cadence | Trigger | Datei-Output |
+|---|---|---|---|
+| `aos-daily-huddle` | täglich | "Daily Huddle", "Standup", "Tages-Sync" | `TEAM-MEETINGS/daily-huddle/YYYY-MM-DD.md` |
+| `aos-weekly-scorecard-meeting` | wöchentlich | "Wochenmeeting", "Weekly", "L10", "weekly scorecard" | `TEAM-MEETINGS/weekly-scorecard-meeting/YYYY-MM-DD.md` |
+| `aos-monthly-business-review` | monatlich | "MBR", "Monatsreview", "Course-Correction" | `TEAM-MEETINGS/monthly-business-review/YYYY-MM.md` |
+| `aos-quarterly-sprint-plan` | quarterly | "Quartalsplanung", "Sprint Plan", "Q-Planning" | `TEAM-MEETINGS/quarterly-sprint-plan/YYYY-QN.md` |
+| `aos-annual-review` | jährlich | "Jahresplanung", "Year-in-Review", "Annual Review" | `TEAM-MEETINGS/annual-review/YYYY.md` |
+| `aos-12-quarter-plan` | 3-jährig + ad-hoc | "12-Quarter Plan", "3-Jahres-Strategie", "BHAG" | `TEAM-MEETINGS/12-quarter-plan/YYYY-MM.md` |
+| `aos-1on1` | per Person | "1on1 mit {name}", "Quartals-Gespräch" | `TEAM-MEETINGS/1on1s/YYYY-QN/{slug}.md` |
+| `aos-kickoff` | one-time | "Kickoff", "Fokus-Tag", "AOS einführen" | `TEAM-MEETINGS/kickoff/{fokus-tag,vision-tag-1,vision-tag-2}-{date}.md` |
+
+**Documentation (2):**
 | Skill | Trigger | Datei-Output |
 |---|---|---|
-| `aos-vision` | "Vision setzen", "Vision review" | `DOCUMENTATION/vision-traction.md` |
-| `aos-90day-goals` | "90-Day-Ziele", "Quartals-Ziele", "Ziele scoren" | `90-DAY-GOALS/current/ziel-NNN-{slug}.md` |
-| `aos-scoreboard` | "Scoreboard", "Wochen-Zahlen", "KPI-Update" | `SCORECARD/metrics.md`, `SCORECARD/_weekly/` |
-| `aos-teamaufstellung` | "Aufstellung", "Org-Chart", "wer ownt X" | `DOCUMENTATION/aufstellung.md` |
+| `aos-vision` | "Vision setzen", "Vision review", "V/TO refresh" | `DOCUMENTATION/vision-traction.md` |
+| `aos-playbooks` | "SOP", "Playbook anlegen", "Skill anlegen", "FBA-Score" | `PLAYBOOKS/{playbooks,skills}/{slug}.md` |
 
-**Operations + Cadence:**
-| Skill | Trigger | Datei-Output |
+**Inline-Operations (kein eigener Skill, ad-hoc innerhalb von Meetings):**
+| Operation | Wann | Daten-Target |
 |---|---|---|
-| `aos-weekly-scorecard-meeting` | "Wochenmeeting", "weekly", "Tactical" | `TEAM-MEETINGS/weekly-scorecard-meeting/YYYY-MM-DD.md` |
-| `aos-issue-fixing` | "Issue loesen", "Problem entwirren", "5-Whys" | `ISSUES/{open,resolved,wontfix}/thema-NNN-{slug}.md` |
-| `aos-tasks` | "Aufgaben", "Wochenliste", "Completion-Rate" | `TODOS/{open,done,...}/aufgabe-NNN-{slug}.md` |
-| `aos-playbooks` | "SOP", "Prozess dokumentieren", "FBA-Score" | `PLAYBOOKS/sops/prozess-NNN-{slug}.md` |
-
-**People:**
-| Skill | Trigger | Datei-Output |
-|---|---|---|
-| `aos-people-review` | "Person evaluieren", "VWK-Check" | `PEOPLE/_reviews/YYYY-QN/{slug}.md` |
-| `aos-1on1` | "1on1 mit {name}", "Quartals-Gespraech" | `TEAM-MEETINGS/1on1s/YYYY-QN/{slug}.md` |
-| `aos-aufgaben-audit` | "Delegations-Audit", "4-Quadranten" | `PEOPLE/_audits/{slug}-{date}.md` |
-
-**Planungs-Zyklen:**
-| Skill | Trigger | Datei-Output |
-|---|---|---|
-| `aos-quarterly-sprint-plan` | "Quartalsplanung", "Q-Planning" | `TEAM-MEETINGS/quarterly-sprint-plan/YYYY-QN.md` |
-| `aos-annual-review` | "Jahresplanung", "Year-in-Review" | `TEAM-MEETINGS/annual-review/YYYY.md` |
-| `aos-kickoff` | "Kickoff", "Fokus-Tag", "AOS einfuehren" | `TEAM-MEETINGS/kickoff/{fokus-tag,vision-tag-1,vision-tag-2}-{date}.md` |
-
-**Health + Reflexion:**
-| Skill | Trigger | Datei-Output |
-|---|---|---|
-| `aos-org-checkup` | "20-Fragen-Check", "Org-Gesundheit" | `DOCUMENTATION/checkups/YYYY-MM-DD.md` |
-
-**Read-Only Reports:**
-| Skill | Trigger | Output |
-|---|---|---|
-| `aos-statusbild` | "Status", "Dashboard", "Pulse-Check" | (read-only, kein Datei-Output) |
-| `aos-trends-report` | "Trends", "werden wir besser" | (read-only, kein Datei-Output) |
+| TODO anlegen | aus jedem Meeting | `TODOS/open/{slug}.md` (owner mandatory, source-frontmatter) |
+| Issue tracken | aus Weekly/MBR | `ISSUES/open/{slug}.md` |
+| Scorecard-Eintrag | aus Weekly/MBR | `SCORECARD/_weekly/{YYYY-Www}-{metric}.md` |
+| 90-Day-Goal | aus Quarterly Sprint Plan | `90-DAY-GOALS/current/{slug}.md` |
+| People-Review | aus Quarterly Sprint Plan | `PEOPLE/_reviews/YYYY-QN/{slug}.md` |
+| Org-Checkup | aus Quarterly Sprint Plan | `DOCUMENTATION/checkups/YYYY-MM-DD.md` |
+| Delegate-Elevate Audit | aus 1on1 | `PEOPLE/_audits/{slug}-{date}.md` |
+| Teamaufstellung-Update | aus Quarterly/Annual | `DOCUMENTATION/team/aufstellung.md` |
 
 ## Rules Summary
 

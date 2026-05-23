@@ -77,7 +77,7 @@ attendees: [gerald, anna, lukas, sarah]
 
 ### Sektion 1: Year-in-Review (3-4 Stunden)
 
-**Q4-Ziele scoren:** `aos-90day-goals` Modus C antriggern fuer Q4-Quartal.
+**Q4-Ziele scoren:** inline-action: 90-DAY-GOALS/current/ Goals scoren und ggf. nach archive/ moven fuer Q4-Quartal.
 
 **Jahres-Scoreboard-Trends:** Read alle Files in `SCORECARD/_weekly/` des outgoing Jahrs. Pro Metric:
 - Jahres-Avg vs Ziel.
@@ -107,15 +107,15 @@ Write zurueck nach `DOCUMENTATION/vision-traction.md`.
 
 Pro Thema in `ISSUES/open/` mit `priority >= 3`:
 - Loest sich das von alleine im naechsten Jahr? Ja: lassen.
-- Braucht Aktion? `aos-issue-fixing` Modus C/D antriggern.
+- Braucht Aktion? inline-action: ISSUES/open/ IDS-walk + Resolved moven.
 
 Long-Term-Themen die seit > 90 Tagen offen sind: explicit angehen oder verwerfen.
 
 ### Sektion 4: Org-Checkup (2 Stunden)
 
-`aos-teamaufstellung` Modus C (Audit) antriggern.
+inline-action: DOCUMENTATION/team/aufstellung.md audit.
 
-Plus: `aos-people-review` Modus B (Quartals-People-Review) fuer alle Crew.
+Plus: inline-action: pro Crew-Member ein PEOPLE/_reviews/YYYY-QN/{slug}.md.
 
 Findings:
 - Leere Sitze: besetzen oder zusammenlegen.
@@ -124,7 +124,7 @@ Findings:
 
 ### Sektion 5: Q1-Ziele setzen (2 Stunden)
 
-`aos-90day-goals` Modus A antriggern fuer naechstes Quartal Q1.
+inline-action: neue Goals in 90-DAY-GOALS/current/{slug}.md anlegen (owner+target+definition_of_done) fuer naechstes Quartal Q1.
 
 Alignment-Check: jedes Q1-Ziel muss zu einem 1-Jahres-Plan-Ziel zeigen. Sonst raus.
 
@@ -132,7 +132,7 @@ Alignment-Check: jedes Q1-Ziel muss zu einem 1-Jahres-Plan-Ziel zeigen. Sonst ra
 
 ### Sektion 6: Scoreboard updaten (1 Stunde)
 
-`aos-scoreboard` Modus A antriggern fuer Metric-Definitionen-Review.
+inline-action: SCORECARD/metrics.md review.
 
 Pro Metric fragen:
 - Ist sie noch die richtige Zahl fuer neues Jahr?
@@ -165,13 +165,3 @@ Komplettes Jahres-File schreiben. Diff zeigen. Reminder: Git commit.
 - **Save am Ende.** Komplettes File einmal nach Sektion 7.
 - **Niemals em-dashes.**
 
-## Verknuepfte Skills
-
-Dieser Skill orchestriert. Triggert andere Skills:
-
-- `aos-vision` (Modus update) fuer Vision-Refresh
-- `aos-90day-goals` (Modus C scoring) fuer Q4, (Modus A setting) fuer Q1
-- `aos-scoreboard` (Modus A define + Modus C trend)
-- `aos-issue-fixing` (Modus C solve) fuer Themen-Sweep
-- `aos-teamaufstellung` (Modus C audit)
-- `aos-people-review` (Modus B quartals-review)

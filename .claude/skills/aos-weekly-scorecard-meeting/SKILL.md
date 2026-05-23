@@ -70,7 +70,7 @@ Scoreboard W07:
 
 Fragen: "Off-Track-Metrics auf heutige Themen-Liste?"
 
-Wenn keine Scoreboard-Daten: "Keine Scoreboard-Daten fuer diese Woche. Skippen oder jetzt eintragen?" Bei "jetzt": Skill `aos-scoreboard` Modus B antriggern.
+Wenn keine Scoreboard-Daten: "Keine Scoreboard-Daten fuer diese Woche. Skippen oder jetzt eintragen?" Bei "jetzt": inline-action: SCORECARD/_weekly/{week}.md anlegen.
 
 ### Schritt 4: Ziel-Review (5 min)
 
@@ -128,7 +128,7 @@ Top 3 wichtigste Themen waehlen. Die werden geloest. Rest bleibt fuer naechste W
 2. **Discuss** Jeder bringt seine Perspektive. Kein Loesungs-Sprung. Fokussiert.
 3. **Solve** Was ist die Aktion? Mindestens eine Aufgabe mit Owner und Faelligkeit. Cross-Check `DOCUMENTATION/aufstellung.md` ob Owner zum Seat passt.
 
-Aufnehmen in Themen-Loesung-Sektion. Bei neuen Themen die persistent sind: Skill `aos-issue-fixing` antriggern fuer File in `ISSUES/open/`.
+Aufnehmen in Themen-Loesung-Sektion. Bei neuen Themen die persistent sind: inline-action: ISSUES/open/{slug}.md anlegen mit owner+source frontmatter.
 
 ### Schritt 8: Schluss (5 min)
 
@@ -216,18 +216,10 @@ Waehrend Meeting: Sektion-Header mit Time-Box anzeigen.
 - **Top 3 nur.** Themen-Loesung loest Top 3. Rest naechste Woche.
 - **Echte Daten pullen.** Scoreboard + Ziel-Review aus Files, nicht User-Recital.
 - **Vorheriges Meeting referenzieren.** Aufgaben-Review aus letztem File, nicht Memory.
-- **Skills nicht auto-invoken.** Wenn Themen-Loesungs-Arbeit ein Tracking-Worth-Issue erzeugt: `aos-issue-fixing` empfehlen, User entscheidet.
+- **Skills nicht auto-invoken.** Wenn Themen-Loesungs-Arbeit ein Tracking-Worth-Issue erzeugt: persistent Issues werden ISSUES/open/{slug}.md, User entscheidet.
 - **Ein Meeting pro Tag.** Wenn File fuer Datum existiert: bestaetigen vor Overwrite.
 - **Save am Ende.** Komplettes File einmal, nicht inkrementell.
 - **Niemals em-dashes.**
-
-## Verknuepfte Skills
-
-- `aos-scoreboard` - liefert Wochen-Zahlen
-- `aos-90day-goals` - liefert Ziel-Status
-- `aos-tasks` - neue Aufgaben aus Themen-Loesung
-- `aos-issue-fixing` - persistent Themen werden File
-- `aos-teamaufstellung` - Owner-Seat-Validation
 
 ## Orchestrierungs-Prinzip
 

@@ -160,7 +160,7 @@ User sagt "FBA reviewn" oder "wie gut werden Prozesse befolgt".
 - **FBA 50-79%:** "Prozess wird unregelmaessig befolgt. Pruefen ob zu komplex oder Team nicht trainiert."
 - **FBA < 50%:** "Prozess existiert nur auf Papier. Vereinfachen oder Aktiv-Status entziehen."
 
-**Schritt 5.** Niedrig-FBA-Prozesse: vorschlagen als Thema im Wochenmeeting (`aos-issue-fixing`).
+**Schritt 5.** Niedrig-FBA-Prozesse: vorschlagen als Thema fuer aos-weekly-scorecard-meeting (ISSUES/open/).
 
 ## Guardrails
 
@@ -170,13 +170,6 @@ User sagt "FBA reviewn" oder "wie gut werden Prozesse befolgt".
 - **FBA ehrlich.** Nicht schoenen. Wenn 45%: das ist die Wahrheit. Loesung folgt.
 - **Diff vor Write.**
 - **Niemals em-dashes.**
-
-## Verknuepfte Skills
-
-- `aos-vision` - Beweisbarer Prozess aus Sweet-Spot
-- `aos-teamaufstellung` - Owner-Validation
-- `aos-issue-fixing` - niedrig-FBA wird Thema
-- `aos-org-checkup` - Prozesse sind eine der 6 Saeulen
 
 ## Read-Only-Prinzip
 

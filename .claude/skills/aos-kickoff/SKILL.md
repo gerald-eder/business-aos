@@ -75,13 +75,13 @@ Die erste Vollzeit-Session zum AOS-Start.
 
 **2. Sweet-Spot draften.** `aos-vision` Modus partial. Nur Sektion 2 (Sweet-Spot): Antrieb + Nische. Erste Version. Wird in Vision-Tag 1 verfeinert.
 
-**3. Aufstellung draften.** `aos-teamaufstellung` Modus B Sub-Modus "Sitz anlegen" mehrfach. Pro Crew-Member: aktuelle Sitze identifizieren. 5 Rollen pro Sitz drafted. Wird in Vision-Tag 1 verfeinert.
+**3. Aufstellung draften.** inline-action: DOCUMENTATION/team/aufstellung.md aufbauen mit Sitz-Tabelle + 5 Rollen pro Sitz. Pro Crew-Member: aktuelle Sitze identifizieren. 5 Rollen pro Sitz drafted. Wird in Vision-Tag 1 verfeinert.
 
-**4. Scoreboard erste Metrics.** `aos-scoreboard` Modus A. 5-10 Metrics drafted. Owner + Ziel-Schwellen. Detail-Refinement spaeter.
+**4. Scoreboard erste Metrics.** inline-action: SCORECARD/metrics.md mit 5-10 Metric-Definitions + owner + target. Owner + Ziel-Schwellen. Detail-Refinement spaeter.
 
 **5. 90-Day-Ziele-Konzept erklaeren.** Noch keine echten Ziele setzen, das passiert in Vision-Tag 2. Aber: erklaeren was ein 90-Day-Ziel ist, dass es ein Owner + messbares Ergebnis braucht.
 
-**6. Themen-Liste erste Themen.** `aos-issue-fixing` Modus B. Alle Themen die der Crew einfallen jetzt aufschreiben. Roh, ohne IDS-Stage.
+**6. Themen-Liste erste Themen.** inline-action: ISSUES/open/ Files pro Thema, raw, ohne IDS-Stage. Roh, ohne IDS-Stage.
 
 **7. Wochenmeeting-Cadence festlegen.** Wann ist das wochentliche Tactical? Wer ist dabei?
 
@@ -174,7 +174,7 @@ Vision-Sektionen 5-8:
 
 **3. 1-Jahres-Plan.** Was muss in 12 Monaten wahr sein damit 3-Jahres-Bild realistisch bleibt? 3-7 messbare Ziele.
 
-**4. Erste 90-Day-Ziele.** `aos-90day-goals` Modus A. Pro Crew-Member 3-7 Ziele aligned mit 1-Jahres-Plan.
+**4. Erste 90-Day-Ziele.** inline-action: 90-DAY-GOALS/current/{slug}.md pro Crew-Member 3-7 Goals.
 
 **5. Themen-Liste konsolidieren.** Themen aus Fokus-Tag durchgehen. Welche sind noch relevant? Priorisieren, kategorisieren.
 
@@ -209,14 +209,3 @@ next_annual-review: 2026-12-15
 - **Save am Ende jeder Session.** Files updaten in einem Rutsch, nicht inkrementell.
 - **Niemals em-dashes.**
 
-## Verknuepfte Skills
-
-Orchestrator. Triggert:
-
-- `aos-vision` (Vision-Doc bauen)
-- `aos-teamaufstellung` (Aufstellung erstellen)
-- `aos-scoreboard` (Metrics definieren)
-- `aos-90day-goals` (erste Ziele setzen)
-- `aos-issue-fixing` (Themen-Liste anlegen)
-- `aos-weekly-scorecard-meeting` (Cadence start)
-- `aos-quarterly-sprint-plan` (next-up schedule)

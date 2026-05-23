@@ -70,7 +70,7 @@ attendees: [gerald, anna, lukas, sarah]
 
 ### Sektion 1: Outgoing-Ziele scoren (30 min)
 
-`aos-90day-goals` Modus C antriggern.
+inline-action: 90-DAY-GOALS/current/ Goals scoren und ggf. nach archive/ moven.
 
 Pro Ziel: "Fertig oder nicht fertig?" Binary.
 
@@ -96,7 +96,7 @@ Move outgoing Ziele von `90-DAY-GOALS/current/` nach `90-DAY-GOALS/archive/YYYY-
 
 ### Sektion 2: Scoreboard-Review (20 min)
 
-`aos-scoreboard` Modus C antriggern (Trend-Analyse).
+inline-action: Trends aus SCORECARD/_weekly/ aggregieren.
 
 Letzte 13 Wochen pro Metric. Patterns:
 - 3+ Wochen Folge ausserhalb_plan -> Thema fuer Themen-Sweep.
@@ -116,7 +116,7 @@ Kein vollstaendiger Vision-Refresh hier. Wenn die Vision substantiell aenderungs
 
 ### Sektion 4: Themen-Sweep (60 min)
 
-`aos-issue-fixing` Modus A antriggern (Liste anzeigen) + Modus C (Solve) fuer Top-Themen.
+inline-action: ISSUES/open/ listing + IDS-walk fuer Top-Themen.
 
 Themen-Liste fuer Quartalsplanung:
 - Off-Track Outgoing-Ziele (warum versemmelt?)
@@ -128,7 +128,7 @@ Top 3-5 Themen heute loesen. Rest auf `ISSUES/open/` lassen oder verwerfen.
 
 ### Sektion 5: Neue Ziele setzen (45 min)
 
-`aos-90day-goals` Modus A antriggern.
+inline-action: neue Goals in 90-DAY-GOALS/current/{slug}.md anlegen (owner+target+definition_of_done).
 
 Pro Crew-Member 3-7 Ziele setzen. Pro Ziel:
 1. Titel
@@ -146,7 +146,7 @@ Kern-Entscheidungen: was haben wir heute beschlossen?
 
 Kaskaden-Botschaften: an wen kommunizieren?
 
-Aktionen: konkrete To-Dos fuer naechste 2-4 Wochen. Via `aos-tasks`.
+Aktionen: konkrete TODOs fuer naechste 2-4 Wochen via TODOS/open/{slug}.md (owner mandatory).
 
 Naechste Sitzung: Q+1-Wochenmeeting startet wann, Quartalsplanung naechstes Quartal wann.
 
@@ -176,13 +176,3 @@ themen_resolved: 3
 - **Save am Ende.** Komplettes File einmal.
 - **Niemals em-dashes.**
 
-## Verknuepfte Skills
-
-Orchestrator. Triggert:
-
-- `aos-90day-goals` Modus C (scoring outgoing) + Modus A (setting new)
-- `aos-scoreboard` Modus C (trend analysis)
-- `aos-issue-fixing` Modus A (list) + Modus C (solve)
-- `aos-vision` (read 1-Jahres-Plan, kein update)
-- `aos-teamaufstellung` (read fuer Owner-Validation)
-- `aos-tasks` (Aktionen aus Schluss)

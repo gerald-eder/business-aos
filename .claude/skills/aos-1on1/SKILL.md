@@ -83,7 +83,7 @@ Was laeuft, was nicht, was braucht sie.
 
 - **Jeder Direct-Report kriegt ein Gespraech pro Quartal.** Nicht optional.
 - **Zwei-Wege-Konversation.** Person redet so viel wie Manager. Dialog, nicht Vortrag.
-- **Referenzieren, nicht neu evaluieren.** Kernwerte + VWK kommen aus People-Analyzer (`aos-people-review`). Hier nicht neu raten.
+- **Referenzieren, nicht neu evaluieren.** Kernwerte + VWK kommen aus People-Analyzer (PEOPLE/_reviews/, getriggert von aos-quarterly-sprint-plan). Hier nicht neu raten.
 - **Alles dokumentieren.** Files bleiben fuer Referenz. Git-History.
 
 ## Modi
@@ -112,7 +112,7 @@ Was laeuft, was nicht, was braucht sie.
 
 **Schritt 5.** Sektion 3 Ziel-Review (10 min):
 - Pro Ziel: Status + Lessons + Blocker.
-- Kein Re-Scoring (nicht hier, das geht ueber `aos-90day-goals` oder `aos-quarterly-sprint-plan`).
+- Kein Re-Scoring (nicht hier, das geht ueber 90-DAY-GOALS/current/ updates oder aos-quarterly-sprint-plan).
 
 **Schritt 6.** Sektion 4 Rollen-Erwartungen (10 min):
 - 5 Rollen aus Aufstellung durchgehen.
@@ -127,7 +127,7 @@ Was laeuft, was nicht, was braucht sie.
 - Konkrete To-Dos aus dem Gespraech.
 - Pro Aktion: Owner + Faelligkeit.
 
-**Schritt 9.** File schreiben. Diff zeigen. Aktionen via `aos-tasks` anlegen.
+**Schritt 9.** File schreiben. Diff zeigen. Aktionen via TODOS/open/{slug}.md anlegen (owner mandatory).
 
 ### Modus B: 1on1 Schedule
 
@@ -182,17 +182,9 @@ Quartal     Kernwerte   VWK     Ziel-Completion
 - **Nicht Performance-Review.** Kein Salary-Talk, kein Hire/Fire. Das gehoert in andere Konversationen.
 - **Two-Way.** Wenn nur Manager redet: stop, fragen.
 - **Privacy.** 1on1-Files sind sensitive. Privates Repo.
-- **Kein Re-Evaluieren.** Wenn Kernwert-Rating sich aenderte: erst `aos-people-review` machen, dann 1on1 referenziert.
+- **Kein Re-Evaluieren.** Wenn Kernwert-Rating sich aenderte: erst neuen PEOPLE/_reviews/{slug}.md anlegen, dann 1on1 referenziert.
 - **Aktionen sind echt.** Wenn keine Aktion: ok, schreibe "Keine Aktionen" rein. Nicht erfinden.
 - **Niemals em-dashes.**
-
-## Verknuepfte Skills
-
-- `aos-people-review` - Kernwerte + VWK-Source
-- `aos-90day-goals` - Ziele die Person ownt
-- `aos-teamaufstellung` - Sitz + 5 Rollen
-- `aos-tasks` - Aktionen aus dem 1on1
-- `aos-vision` - Kernwerte-Source (read)
 
 ## Read-Only-Prinzip
 

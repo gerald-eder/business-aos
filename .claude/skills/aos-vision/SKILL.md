@@ -58,9 +58,9 @@ Pro Sektion: kurze Erklaerung, dann User-Input einholen oder bestehenden Wert re
 - Profit-Ziel Jahresende
 - 3-5 messbare Meilensteine
 
-**7. Top-Quartals-Ziele.** 3-7 Ziele fuer das laufende Quartal die das 1-Jahres-Ziel sichern. Diese werden spaeter via `aos-90day-goals` als einzelne Ziel-Files angelegt.
+**7. Top-Quartals-Ziele.** 3-7 Ziele fuer das laufende Quartal die das 1-Jahres-Ziel sichern. Diese werden später als einzelne 90-DAY-GOALS/current/{slug}.md Files angelegt (via aos-quarterly-sprint-plan).
 
-**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Spaeter via `aos-issue-fixing` aufgeloest.
+**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Später als ISSUES/open/ getrackt und im aos-weekly-scorecard-meeting IDS-resolved.
 
 ### Schritt 3: File schreiben
 
@@ -83,8 +83,8 @@ Body: die 8 Sektionen als H2. Wikilinks fuer jede Person die als Owner auftaucht
 
 Knapper Output:
 - Vision-Doc gespeichert: `DOCUMENTATION/vision-traction.md`
-- Naechster Trigger: "90-Day-Ziele aus Vision ableiten" (→ Skill `aos-90day-goals`)
-- Naechster Trigger: "Scoreboard aus Vision ableiten" (→ Skill `aos-scoreboard`)
+- Naechster Trigger: "90-Day-Ziele aus Vision ableiten" (→ via aos-quarterly-sprint-plan)
+- Naechster Trigger: "Scoreboard aus Vision ableiten" (→ via aos-kickoff oder aos-annual-review)
 - Naechster Review: in einem Jahr (oder bei Quartalsplanung naechster Refresh-Sektion 7)
 
 ## Anti-Patterns
@@ -97,4 +97,4 @@ Knapper Output:
 ## Ressourcen
 
 - Template: keine separate Template-Datei. Sektionen-Liste lebt in diesem Skill.
-- Verknuepfte Skills: `aos-90day-goals`, `aos-annual-review`, `aos-quarterly-sprint-plan`, `aos-kickoff`.
+- Verknuepfte Skills: `aos-annual-review`, `aos-quarterly-sprint-plan`, `aos-kickoff`.
