@@ -24,8 +24,8 @@ User sagt: "Monthly Business Review", "MBR starten", "Monatsreview", "Monats-Pul
 | `TEAM-MEETINGS/monthly-business-review/YYYY-MM.md` | Monats-Output |
 | `SCORECARD/_weekly/` | Trend-Source der letzten 4 Wochen |
 | `90-DAY-GOALS/current/` | Sprint-Goals Mid-Quarter-Check |
-| `TODOS/done/` | Completion-Rate der letzten 4 Wochen |
-| `ISSUES/resolved/` + `open/` | Issue-Resolution-Rate |
+| `03-TODOS/done/` | Completion-Rate der letzten 4 Wochen |
+| `05-ISSUES/resolved/` + `open/` | Issue-Resolution-Rate |
 | `DOCUMENTATION/vision-traction.md` | Strategy-Alignment-Check |
 | `DOCUMENTATION/team/aufstellung.md` | Owner-Validation für Action-Items |
 
@@ -49,8 +49,8 @@ Generiere Briefing-Pack automatisch:
 
 1. **Scorecard-Aggregation:** Glob `SCORECARD/_weekly/YYYY-Www-*.md` letzte 4 Wochen. Pro Metric: 4 Werte + Trend (steigend/fallend/flat) + Status vs Target.
 2. **Goal-Status:** Read alle `90-DAY-GOALS/current/*.md`. Pro Goal: status + progress%, last_updated.
-3. **TODO-Completion:** Count `TODOS/done/*.md` mit `created` in letzten 30 Tagen vs total created. Completion-Rate.
-4. **Issue-Resolution:** Count `ISSUES/resolved/*.md` vs `open/*.md` mit `created` in letzten 30 Tagen.
+3. **TODO-Completion:** Count `03-TODOS/done/*.md` mit `created` in letzten 30 Tagen vs total created. Completion-Rate.
+4. **Issue-Resolution:** Count `05-ISSUES/resolved/*.md` vs `open/*.md` mit `created` in letzten 30 Tagen.
 
 Output: 1-Seiter Briefing am Top des Meeting-Files.
 
@@ -123,7 +123,7 @@ Drift → entweder Vision updaten (via `aos-vision`) oder Operative anpassen.
 - **Process-Drift:** welche Playbooks/Skills werden nicht mehr befolgt (FBA-Score)?
 - **Org-Health:** Vibe-Check — Team-Energy, Conflict-Signals, Burn-Out-Risk
 
-Issues hier → ISSUES/open/ oder Course-Correction-TODO.
+Issues hier → 05-ISSUES/open/ oder Course-Correction-TODO.
 
 ### Schritt 7: Course-Corrections (30 min)
 
@@ -135,7 +135,7 @@ Pro Course-Correction:
 - WANN fällig
 - WIE messen wir Erfolg
 
-→ Inline-Action: schreibe `TODOS/open/{slug}.md` mit Frontmatter `source: monthly-business-review`, `owner: [[PEOPLE/...]]`, `due: ...`, `week: YYYY-Www`. **Owner ist mandatory.**
+→ Inline-Action: schreibe `03-TODOS/open/{slug}.md` mit Frontmatter `source: monthly-business-review`, `owner: [[PEOPLE/...]]`, `due: ...`, `week: YYYY-Www`. **Owner ist mandatory.**
 
 ## Output-Format
 
@@ -178,7 +178,7 @@ created: 2026-05-31
 - ...
 
 ## 6. Course-Corrections (7 TODOs)
-- Gerald: Funnel-Variation B testen, due 2026-06-15 → TODOS/open/funnel-variation-b.md
+- Gerald: Funnel-Variation B testen, due 2026-06-15 → 03-TODOS/open/funnel-variation-b.md
 - ...
 ```
 
@@ -201,6 +201,6 @@ created: 2026-05-31
 
 ## Anti-Patterns
 
-- Stundenlanges Wieder-Diskutieren von Issues die im Weekly schon mehrfach durch waren → ISSUES/open/ delegieren.
+- Stundenlanges Wieder-Diskutieren von Issues die im Weekly schon mehrfach durch waren → 05-ISSUES/open/ delegieren.
 - MBR als verlängertes Weekly missbrauchen → Strategy-Alignment ist der Unterschied.
 - Course-Corrections ohne Owner → wird nie passieren.

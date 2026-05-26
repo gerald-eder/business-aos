@@ -1,7 +1,7 @@
 ---
 type: folder-readme
 scope: meeting-notes
-applies_to: MEETING-NOTES/ — Business AOS
+applies_to: 02-MEETING-NOTES/ — Business AOS
 ---
 
 ## What's here
@@ -19,7 +19,7 @@ attendees:
   - "[[../PEOPLE/{name}]]"
   - "[[../PEOPLE/{name}]]"
 company: "[[../COMPANIES/{name}]]"     # optional, falls extern
-project: "[[../PROJECTS/{slug}]]"          # optional
+project: "[[../04-PROJECTS/{slug}]]"          # optional
 duration_min: 45
 status: scheduled | completed | cancelled
 tasks_created: [task-slug-1, task-slug-2]  # optional
@@ -39,7 +39,7 @@ Beispiele:
 
 ## Sub-Folder?
 
-Optional. Bei >100 Meetings/Jahr: `MEETING-NOTES/{YYYY}/` Jahres-Subfolder. Sonst flach.
+Optional. Bei >100 Meetings/Jahr: `02-MEETING-NOTES/{YYYY}/` Jahres-Subfolder. Sonst flach.
 
 ## Lookup patterns
 
@@ -50,10 +50,10 @@ Optional. Bei >100 Meetings/Jahr: `MEETING-NOTES/{YYYY}/` Jahres-Subfolder. Sons
 
 ## Granola-Integration
 
-Falls Granola als Transcriber genutzt wird: Granola schreibt direkt nach MEETING-NOTES/. Filename-Template + Frontmatter-Sync via Granola-MCP.
+Falls Granola als Transcriber genutzt wird: Granola schreibt direkt nach 02-MEETING-NOTES/. Filename-Template + Frontmatter-Sync via Granola-MCP.
 
 ## Anti-Patterns
 
 - KEIN Meeting ohne `attendees` + `meeting_type`
-- KEIN Action-Item im Body OHNE entsprechenden Task in `../TODOS/open/`
+- KEIN Action-Item im Body OHNE entsprechenden Task in `../03-TODOS/open/`
 - People/Companies NIE als plain text — IMMER Wikilinks

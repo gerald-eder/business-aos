@@ -1,7 +1,7 @@
 ---
 type: folder-readme-template
 scope: issues-subfolder
-applies_to: ISSUES/ — Business AOS
+applies_to: 05-ISSUES/ — Business AOS
 ---
 
 ## What's here

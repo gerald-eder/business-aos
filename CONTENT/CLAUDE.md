@@ -34,7 +34,7 @@ status: idea | drafting | review | scheduled | published | archived
 publish_date: 2026-06-01
 posted_url: https://...
 owner: "[[../../PEOPLE/{name}]]"
-related_project: "[[../../PROJECTS/{slug}]]"     # optional
+related_project: "[[../../04-PROJECTS/{slug}]]"     # optional
 target_audience: ICP | warm-leads | customers | team
 hook: "Erster Satz oder Headline-Hook"
 tags: [topic, format]
@@ -93,5 +93,5 @@ Framework-Erklärung selbst: `../PLAYBOOKS/skills/hormozi-core-4.md`.
 ## Anti-Patterns
 
 - KEINE People-Profile hier. Author wird via Wikilink zu `../PEOPLE/{name}` referenziert.
-- KEINE Tasks hier. Production-Tasks gehören nach `../TODOS/` mit `project:` Frontmatter.
+- KEINE Tasks hier. Production-Tasks gehören nach `../03-TODOS/` mit `project:` Frontmatter.
 - KEINE großen Binary-Assets ungated commiten. `.gitignore` + git-lfs Hinweis im README.

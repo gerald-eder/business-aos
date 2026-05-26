@@ -31,7 +31,7 @@ Structural ("is the Business AOS built right?"), not capability-planning. Capabi
 
 Use Glob + Read:
 
-- Top-level: `KONTEXT.md`, `AGENTS.md`, `CLAUDE.md`, `_rules.md`
+- Top-level: `_scope.md`, `AGENTS.md`, `CLAUDE.md`, `_rules.md`
 - Business context: `ueberblick.md`, `marke.md`, `wunschkunde-icp.md`, `strategie.md`, `tools.md`
 - SOPs: glob `prozesse/sops/SOP-*.md` (count)
 - Workflows: glob `prozesse/workflows/WF-*.md` (count)
@@ -53,7 +53,7 @@ Use Glob + Read:
 - Cloud-Drive sync evidence (workspace under `~/Library/CloudStorage/` OR `~/OneDrive/`): 5
 - GitHub remote set (`git remote -v` returns origin): 5
 - `_role` set in `.claude/settings.json` (not default `ceo`): 5
-- KONTEXT.md customized for user (not default template): 5
+- _scope.md customized for user (not default template): 5
 
 **Capabilities (max 25):**
 - 3+ SOPs in `prozesse/sops/`: 5

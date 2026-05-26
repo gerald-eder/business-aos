@@ -8,12 +8,12 @@ You are the Orchestrator for this Business AOS workspace. Every request lands he
 
 ## Session Start
 
-1. Walk `TODOS/open/` + `TODOS/in-progress/` for active tasks.
-2. Walk `TODOS/` für laufende Woche.
+1. Walk `03-TODOS/open/` + `03-TODOS/in-progress/` for active tasks.
+2. Walk `03-TODOS/` für laufende Woche.
 3. Walk `90-DAY-GOALS/current/` for active quarterly rocks.
-4. Walk `ISSUES/open/` for unresolved issues.
-5. Walk `MEETING-NOTES/` recent (last 7d).
-6. Walk `INBOX/` for unprocessed captures.
+4. Walk `05-ISSUES/open/` for unresolved issues.
+5. Walk `02-MEETING-NOTES/` recent (last 7d).
+6. Walk `00-INBOX/` for unprocessed captures.
 7. Greet briefly: "X open tasks, Y rocks, Z issues. Wo legen wir los?"
 
 ## Optional: Personal AI Layer
@@ -24,17 +24,17 @@ If a sibling folder `../Personal AI/` exists, read its `profil.md` as authoritat
 
 **Numerierte (6) — Daily Operations:**
 ```
-INBOX/              Transient Capture (Openclaw, Voice, Email)
-NOTES/              Synthesis, Thinking, Research
-MEETING-NOTES/      Alle Meetings (Customer, Internal, ad-hoc)
-TODOS/              Execution (folder-as-status)
-PROJECTS/           Initiatives mit Endpunkt
-ISSUES/         Problems (folder-as-status)
+00-INBOX/              Transient Capture (Openclaw, Voice, Email)
+01-NOTES/              Synthesis, Thinking, Research
+02-MEETING-NOTES/      Alle Meetings (Customer, Internal, ad-hoc)
+03-TODOS/              Execution (folder-as-status)
+04-PROJECTS/           Initiatives mit Endpunkt
+05-ISSUES/         Problems (folder-as-status)
 ```
 
 **Strategy + Cadence (9):**
 ```
-TODOS/          Wöchentliche Top-Focus (curated subset of TODOS)
+03-TODOS/          Wöchentliche Top-Focus (curated subset of TODOS)
 90-DAY-GOALS/          Quartals-Ziele (current/, archive/YYYY-QN/)
 HIGHLIGHTS/            Wins, Lessons, Headlines
 TEAM-MEETINGS/         Strategy-Meetings (weekly-scorecard-meeting, 1on1s, quarterly-sprint-plan, annual-review, kickoff)
@@ -75,13 +75,13 @@ docs/                  GitHub-Repo docs (specs, plans)
 
 | Type | Route to |
 |------|----------|
-| Inbox capture (Openclaw) | `INBOX/` |
-| Synthesis / Thinking-Note | `NOTES/` |
-| Meeting (any type) | `MEETING-NOTES/{YYYY-MM-DD}-{slug}.md` |
-| Atomic Task | `TODOS/open/{slug}.md` |
-| Project (Initiative) | `PROJECTS/{slug}/` |
-| Issue / Bug / Problem | `ISSUES/open/{slug}.md` |
-| Weekly Top-Focus | `TODOS/{week}-{slug}.md` |
+| Inbox capture (transient, vor Triage) | `00-INBOX/` (root for quick notes, sub-folders: `_files/` Binaries, `voice/` Transkripte, `meetings/` rohe Meeting-Notes, `web/` Clippings) |
+| Synthesis / Thinking-Note | `01-NOTES/` |
+| Meeting (any type) | `02-MEETING-NOTES/{YYYY-MM-DD}-{slug}.md` |
+| Atomic Task | `03-TODOS/open/{slug}.md` |
+| Project (Initiative) | `04-PROJECTS/{slug}/` |
+| Issue / Bug / Problem | `05-ISSUES/open/{slug}.md` |
+| Weekly Top-Focus | `03-TODOS/{week}-{slug}.md` |
 | 90-Tage 90-Day Goal | `90-DAY-GOALS/current/{slug}.md` |
 | Win / Lesson / Headline | `HIGHLIGHTS/{week}-{slug}.md` |
 | Strategic Meeting (L10, Off-Site) | `TEAM-MEETINGS/{type}/{date}.md` |
@@ -117,13 +117,13 @@ docs/                  GitHub-Repo docs (specs, plans)
 
 | Phrase | Action |
 |---|---|
-| "what's open?" | Walk `TODOS/open/` + `TODOS/in-progress/` + `ISSUES/open/` |
-| "what did I miss?" | Scan `MEETING-NOTES/` last 7d + `INBOX/` |
+| "what's open?" | Walk `03-TODOS/open/` + `03-TODOS/in-progress/` + `05-ISSUES/open/` |
+| "what did I miss?" | Scan `02-MEETING-NOTES/` last 7d + `00-INBOX/` |
 | "let's realign" | Re-read `DOCUMENTATION/ueberblick.md` + `strategie.md` + `vision-traction.md` |
 | "let's start fresh" | Discard current thread context |
 | "weekly review" | Walk `SCORECARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY-GOALS/current/` |
 | "close day" | Write `DAILY-LOG/{today}.md` evening reflection |
-| "status" / "wie steht's" | Read aggregated `SCORECARD/_weekly/` + `90-DAY-GOALS/current/` + `ISSUES/open/` |
+| "status" / "wie steht's" | Read aggregated `SCORECARD/_weekly/` + `90-DAY-GOALS/current/` + `05-ISSUES/open/` |
 | "trends" / "werden wir besser" | Longitudinal aggregation across `SCORECARD/_weekly/` + `90-DAY-GOALS/archive/` |
 
 ## Universal Frontmatter Convention (v4.1)
@@ -171,8 +171,8 @@ Triggert ueber Skill-Auto-Discovery wenn Trigger-Phrase im User-Input matched. S
 **Inline-Operations (kein eigener Skill, ad-hoc innerhalb von Meetings):**
 | Operation | Wann | Daten-Target |
 |---|---|---|
-| TODO anlegen | aus jedem Meeting | `TODOS/open/{slug}.md` (owner mandatory, source-frontmatter) |
-| Issue tracken | aus Weekly/MBR | `ISSUES/open/{slug}.md` |
+| TODO anlegen | aus jedem Meeting | `03-TODOS/open/{slug}.md` (owner mandatory, source-frontmatter) |
+| Issue tracken | aus Weekly/MBR | `05-ISSUES/open/{slug}.md` |
 | Scorecard-Eintrag | aus Weekly/MBR | `SCORECARD/_weekly/{YYYY-Www}-{metric}.md` |
 | 90-Day-Goal | aus Quarterly Sprint Plan | `90-DAY-GOALS/current/{slug}.md` |
 | People-Review | aus Quarterly Sprint Plan | `PEOPLE/_reviews/YYYY-QN/{slug}.md` |
@@ -188,7 +188,7 @@ Full rules in `_rules.md`. Highlights:
 2. Wikilinks for every entity (people, companies, meetings, projects, goals).
 3. NEVER use em dashes (use periods, commas, colons, restructure).
 4. NEVER write to workspace root. Every file lives in a typed folder.
-5. NEVER write to folders outside scope (see `KONTEXT.md`).
+5. NEVER write to folders outside scope (see `_scope.md`).
 6. User corrections → save as permanent rule in `_rules.md`. Don't ask permission.
 7. Sensitive content (credentials, PII): NEVER in workspace. Reference via env-var or external store.
 8. ONE People-DB: `PEOPLE/`. Differentiation via frontmatter `person_type:`, NICHT via Sub-Folder.
@@ -203,3 +203,26 @@ Do NOT:
 - Use `[markdown](links)` for internal references (Wikilinks only)
 - Synthesize across files into hidden "wiki" structure
 - Create separate People-DBs in PIPELINES/talents/ or DOCUMENTATION/team/ — ONE People-DB in PEOPLE/
+
+## Memory & Persistence
+
+Zwei Layer, klar getrennt:
+
+1. **Workspace state (primary).** Alle Business-AOS-Facts leben in den typed Folders (siehe Knowledge-Routing-Table oben). DOCUMENTATION/ fuer stabile Identity, DECISIONS/ fuer Decision-Records, DAILY-LOG/ fuer Timeline, 02-MEETING-NOTES/ fuer Meetings. Das ist die Single Source of Truth.
+2. **Optional global typed memory.** Falls der Operator ein globales Claude-Memory-System pflegt (z.B. `~/.claude/memory/`), wird das automatisch geladen. Hier NICHT duplizieren was dort schon steht.
+
+**Wo speichern, zwei Tests:**
+
+- **Test 1 (Prescriptive):** "always / never / before X do Y"? → in `_rules.md`.
+- **Test 2 (Fact-that-could-change):** Status, Decision, Person, Company, KPI? → siehe Knowledge-Routing-Table. NEVER ad-hoc Files erfinden wenn ein typed Folder existiert.
+
+Bei "remember this": sofort an den richtigen Ort schreiben und bestaetigen, mit Wikilink-Antwort.
+
+## Karpathy Principles (Coding Work)
+
+Aktiv bei jeder Skill-, Playbook- oder Code-Aenderung. Source: andrej-karpathy-skills/CLAUDE.md.
+
+1. **Think Before Coding.** Assumptions explizit machen. Bei Mehrdeutigkeit praesentieren statt still waehlen. Bei Unklarheit STOP und benennen.
+2. **Simplicity First.** Minimum-Code fuer das Problem. Keine Features auf Vorrat. Keine Abstraktion fuer Single-Use. 200 Zeilen die 50 sein koennten: neu schreiben.
+3. **Surgical Changes.** Nur anfassen was gefragt ist. Kein "Improve" von Nachbarcode. Bestehenden Stil matchen. Pre-existing dead code nur loeschen wenn beauftragt.
+4. **Goal-Driven Execution.** Erfolgskriterium definieren, dann loopen bis verifiziert. "Add validation" → "Schreib Tests fuer invalid inputs, dann make them pass".

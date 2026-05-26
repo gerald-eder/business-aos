@@ -77,7 +77,7 @@ Discriminator-Property. Welcher Typ Note ist das. Bestimmt:
 
 ### `status` (text)
 
-Workflow-Status. Folder-as-Status-Folders (`TODOS/`, `ISSUES/`) ignorieren das.
+Workflow-Status. Folder-as-Status-Folders (`03-TODOS/`, `05-ISSUES/`) ignorieren das.
 
 **Wertebereich:**
 - `draft` — Entwurf
@@ -119,7 +119,7 @@ Konzept-Referenzen. Cross-Cutting Topics die ueber Tag-Hierarchie hinausgehen. H
 
 ### `projects` (multitext)
 
-Projekt-Referenzen. Wikilinks zu `PROJECTS/{slug}/` oder Notion-URLs.
+Projekt-Referenzen. Wikilinks zu `04-PROJECTS/{slug}/` oder Notion-URLs.
 
 ### `processed` (checkbox)
 
@@ -166,7 +166,7 @@ business: umsatzai
 area:
 tags: [meeting, customer]
 topics: [onboarding]
-projects: [[PROJECTS/umsatzai-onboarding-v2]]
+projects: [[04-PROJECTS/umsatzai-onboarding-v2]]
 processed: true
 note-to-ai:
 attendees: [[[PEOPLE/anna-mueller]], [[PEOPLE/gerald-eder]], [[PEOPLE/markus-knoll]]]
@@ -206,7 +206,7 @@ business: umsatzai
 area:
 tags: [90-day-goal]
 topics: [beta-launch]
-projects: [[PROJECTS/umsatzai-beta-program]]
+projects: [[04-PROJECTS/umsatzai-beta-program]]
 processed: true
 note-to-ai:
 id: ziel-001

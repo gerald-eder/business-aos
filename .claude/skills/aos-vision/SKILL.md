@@ -60,7 +60,7 @@ Pro Sektion: kurze Erklaerung, dann User-Input einholen oder bestehenden Wert re
 
 **7. Top-Quartals-Ziele.** 3-7 Ziele fuer das laufende Quartal die das 1-Jahres-Ziel sichern. Diese werden später als einzelne 90-DAY-GOALS/current/{slug}.md Files angelegt (via aos-quarterly-sprint-plan).
 
-**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Später als ISSUES/open/ getrackt und im aos-weekly-scorecard-meeting IDS-resolved.
+**8. Offene Themen.** Liste der Probleme/Entscheidungen die noch ungeloest sind. Format: ein Bullet pro Thema, kurz. Später als 05-ISSUES/open/ getrackt und im aos-weekly-scorecard-meeting IDS-resolved.
 
 ### Schritt 3: File schreiben
 

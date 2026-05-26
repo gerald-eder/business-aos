@@ -20,8 +20,8 @@ User sagt: "Daily Huddle", "Standup starten", "Morning Sync", "daily check-in", 
 | File | Zweck |
 |---|---|
 | `TEAM-MEETINGS/daily-huddle/YYYY-MM-DD.md` | Tagessessment |
-| `TODOS/open/` | Output: jede Priority wird zu TODO (Owner mandatory) |
-| `ISSUES/open/` | Stucks die nicht in <60 sec lösbar sind |
+| `03-TODOS/open/` | Output: jede Priority wird zu TODO (Owner mandatory) |
+| `05-ISSUES/open/` | Stucks die nicht in <60 sec lösbar sind |
 
 ## Hard Rules
 
@@ -53,7 +53,7 @@ Format: „My number: target X, actual Y — on/off track"
 
 Top 1-3 Priorities pro Person. Nur was die Firma vorwärts bewegt, keine generische Task-Liste.
 
-→ Jede Priority wird zu `TODOS/open/{slug}.md` mit Owner.
+→ Jede Priority wird zu `03-TODOS/open/{slug}.md` mit Owner.
 
 ### 4. Stucks / Bottlenecks (2-3 min)
 
@@ -62,7 +62,7 @@ EINE Frage: „Where are you stuck?"
 - Short, factual, no solving
 - Leader notiert wer mit wem sprechen muss
 
-→ Stucks die >5 min Diskussion brauchen werden zu `ISSUES/open/{slug}.md`.
+→ Stucks die >5 min Diskussion brauchen werden zu `05-ISSUES/open/{slug}.md`.
 
 ### 5. One Company-wide Message (0-1 min, optional)
 

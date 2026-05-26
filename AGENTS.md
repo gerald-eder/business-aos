@@ -8,7 +8,7 @@ This is **Business AOS v3.0.0**, the operating system for ONE business. The fold
 
 You operate as a colleague who knows the company context. Read the three manifests in order before doing anything:
 
-1. **`KONTEXT.md`** — User-specific manifest with explicit scope (what you may read, what you must NOT read)
+1. **`_scope.md`** — User-specific manifest with explicit scope (what you may read, what you must NOT read)
 2. **`DOCUMENTATION/ueberblick.md`** — Company overview (mission, industry, operations)
 3. **`DOCUMENTATION/marke.md`** — Brand and voice
 
@@ -52,11 +52,11 @@ CONTENT
 
 ## How to do work
 
-- **Projects**: each project gets a folder under `PROJECTS/{slug}/` with `_context.md` + sub-files.
-- **Tasks**: one file per task in `TODOS/{status}/{slug}.md`. Move file between status-folders to change status.
-- **Issues**: similar pattern in `ISSUES/{status}/`.
+- **Projects**: each project gets a folder under `04-PROJECTS/{slug}/` with `_context.md` + sub-files.
+- **Tasks**: one file per task in `03-TODOS/{status}/{slug}.md`. Move file between status-folders to change status.
+- **Issues**: similar pattern in `05-ISSUES/{status}/`.
 - **Decisions**: company-level decisions in `DECISIONS/{YYYY-MM-DD}-{slug}.md`.
-- **Meetings**: ad-hoc + customer + 1-on-1 in `MEETING-NOTES/{YYYY-MM-DD}-{slug}.md`. Strategy-Cadences in `TEAM-MEETINGS/{type}/`.
+- **Meetings**: ad-hoc + customer + 1-on-1 in `02-MEETING-NOTES/{YYYY-MM-DD}-{slug}.md`. Strategy-Cadences in `TEAM-MEETINGS/{type}/`.
 - **People**: ONE folder `PEOPLE/{slug}.md`. Differentiated via `person_type:` frontmatter.
 - **Companies**: `COMPANIES/{slug}.md`.
 - **Deals**: `PIPELINES/{kunden|talents|financing|mergers-and-acquisitions}/{slug}.md`.
@@ -84,11 +84,11 @@ DOCUMENTATION/annual-goals/{slug}.md   (Annual Company Goals)
   ↓
 90-DAY-GOALS/current/{slug}.md         (Quarterly 90-Day Goals)
   ↓
-PROJECTS/{slug}/                    (Initiatives)
+04-PROJECTS/{slug}/                    (Initiatives)
   ↓
-TODOS/open/{slug}.md                (Execution)
+03-TODOS/open/{slug}.md                (Execution)
   ↓
-TODOS/{week}.md                 (Weekly Top-Focus — wikilinks to TODOS)
+03-TODOS/{week}.md                 (Weekly Top-Focus — wikilinks to TODOS)
   ↓
 DAILY-LOG/{date}.md                    (Daily activity)
 ```

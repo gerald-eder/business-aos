@@ -1,7 +1,7 @@
 ---
 type: folder-readme-template
 scope: todos-subfolder
-applies_to: TODOS/ — Business AOS
+applies_to: 03-TODOS/ — Business AOS
 ---
 
 ## What's here
@@ -51,9 +51,9 @@ Status wechseln = File zwischen Foldern moven (`mv open/task.md in-progress/`).
 
 ## Lookup patterns
 
-- **„Top 5 Tasks für Business X"** → `TODOS/open/` + sort by `priority` + `due`
+- **„Top 5 Tasks für Business X"** → `03-TODOS/open/` + sort by `priority` + `due`
 - **„Was ist überfällig?"** → Bases-Query: `WHERE due < today AND status IN [open, in-progress]`
-- **„Cross-business Übersicht"** → grep über TODOS/open/ files
+- **„Cross-business Übersicht"** → grep über 03-TODOS/open/ files
 - **„Tasks pro Project"** → frontmatter filter `project: {slug}`
 
 ## Anti-patterns

@@ -36,18 +36,18 @@ After bootstrap, your workspace has 21 top-level folders + system folders.
 
 | Folder | Purpose |
 |---|---|
-| `INBOX/` | Transient capture |
-| `NOTES/` | Synthesis + thinking |
-| `MEETING-NOTES/` | All meetings |
-| `TODOS/` | Execution (folder-as-status) |
-| `PROJECTS/` | Initiatives |
-| `ISSUES/` | Problems (folder-as-status) |
+| `00-INBOX/` | Transient capture |
+| `01-NOTES/` | Synthesis + thinking |
+| `02-MEETING-NOTES/` | All meetings |
+| `03-TODOS/` | Execution (folder-as-status) |
+| `04-PROJECTS/` | Initiatives |
+| `05-ISSUES/` | Problems (folder-as-status) |
 
 **Strategy + Cadence:**
 
 | Folder | Purpose |
 |---|---|
-| `TODOS/` | Weekly Top-Focus |
+| `03-TODOS/` | Weekly Top-Focus |
 | `90-DAY-GOALS/` | Quarterly 90-Day Goals |
 | `HIGHLIGHTS/` | Wins + Lessons |
 | `TEAM-MEETINGS/` | Top-Tier Strategy Cadences |
@@ -82,10 +82,10 @@ After bootstrap, your workspace has 21 top-level folders + system folders.
 
 Use the Knowledge Routing Table in [`CLAUDE.md`](CLAUDE.md). Quick guide:
 
-- "I had a meeting" → `MEETING-NOTES/{date}-{slug}.md`
+- "I had a meeting" → `02-MEETING-NOTES/{date}-{slug}.md`
 - "I had a Level-10 meeting" → `TEAM-MEETINGS/weekly-l10/{date}.md`
-- "I have a new task" → `TODOS/open/{slug}.md`
-- "This is the top-focus this week" → `TODOS/{week}.md`
+- "I have a new task" → `03-TODOS/open/{slug}.md`
+- "This is the top-focus this week" → `03-TODOS/{week}.md`
 - "I made a strategic decision" → `DECISIONS/{date}-{slug}.md`
 - "I met a new person" → `PEOPLE/{slug}.md`
 - "I have a new sales lead" → `PIPELINES/kunden/{slug}.md`

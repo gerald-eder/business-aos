@@ -67,6 +67,6 @@ Quarterly per Engine reviewen:
 
 ## Anti-Patterns
 
-- KEINE Tasks hier. Tasks → `../TODOS/`
+- KEINE Tasks hier. Tasks → `../03-TODOS/`
 - KEIN duplicate Process-Docs. Process-Detail lebt in `../PLAYBOOKS/workflows/`, hier nur Engine-Definition.
 - KEINE Engine ohne KPI. Ohne Messung keine Engine.

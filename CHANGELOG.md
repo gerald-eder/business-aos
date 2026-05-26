@@ -66,8 +66,8 @@ EOS-Workflows als ausführbare Claude-Code-Skills, hart neutralisiert (kein EOS-
 
 **Operations + Cadence (4):**
 - `aos-weekly-scorecard-meeting` — 90-Minuten Tactical mit 7-Sektionen-Agenda (Segue/Scoreboard/Ziel-Review/Headlines/Aufgaben-Review/Themen-Lösung/Schluss). Live-Mode + Transcript-Mode (Apple Voice Memos-Workflow mit 2 Break-Points). Schreibt `TEAM-MEETINGS/weekly-scorecard-meeting/YYYY-MM-DD.md`.
-- `aos-issue-fixing` — Identify-Discuss-Solve 3-Stufen-Verfahren mit 5-Whys-Wurzelanalyse. Schreibt `ISSUES/{open,resolved,wontfix}/thema-NNN-{slug}.md`.
-- `aos-tasks` — Aufgaben mit Owner + Faelligkeit + Source, folder-as-status, Completion-Rate-Berechnung, Wochenliste. Schreibt `TODOS/{open,in-progress,done,cancelled}/aufgabe-NNN-{slug}.md` + `TODOS/YYYY-WNN.md`.
+- `aos-issue-fixing` — Identify-Discuss-Solve 3-Stufen-Verfahren mit 5-Whys-Wurzelanalyse. Schreibt `05-ISSUES/{open,resolved,wontfix}/thema-NNN-{slug}.md`.
+- `aos-tasks` — Aufgaben mit Owner + Faelligkeit + Source, folder-as-status, Completion-Rate-Berechnung, Wochenliste. Schreibt `03-TODOS/{open,in-progress,done,cancelled}/aufgabe-NNN-{slug}.md` + `03-TODOS/YYYY-WNN.md`.
 - `aos-playbooks` — SOP-Dokumentation mit FBA-Score (Followed-By-All), Vereinfachen-Modus, Audit-Modus. Schreibt `PLAYBOOKS/sops/prozess-NNN-{slug}.md`.
 
 **People (3):**
@@ -135,16 +135,16 @@ Für Users auf v3.0.0:
 
 **Numerierte Daily Operations (6):**
 
-- `INBOX/` — Transient Capture (Openclaw, Voice, Email)
-- `NOTES/` — Synthesis, Thinking, Research
-- `MEETING-NOTES/` — Alle ad-hoc Meetings (Customer, Internal, 1-on-1)
-- `TODOS/` — Execution (folder-as-status: open/in-progress/done/cancelled)
-- `PROJECTS/` — Initiatives mit Endpunkt
-- `ISSUES/` — Problems (folder-as-status: open/in-progress/resolved/wontfix)
+- `00-INBOX/` — Transient Capture (Openclaw, Voice, Email)
+- `01-NOTES/` — Synthesis, Thinking, Research
+- `02-MEETING-NOTES/` — Alle ad-hoc Meetings (Customer, Internal, 1-on-1)
+- `03-TODOS/` — Execution (folder-as-status: open/in-progress/done/cancelled)
+- `04-PROJECTS/` — Initiatives mit Endpunkt
+- `05-ISSUES/` — Problems (folder-as-status: open/in-progress/resolved/wontfix)
 
 **Strategy + Cadence (7):**
 
-- `TODOS/` — Wöchentliche Top-Focus (curated subset of TODOS via Wikilinks)
+- `03-TODOS/` — Wöchentliche Top-Focus (curated subset of TODOS via Wikilinks)
 - `90-DAY-GOALS/` — Quarterly 90-Day Goals (current/, archive/)
 - `HIGHLIGHTS/` — Wins, Lessons, EOS-Headlines
 - `TEAM-MEETINGS/` — Top-Tier Recurring Strategy Meetings (L10, Off-Site, Annual, Board)
@@ -180,13 +180,13 @@ Für Users auf v3.0.0:
 ### Changed
 
 - **Identity-Files moved to `DOCUMENTATION/`.** `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md`, `richtlinien.md` leben jetzt unter `DOCUMENTATION/`.
-- **`company/` Folder abgeschafft.** Inhalt aufgelöst nach `DOCUMENTATION/`, `VALUE-ENGINE/`, `NOTES/`, `INTELLIGENCE/`.
+- **`company/` Folder abgeschafft.** Inhalt aufgelöst nach `DOCUMENTATION/`, `VALUE-ENGINE/`, `01-NOTES/`, `INTELLIGENCE/`.
 - **PEOPLE + COMPANIES als Top-Level.** Vorher `CRM/people/` + `CRM/companies/`, jetzt direkt als Top-Level-Folder.
 - **`GOALS/` aufgesplittet.** Milestones → `90-DAY-GOALS/`, Headlines → `HIGHLIGHTS/`, V/TO + Annual → `DOCUMENTATION/`.
 - **`SCORECARDS/` → `SCORECARD/`** (EOS-Minimal-Naming).
 - **`PLAYBOOKS/` → `PLAYBOOKS/`** (scalable.co-Naming).
-- **`MEETING-NOTES/` → `MEETING-NOTES/`** + neu: `TEAM-MEETINGS/` für strategische Cadences separat.
-- **Neue Folder:** `INBOX/`, `TODOS/`, `TEAM-MEETINGS/`, `DAILY-LOG/`, `VALUE-ENGINE/`.
+- **`02-MEETING-NOTES/` → `02-MEETING-NOTES/`** + neu: `TEAM-MEETINGS/` für strategische Cadences separat.
+- **Neue Folder:** `00-INBOX/`, `03-TODOS/`, `TEAM-MEETINGS/`, `DAILY-LOG/`, `VALUE-ENGINE/`.
 - **CLAUDE.md, AGENTS.md, _rules.md, INSTALL.md, KONTEXT.md, README.md** alle neu geschrieben für v3-Schema.
 
 ### Removed
@@ -205,15 +205,15 @@ For users on v2.0.0:
 3. Manuell migrieren:
    - `kunden/unternehmen/` → `COMPANIES/`
    - `kunden/personen/` → `PEOPLE/` (mit `person_type: contact` Frontmatter ergänzen)
-   - `kunden/meetings/` + `meetings-intern/` → `MEETING-NOTES/` (mit `meeting_type:` Frontmatter)
-   - `projekte/{name}/` → `PROJECTS/{slug}/`
+   - `kunden/meetings/` + `meetings-intern/` → `02-MEETING-NOTES/` (mit `meeting_type:` Frontmatter)
+   - `projekte/{name}/` → `04-PROJECTS/{slug}/`
    - `mitarbeiter/{name}/` → `PEOPLE/{slug}.md` (mit `person_type: employee`)
    - `prozesse/sops/` → `PLAYBOOKS/sops/`
    - `prozesse/workflows/` → `PLAYBOOKS/workflows/`
    - `prozesse/richtlinien/` → `DOCUMENTATION/richtlinien.md`
    - `marketing/`, `vertrieb/`, etc. → Outputs nach `CONTENT/{channel}/` ODER `PIPELINES/kunden/`, Org-Struktur nach `DOCUMENTATION/team/`
    - `ueberblick.md`, `marke.md`, `strategie.md`, `wunschkunde-icp.md`, `tools.md` → `DOCUMENTATION/`
-   - `00-inbox/` content → `INBOX/`
+   - `00-inbox/` content → `00-INBOX/`
 4. `.claude/skills/` bleibt unverändert (auto-discovered by Claude Code).
 
 ## [2.0.0] — 2026-05-19

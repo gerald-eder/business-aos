@@ -32,7 +32,7 @@ User sagt: "Kickoff", "Fokus-Tag", "Vision-Tag 1", "Vision-Tag 2", "Start AOS", 
 | `DOCUMENTATION/aufstellung.md` | Aufstellung (read + update) |
 | `90-DAY-GOALS/current/` | erste Ziele aus Vision-Tag 2 |
 | `SCORECARD/metrics.md` | erste Metric-Defs |
-| `ISSUES/open/` | erste Themen-Liste |
+| `05-ISSUES/open/` | erste Themen-Liste |
 
 ## File-Naming
 
@@ -81,7 +81,7 @@ Die erste Vollzeit-Session zum AOS-Start.
 
 **5. 90-Day-Ziele-Konzept erklaeren.** Noch keine echten Ziele setzen, das passiert in Vision-Tag 2. Aber: erklaeren was ein 90-Day-Ziel ist, dass es ein Owner + messbares Ergebnis braucht.
 
-**6. Themen-Liste erste Themen.** inline-action: ISSUES/open/ Files pro Thema, raw, ohne IDS-Stage. Roh, ohne IDS-Stage.
+**6. Themen-Liste erste Themen.** inline-action: 05-ISSUES/open/ Files pro Thema, raw, ohne IDS-Stage. Roh, ohne IDS-Stage.
 
 **7. Wochenmeeting-Cadence festlegen.** Wann ist das wochentliche Tactical? Wer ist dabei?
 
@@ -103,7 +103,7 @@ next_session_target_date: 2026-03-15
 ---
 ```
 
-Body: jede Sektion mit Output. Drafts werden auch in die zugehoerigen Files geschrieben (`DOCUMENTATION/vision-traction.md`, `DOCUMENTATION/aufstellung.md`, `SCORECARD/metrics.md`, `ISSUES/open/`).
+Body: jede Sektion mit Output. Drafts werden auch in die zugehoerigen Files geschrieben (`DOCUMENTATION/vision-traction.md`, `DOCUMENTATION/aufstellung.md`, `SCORECARD/metrics.md`, `05-ISSUES/open/`).
 
 ### Modus 2: Vision-Tag 1
 

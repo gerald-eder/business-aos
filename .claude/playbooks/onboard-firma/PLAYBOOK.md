@@ -156,6 +156,6 @@ Geschrieben:
 - firma/mitarbeiter/{slug}/kontext.md (falls Phase 7)
 
 Empfohlene nächste Schritte:
-1. `/playbooks/onboard-mitarbeiter`: eigenes profil.md + KONTEXT.md generieren
+1. `/playbooks/onboard-mitarbeiter`: eigenes profil.md + _scope.md generieren
 2. `/skills/audit`: initialen 4-C-Score messen (Context, Capability, Consistency, Compliance)
 ```

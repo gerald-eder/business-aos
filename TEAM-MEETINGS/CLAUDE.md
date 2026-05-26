@@ -6,7 +6,7 @@ applies_to: TEAM-MEETINGS/ — Business AOS
 
 ## What's here
 
-Top-Tier strategische Recurring Meetings. NICHT zu verwechseln mit `../MEETING-NOTES/` (= alle Meetings).
+Top-Tier strategische Recurring Meetings. NICHT zu verwechseln mit `../02-MEETING-NOTES/` (= alle Meetings).
 
 Big-5 = die 5 wichtigsten regelmäßigen Strategie-Termine die als Cadence laufen. Pro Big-5 ein Sub-Folder mit der gesamten Meeting-Serie.
 
@@ -62,7 +62,7 @@ agenda:
 duration_min: 90
 rating: 8/10
 status: scheduled | completed | cancelled
-linked_issues: ["[[../ISSUES/open/{slug}]]"]
+linked_issues: ["[[../05-ISSUES/open/{slug}]]"]
 linked_milestones: ["[[../90-DAY-GOALS/current/{slug}]]"]
 created: 2026-05-20
 ---
@@ -80,6 +80,6 @@ EOS Level-10 Meeting hat fixe Sektionen. Template in `../DOCUMENTATION/templates
 
 ## Anti-Patterns
 
-- KEIN ad-hoc Meeting hier. Customer-Calls, 1-on-1s, Sales-Calls leben in `../MEETING-NOTES/`.
+- KEIN ad-hoc Meeting hier. Customer-Calls, 1-on-1s, Sales-Calls leben in `../02-MEETING-NOTES/`.
 - KEIN L10 ohne Rating. Jedes Meeting wird am Ende auf 10-Skala bewertet.
-- KEINE Issues-Discussion hier — Issues werden gefiltert und in `../ISSUES/open/` geöffnet, dann im IDS verarbeitet.
+- KEINE Issues-Discussion hier — Issues werden gefiltert und in `../05-ISSUES/open/` geöffnet, dann im IDS verarbeitet.

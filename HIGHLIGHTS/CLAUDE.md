@@ -56,5 +56,5 @@ Max 3-5 Sätze. Kurz, spezifisch, mit Datum + Person + Outcome.
 ## Anti-Patterns
 
 - KEINE Lobhudelei ohne Substanz. Highlight muss messbar / sichtbar sein.
-- KEINE negativen Items hier. Probleme → `../ISSUES/open/`. Lessons sind OK (positive Framing).
+- KEINE negativen Items hier. Probleme → `../05-ISSUES/open/`. Lessons sind OK (positive Framing).
 - Maximal 1 Highlight pro Item-Type pro Woche. Wenn zu viele "Wins" → die wichtigsten 3 wählen.

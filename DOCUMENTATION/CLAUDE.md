@@ -65,7 +65,7 @@ created: 2026-01-01
 
 ## Anti-Patterns
 
-- KEINE Tasks hier. Tasks → `../TODOS/`
+- KEINE Tasks hier. Tasks → `../03-TODOS/`
 - KEINE Decisions hier. Decisions → `../DECISIONS/`
 - KEIN duplicate Inhalt zwischen `strategie.md` und `vision-traction.md`. Strategie = aktuelle Periode, V/TO = langfristiges Framework.
 - KEIN Profile von Personen hier. Personen → `../PEOPLE/{slug}.md`

@@ -160,7 +160,7 @@ User sagt "FBA reviewn" oder "wie gut werden Prozesse befolgt".
 - **FBA 50-79%:** "Prozess wird unregelmaessig befolgt. Pruefen ob zu komplex oder Team nicht trainiert."
 - **FBA < 50%:** "Prozess existiert nur auf Papier. Vereinfachen oder Aktiv-Status entziehen."
 
-**Schritt 5.** Niedrig-FBA-Prozesse: vorschlagen als Thema fuer aos-weekly-scorecard-meeting (ISSUES/open/).
+**Schritt 5.** Niedrig-FBA-Prozesse: vorschlagen als Thema fuer aos-weekly-scorecard-meeting (05-ISSUES/open/).
 
 ## Guardrails
 

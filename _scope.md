@@ -1,4 +1,4 @@
-# KONTEXT — Workspace Scope and Permissions
+# Scope — Workspace Permissions
 
 Scope-gating manifest for this Business AOS workspace. Edit per operator / per team to control what AI agents may read or write.
 
@@ -38,10 +38,10 @@ Add folder paths here that the current AI role should NOT touch. Examples:
 | Role | Can write to |
 |---|---|
 | `ceo` | All folders |
-| `sales` | `TODOS/`, `PEOPLE/`, `COMPANIES/`, `PIPELINES/kunden/`, `MEETING-NOTES/`, `HIGHLIGHTS/` |
-| `marketing` | `CONTENT/`, `TODOS/`, `MEETING-NOTES/`, `COMPANIES/`, `HIGHLIGHTS/` |
-| `product` | `PROJECTS/`, `TODOS/`, `ISSUES/`, `DECISIONS/` |
-| `operations` | `PLAYBOOKS/sops/`, `PLAYBOOKS/workflows/`, `TODOS/`, `SCORECARD/` |
+| `sales` | `03-TODOS/`, `PEOPLE/`, `COMPANIES/`, `PIPELINES/kunden/`, `02-MEETING-NOTES/`, `HIGHLIGHTS/` |
+| `marketing` | `CONTENT/`, `03-TODOS/`, `02-MEETING-NOTES/`, `COMPANIES/`, `HIGHLIGHTS/` |
+| `product` | `04-PROJECTS/`, `03-TODOS/`, `05-ISSUES/`, `DECISIONS/` |
+| `operations` | `PLAYBOOKS/sops/`, `PLAYBOOKS/workflows/`, `03-TODOS/`, `SCORECARD/` |
 | `finance-hr` | `PIPELINES/financing/`, `PIPELINES/talents/`, `DOCUMENTATION/team/`, `SCORECARD/` |
 
 ## Sibling Workspace Awareness

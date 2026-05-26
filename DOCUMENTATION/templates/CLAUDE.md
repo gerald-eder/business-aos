@@ -12,7 +12,7 @@ Wiederverwendbare Templates für neue Notes/Meetings/Decisions/Projects. Eine .m
 
 | File | Zweck |
 |---|---|
-| `task.md` | Frontmatter-Skelett für neue Task in `../../TODOS/open/` |
+| `task.md` | Frontmatter-Skelett für neue Task in `../../03-TODOS/open/` |
 | `project.md` | Project-Page-Setup mit Milestones-Sektion |
 | `meeting.md` | Meeting-Note mit Attendees + Agenda + Action-Items |
 | `decision.md` | Decision Record (Options + Choice + Why + Reversibility) |
@@ -53,7 +53,7 @@ created: {{DATE}}
 
 - **Mit Templater (Obsidian-Plugin):** Templates auto-fillen via Tab-Trigger
 - **Mit Claude Code:** „Lege Task an aus template" → Claude liest Template, fragt nach Variablen, schreibt File
-- **Manuell:** `cp DOCUMENTATION/templates/task.md TODOS/open/{slug}.md` + manuell ausfüllen
+- **Manuell:** `cp DOCUMENTATION/templates/task.md 03-TODOS/open/{slug}.md` + manuell ausfüllen
 
 ## Anti-Patterns
 

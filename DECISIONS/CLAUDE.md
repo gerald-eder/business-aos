@@ -20,7 +20,7 @@ business: umsatzai | edervest | ...                # optional
 project: ...                                       # optional
 owner: gerald
 stakeholders: [[10-PEOPLE/Naveed/Naveed]]          # optional, who else involved
-linked_meetings: [[MEETING-NOTES/2026-05-20-pricing-call]]   # optional
+linked_meetings: [[02-MEETING-NOTES/2026-05-20-pricing-call]]   # optional
 reversibility: reversible | irreversible
 tags: [pricing, strategy, hire]
 ---
@@ -72,4 +72,4 @@ Per `context/me.md`:
 
 - NIE Decision ohne `Why`-Section (verliert Wert nach 6 Monaten)
 - NIE Decision retroactiv ändern — neuen Record mit `status: revisited` anlegen, link zum Original
-- NIE Tasks als Decisions tracken (gehören in TODOS/)
+- NIE Tasks als Decisions tracken (gehören in 03-TODOS/)

@@ -68,7 +68,7 @@ Top 3-7 Milestones diesen Quarter. Siehe [[milestones/current/]] folder.
 
 ### 8. Issues List
 
-Top long-term issues siehe [[../ISSUES/]] folder.
+Top long-term issues siehe [[../05-ISSUES/]] folder.
 
 ## Review Cadence
 
@@ -83,5 +83,5 @@ Top long-term issues siehe [[../ISSUES/]] folder.
 - [[annual/]] Annual Goals
 - [[milestones/]] Quarterly Milestones (was 90-Day Goals heißt im EOS)
 - [[headlines/]] Wins & Lessons
-- [[../ISSUES/]] Issues List
+- [[../05-ISSUES/]] Issues List
 - [[../SCORECARDS/]] KPI Tracking

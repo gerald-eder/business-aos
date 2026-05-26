@@ -127,7 +127,7 @@ Was laeuft, was nicht, was braucht sie.
 - Konkrete To-Dos aus dem Gespraech.
 - Pro Aktion: Owner + Faelligkeit.
 
-**Schritt 9.** File schreiben. Diff zeigen. Aktionen via TODOS/open/{slug}.md anlegen (owner mandatory).
+**Schritt 9.** File schreiben. Diff zeigen. Aktionen via 03-TODOS/open/{slug}.md anlegen (owner mandatory).
 
 ### Modus B: 1on1 Schedule
 

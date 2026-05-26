@@ -13,7 +13,7 @@ Inspects critical workspace files for Cloud-Drive Stub-Status. Stubs = files tha
 
 ## Critical paths (must be local, not stub)
 
-- `KONTEXT.md`, `AGENTS.md`, `CLAUDE.md`, `_rules.md`
+- `_scope.md`, `AGENTS.md`, `CLAUDE.md`, `_rules.md`
 - `ueberblick.md`, `marke.md`, `wunschkunde-icp.md`, `strategie.md`, `tools.md`
 - `.claude/settings.json`
 - All files in `.claude/skills/`, `.claude/playbooks/`, `.claude/role-templates/`
@@ -35,7 +35,7 @@ Show user:
 
 ```
 ⚠️  N critical files are Cloud-Drive stubs (not fully downloaded):
-  - KONTEXT.md
+  - _scope.md
   - firma/marke.md
   
 Risk: heavy reads will trigger downloads (latency, potential offline failure).

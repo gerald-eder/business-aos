@@ -1,7 +1,7 @@
 ---
 type: folder-readme
 scope: knowledge-wiki-synthesis
-applies_to: NOTES/ — Business AOS
+applies_to: 01-NOTES/ — Business AOS
 ---
 
 ## What's here
@@ -21,7 +21,7 @@ sources:
   - "Book: 100M Leads, Hormozi"
   - "Podcast: ..., {{guest}}"
   - "https://..."
-related_project: "[[../../../PROJECTS/{slug}]]"     # optional
+related_project: "[[../../../04-PROJECTS/{slug}]]"     # optional
 related_business_area: marketing | sales | product | ops | finance | hr
 tags: [tag1, tag2]                                  # minimum 2 tags
 created: 2026-05-20
@@ -51,7 +51,7 @@ Beispiele:
 
 - **„Synthesis-Notes zu Pricing"** → grep tag `#pricing`
 - **„Aktive synthesis"** → `note_type: synthesis AND status: active`
-- **„Notes pro Project"** → `related_project: [[../../../PROJECTS/{slug}]]`
+- **„Notes pro Project"** → `related_project: [[../../../04-PROJECTS/{slug}]]`
 
 ## Sibling-Folders im Wiki
 
@@ -65,8 +65,8 @@ Beispiele:
 
 ## Anti-Patterns
 
-- KEINE Tasks hier. → `../../../TODOS/`
+- KEINE Tasks hier. → `../../../03-TODOS/`
 - KEINE Decisions hier. → `../../../DECISIONS/`
-- KEINE Meeting-Notes hier. → `../../../MEETING-NOTES/`
+- KEINE Meeting-Notes hier. → `../../../02-MEETING-NOTES/`
 - KEINE Synthesis ohne `sources:` Frontmatter. Wir wollen wissen woher die Insights kommen.
 - Stale Notes älter 90 Tage ohne update → archivieren oder löschen

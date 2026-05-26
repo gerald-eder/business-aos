@@ -41,7 +41,7 @@ key_results:
   - "KR1: messbares Outcome 1"
   - "KR2: messbares Outcome 2"
 linked_projects:
-  - "[[../PROJECTS/{slug}]]"
+  - "[[../04-PROJECTS/{slug}]]"
 target_date: 2026-06-30
 progress_percent: 60
 last_review: 2026-05-20
@@ -69,7 +69,7 @@ created: 2026-04-01
 
 ## Linked
 - Parent: [[../DOCUMENTATION/annual-goals/...]]
-- Projects: [[../PROJECTS/...]]
+- Projects: [[../04-PROJECTS/...]]
 ```
 
 ## Rock-Limit

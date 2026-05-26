@@ -25,8 +25,8 @@ User sagt: "Jahresplanung", "Jahres-Offsite", "naechstes Jahr planen", "Year-in-
 | `90-DAY-GOALS/current/` + `archive/` | Ziele fuer Year-in-Review-Scoring |
 | `SCORECARD/_weekly/` | Wochen-Daten (Trend-Analyse) |
 | `SCORECARD/metrics.md` | Metric-Definitionen |
-| `ISSUES/open/` | Long-Term Themen-Liste |
-| `ISSUES/resolved/` | Geloeste Themen (Count fuer Year-Summary) |
+| `05-ISSUES/open/` | Long-Term Themen-Liste |
+| `05-ISSUES/resolved/` | Geloeste Themen (Count fuer Year-Summary) |
 | `DOCUMENTATION/aufstellung.md` | Aufstellung (Org-Checkup) |
 | `PEOPLE/` | People-Analyzer-Daten |
 
@@ -85,8 +85,8 @@ attendees: [gerald, anna, lukas, sarah]
 - Trends ueber 4 Quartale.
 
 **Themen-Stats:**
-- Resolved: count in `ISSUES/resolved/` mit Datum im outgoing Jahr.
-- Outstanding: count in `ISSUES/open/`.
+- Resolved: count in `05-ISSUES/resolved/` mit Datum im outgoing Jahr.
+- Outstanding: count in `05-ISSUES/open/`.
 
 **Wins celebraten:** Top 5-10 Wins des Jahres explicit naming. In `HIGHLIGHTS/{YYYY}-jahres-wins.md` festhalten.
 
@@ -105,9 +105,9 @@ Write zurueck nach `DOCUMENTATION/vision-traction.md`.
 
 ### Sektion 3: Themen-Sweep (1-2 Stunden)
 
-Pro Thema in `ISSUES/open/` mit `priority >= 3`:
+Pro Thema in `05-ISSUES/open/` mit `priority >= 3`:
 - Loest sich das von alleine im naechsten Jahr? Ja: lassen.
-- Braucht Aktion? inline-action: ISSUES/open/ IDS-walk + Resolved moven.
+- Braucht Aktion? inline-action: 05-ISSUES/open/ IDS-walk + Resolved moven.
 
 Long-Term-Themen die seit > 90 Tagen offen sind: explicit angehen oder verwerfen.
 

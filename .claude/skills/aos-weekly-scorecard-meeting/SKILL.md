@@ -23,7 +23,7 @@ User sagt: "Wochenmeeting starten", "Weekly Tactical", "weekly", "Wochen-Stand-u
 | `TEAM-MEETINGS/weekly-scorecard-meeting/YYYY-MM-DD.md` | Meeting-Notes |
 | `SCORECARD/_weekly/` | Aktuelles Scoreboard |
 | `90-DAY-GOALS/current/` | Aktuelle Ziele |
-| `ISSUES/open/` | Offene Themen |
+| `05-ISSUES/open/` | Offene Themen |
 | `TEAM-MEETINGS/weekly-scorecard-meeting/` | Vorherige Meetings (fuer Aufgaben-Review) |
 | `DOCUMENTATION/aufstellung.md` | Aufstellung (Owner-Validation fuer Aufgaben) |
 
@@ -114,7 +114,7 @@ Das ist der Kern.
 **7a Themen-Liste bauen:**
 - Off-Track Scoreboard (aus Schritt 3)
 - Off-Track Ziele (aus Schritt 4)
-- Offene Themen aus `ISSUES/open/`
+- Offene Themen aus `05-ISSUES/open/`
 - Neue Themen von Teilnehmern
 
 Fragen: "Welche anderen Themen sollen heute drauf?"
@@ -128,7 +128,7 @@ Top 3 wichtigste Themen waehlen. Die werden geloest. Rest bleibt fuer naechste W
 2. **Discuss** Jeder bringt seine Perspektive. Kein Loesungs-Sprung. Fokussiert.
 3. **Solve** Was ist die Aktion? Mindestens eine Aufgabe mit Owner und Faelligkeit. Cross-Check `DOCUMENTATION/aufstellung.md` ob Owner zum Seat passt.
 
-Aufnehmen in Themen-Loesung-Sektion. Bei neuen Themen die persistent sind: inline-action: ISSUES/open/{slug}.md anlegen mit owner+source frontmatter.
+Aufnehmen in Themen-Loesung-Sektion. Bei neuen Themen die persistent sind: inline-action: 05-ISSUES/open/{slug}.md anlegen mit owner+source frontmatter.
 
 ### Schritt 8: Schluss (5 min)
 
@@ -216,7 +216,7 @@ Waehrend Meeting: Sektion-Header mit Time-Box anzeigen.
 - **Top 3 nur.** Themen-Loesung loest Top 3. Rest naechste Woche.
 - **Echte Daten pullen.** Scoreboard + Ziel-Review aus Files, nicht User-Recital.
 - **Vorheriges Meeting referenzieren.** Aufgaben-Review aus letztem File, nicht Memory.
-- **Skills nicht auto-invoken.** Wenn Themen-Loesungs-Arbeit ein Tracking-Worth-Issue erzeugt: persistent Issues werden ISSUES/open/{slug}.md, User entscheidet.
+- **Skills nicht auto-invoken.** Wenn Themen-Loesungs-Arbeit ein Tracking-Worth-Issue erzeugt: persistent Issues werden 05-ISSUES/open/{slug}.md, User entscheidet.
 - **Ein Meeting pro Tag.** Wenn File fuer Datum existiert: bestaetigen vor Overwrite.
 - **Save am Ende.** Komplettes File einmal, nicht inkrementell.
 - **Niemals em-dashes.**

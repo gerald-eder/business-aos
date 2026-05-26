@@ -24,7 +24,7 @@ business:     # leer wenn personal
 area:         # leer wenn business
 tags: []
 topics: []          # multitext, Konzept-Refs
-projects: []        # multitext, Wikilinks zu PROJECTS/ oder Notion-URLs
+projects: []        # multitext, Wikilinks zu 04-PROJECTS/ oder Notion-URLs
 processed: false    # nur bei Inbox-Items + Web-Clippings
 note-to-ai: ""      # Freitext fuer KI-Triage
 ```
@@ -94,14 +94,14 @@ Default DE. Denglish OK. Never force translation. Match the user's language.
 
 ## 4. Folder-as-Status
 
-For `TODOS/` and `ISSUES/`, status equals folder location:
+For `03-TODOS/` and `05-ISSUES/`, status equals folder location:
 
-- `TODOS/open/`, `TODOS/in-progress/`, `TODOS/done/`, `TODOS/cancelled/`
-- `ISSUES/open/`, `ISSUES/in-progress/`, `ISSUES/resolved/`, `ISSUES/wontfix/`
+- `03-TODOS/open/`, `03-TODOS/in-progress/`, `03-TODOS/done/`, `03-TODOS/cancelled/`
+- `05-ISSUES/open/`, `05-ISSUES/in-progress/`, `05-ISSUES/resolved/`, `05-ISSUES/wontfix/`
 
 Move files between folders to change status; don't edit `status:` frontmatter for these.
 
-For `PROJECTS/`, `90-DAY-GOALS/`, `DECISIONS/`, etc.: `status:` lives in frontmatter.
+For `04-PROJECTS/`, `90-DAY-GOALS/`, `DECISIONS/`, etc.: `status:` lives in frontmatter.
 
 `owner:` frontmatter wikilink to `PEOPLE/{slug}` mandatory for actionable items.
 
@@ -109,8 +109,8 @@ For `PROJECTS/`, `90-DAY-GOALS/`, `DECISIONS/`, etc.: `status:` lives in frontma
 
 | Phrase | Action |
 |---|---|
-| "what's open?" | Walk `TODOS/open/` + `TODOS/in-progress/` + `ISSUES/open/` |
-| "what did I miss?" | Scan `MEETING-NOTES/` last 7d + `INBOX/` |
+| "what's open?" | Walk `03-TODOS/open/` + `03-TODOS/in-progress/` + `05-ISSUES/open/` |
+| "what did I miss?" | Scan `02-MEETING-NOTES/` last 7d + `00-INBOX/` |
 | "let's realign" | Re-read `DOCUMENTATION/ueberblick.md` + `strategie.md` + `vision-traction.md` |
 | "let's start fresh" | Discard current thread context |
 | "weekly review" | Walk `SCORECARD/_weekly/` + `HIGHLIGHTS/` (current week) + `90-DAY-GOALS/current/` |
@@ -172,9 +172,9 @@ Goal-Hierarchy ist EOS-Style:
 DOCUMENTATION/vision-traction.md (V/TO: 10y + 3y picture)
   └─ DOCUMENTATION/annual-goals/{slug}.md (Annual Company Goals)
       └─ 90-DAY-GOALS/current/{slug}.md (Quarterly 90-Day Goals)
-          └─ PROJECTS/{slug}/ (Initiatives)
-              └─ TODOS/open/{slug}.md (Execution)
-                  └─ TODOS/{week}.md (Weekly Top-Focus, Wikilinks)
+          └─ 04-PROJECTS/{slug}/ (Initiatives)
+              └─ 03-TODOS/open/{slug}.md (Execution)
+                  └─ 03-TODOS/{week}.md (Weekly Top-Focus, Wikilinks)
                       └─ DAILY-LOG/{date}.md (Daily Activity)
 ```
 
@@ -186,8 +186,17 @@ Diese Folder-Struktur ist 1:1 kompatibel mit Notion Company OS Templates (scalab
 
 ## 16. Numbering-Convention
 
-- `00-05` Prefix: Daily Operations Folder (Inbox, Notes, Meetings, Tasks, Projects, Issues). Numerierung signalisiert Workflow-Reihenfolge.
-- Alle anderen Top-Level Folder: UPPERCASE ohne Prefix.
-- System-Folder (`docs/`, `.claude/`, `.github/`): lowercase.
+Daily Operations Folder haben `NN-` Prefix, signalisiert Workflow-Reihenfolge von Capture bis Resolution:
 
-Diese Konvention ist nicht-verhandelbar. Wer Folders umbenennt: erst CHANGELOG-Entry, dann global ref-update via sed-batch.
+- `00-INBOX/` Transient Capture
+- `01-NOTES/` Synthesis, Thinking
+- `02-MEETING-NOTES/` Meetings (alle Typen)
+- `03-TODOS/` Tasks (folder-as-status)
+- `04-PROJECTS/` Initiatives mit Endpunkt
+- `05-ISSUES/` Problems (folder-as-status)
+
+Alle anderen Top-Level Folder: UPPERCASE ohne Prefix (90-DAY-GOALS, HIGHLIGHTS, TEAM-MEETINGS, SCORECARD, DECISIONS, DAILY-LOG, DOCUMENTATION, INTELLIGENCE, VALUE-ENGINE, PLAYBOOKS, PEOPLE, COMPANIES, PIPELINES, CONTENT).
+
+System-Folder (`docs/`, `.claude/`, `.github/`): lowercase. Manifest-Files (`_rules.md`, `_scope.md`, `_system/`): underscore-prefix.
+
+Diese Konvention ist nicht-verhandelbar. Wer Folders umbenennt: erst CHANGELOG-Entry, dann global ref-update via sed/perl-batch.

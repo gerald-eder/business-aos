@@ -27,8 +27,8 @@ User sagt: "Quartalsplanung", "Quartals-Pulse", "naechstes Quartal planen", "Q-P
 | `SCORECARD/_weekly/` | 13-Wochen-Trend |
 | `SCORECARD/metrics.md` | Metric-Definitionen |
 | `DOCUMENTATION/vision-traction.md` | 1-Jahres-Plan fuer Alignment |
-| `ISSUES/open/` | Long-Term Themen |
-| `ISSUES/resolved/` | Geloeste Themen (Count) |
+| `05-ISSUES/open/` | Long-Term Themen |
+| `05-ISSUES/resolved/` | Geloeste Themen (Count) |
 | `DOCUMENTATION/aufstellung.md` | Owner-Validation |
 
 ## 6-Sektionen-Agenda (Halbtag)
@@ -116,7 +116,7 @@ Kein vollstaendiger Vision-Refresh hier. Wenn die Vision substantiell aenderungs
 
 ### Sektion 4: Themen-Sweep (60 min)
 
-inline-action: ISSUES/open/ listing + IDS-walk fuer Top-Themen.
+inline-action: 05-ISSUES/open/ listing + IDS-walk fuer Top-Themen.
 
 Themen-Liste fuer Quartalsplanung:
 - Off-Track Outgoing-Ziele (warum versemmelt?)
@@ -124,7 +124,7 @@ Themen-Liste fuer Quartalsplanung:
 - Open Themen mit `priority <= 2`
 - Themen die seit 60+ Tagen offen sind
 
-Top 3-5 Themen heute loesen. Rest auf `ISSUES/open/` lassen oder verwerfen.
+Top 3-5 Themen heute loesen. Rest auf `05-ISSUES/open/` lassen oder verwerfen.
 
 ### Sektion 5: Neue Ziele setzen (45 min)
 
@@ -146,7 +146,7 @@ Kern-Entscheidungen: was haben wir heute beschlossen?
 
 Kaskaden-Botschaften: an wen kommunizieren?
 
-Aktionen: konkrete TODOs fuer naechste 2-4 Wochen via TODOS/open/{slug}.md (owner mandatory).
+Aktionen: konkrete TODOs fuer naechste 2-4 Wochen via 03-TODOS/open/{slug}.md (owner mandatory).
 
 Naechste Sitzung: Q+1-Wochenmeeting startet wann, Quartalsplanung naechstes Quartal wann.
 
