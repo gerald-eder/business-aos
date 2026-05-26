@@ -1,140 +1,22 @@
 <!--
-Business AOS v4.1.0 — © 2026 Gerald Eder
+Business AOS v4.1.0 — © 2026 Gerald Eder · skalierer.com
 Licensed under MIT License — see LICENSE
 -->
 
-# Business AOS
+# Business AOS — Company Brain
 
-**Agent Operating System für ein Business.** Hartes EOS-Vokabular weg, AOS-Konvention rein. 23-Folder Markdown-Struktur plus 19 ausführbare Claude-Code-Skills die EOS-Workflows als Trigger-Phrasen verfügbar machen. Plus Universal-Frontmatter-Convention mit 9 Core-Properties + Obsidian-Web-Clipper-Templates. Klone das Repo, öffne in deinem AI-Tool, und deine KI kennt ab Sekunde 1: deine Firma, deine Goals, deine Kunden, deine Pipelines, deine Workflows.
+Der gemeinsame AI-Layer für deine Firma. Markdown-Folder-Struktur mit Strategie, Goals, Scorecard, Issues, Meetings, Kunden, Playbooks.
 
----
-
-## Was Business AOS ist
-
-Ein Folder pro Business. 23 Top-Level-Folder + 19 AOS-Skills mit klarer Konvention:
-- **00-05 nummeriert** = tägliche Operations (Inbox, Notes, Meetings, Tasks, Projects, Issues)
-- **UPPERCASE** ohne Prefix = Strategy, Knowledge, CRM, Content
-- **lowercase** = System (docs/, .claude/)
-
-Markdown-Files die jede KI nativ liest. AOS-Workflows als `.claude/skills/aos-*/` Trigger-Skills.
-
----
-
-## 23-Folder-Schema
-
-### Numerierte Daily Operations (6)
-
-| Folder | Inhalt |
-|---|---|
-| `INBOX/` | Transient Capture (Openclaw, Voice, Email) |
-| `NOTES/` | Synthesis, Thinking, Research |
-| `MEETING-NOTES/` | Alle Meetings (Customer, Internal, 1-on-1, Calls) |
-| `TODOS/` | Execution (folder-as-status) |
-| `PROJECTS/` | Initiatives mit Endpunkt |
-| `ISSUES/` | Problems (folder-as-status) |
-
-### Strategy + Cadence (9)
-
-| Folder | Inhalt |
-|---|---|
-| `TODOS/` | Wöchentliche Top-Focus (curated subset of TODOS) |
-| `90-DAY-GOALS/` | Quartals-Ziele (current/, archive/YYYY-QN/) |
-| `HIGHLIGHTS/` | Wins, Lessons, Headlines |
-| `TEAM-MEETINGS/` | Strategy-Cadences (weekly-scorecard-meeting, 1on1s, quarterly-sprint-plan, annual-review, kickoff) |
-| `SCORECARD/` | KPI Tracking + `_weekly/YYYY-WNN.md` |
-| `DECISIONS/` | Decision Records (mit "Why") |
-| `DAILY-LOG/` | Append-Only Daily Activity Log |
-
-### Knowledge + Reference (4)
-
-| Folder | Inhalt |
-|---|---|
-| `DOCUMENTATION/` | Identity (ueberblick, marke, strategie, icp, tools, richtlinien), vision-traction, annual-goals/, team/, glossary/, history/, templates/ |
-| `INTELLIGENCE/` | Competitors + Market Research |
-| `VALUE-ENGINE/` | Wert-schaffende Mechaniken |
-| `PLAYBOOKS/` | Skills + SOPs + Workflows |
-
-### CRM (3)
-
-| Folder | Inhalt |
-|---|---|
-| `PEOPLE/` | Single source ALLE Personen (frontmatter `person_type`) |
-| `COMPANIES/` | ALLE Unternehmen |
-| `PIPELINES/` | Funnels: kunden, talents, financing, mergers-and-acquisitions |
-
-### Content (1)
-
-| Folder | Inhalt |
-|---|---|
-| `CONTENT/` | Per-Channel: newsletter, podcast, youtube, instagram, linkedin, internal-comms, swipes, _media |
-
-### System (2)
-
-| Folder | Inhalt |
-|---|---|
-| `.claude/` | Claude Code config + hooks + skills |
-| `docs/` | GitHub-Repo docs (specs, plans) |
-
----
-
-## Was du bekommst
-
-| Element | Beschreibung |
-|---|---|
-| **23-Folder-Schema** | Operations + Strategy + Cadence + Knowledge + CRM + Content. Klare Naming-Convention. |
-| **19 AOS-Skills** | Ausfuehrbare Claude-Code-Skills für Vision, 90-Day-Ziele, Scoreboard, Wochenmeeting, Issue-Loesen, People-Review, 1on1, Quartalsplanung, Jahresplanung, Org-Checkup, Aufgaben-Audit, Klarheitspause, Kickoff, Aufstellung, Aufgaben, Prozesse, Markt-Kalender, Statusbild, Trends-Report. Hart neutralisiert (kein EOS-Vokabular). |
-| **Universal Frontmatter Convention** | 9 Core-Properties (note-type, status, business, area, tags, topics, projects, processed, note-to-ai) für alle Notes. Controlled vocabulary fuer `note-type`. Doku in `_system/_templates/frontmatter.md`, Obsidian-Mapping in `.obsidian/types.json`. |
-| **Web-Clipper-Templates** | 3 Templates (Standard / Swipe / Product) in `_system/_templates/web-clipper/`. Auto-Routing via `business` + `area` Frontmatter, AI-Triage via `note-to-ai` Property. |
-| **Ziel-Cascade** | Vision → 1-Jahres-Plan → 90-Day-Ziele → Projekte → Aufgaben → Wochenliste → Daily-Log |
-| **ONE-People-DB** | `PEOPLE/` SSoT. Employees, Contacts, Talents, Leads via `person_type:` Frontmatter. Plus `_reviews/` + `_audits/` Sub-Container. |
-| **4 Pipelines** | Kunden, Talents, Financing, Mergers & Acquisitions |
-| **TEAM-MEETINGS** | Strategy-Cadences mit Sub-Foldern (weekly-scorecard-meeting, 1on1s, quarterly-sprint-plan, annual-review, kickoff) |
-| **Sub-Folder CLAUDE.md** | Jeder Top-Level + wichtige Mid-Level Folder hat eigenes Routing-Manifest |
-| **Hormozi-Integration** | Core 4, Value Equation, Grand Slam Offer als Skills in `PLAYBOOKS/skills/` (komplementaer zu AOS-Skills) |
-| **Notion-Mapping** | `docs/notion-mapping.md` dokumentiert Folder ↔ Notion-DB-Mapping (scalable.co + EOS-Minimal) |
-| **Tool-agnostisch** | `AGENTS.md` lesen Claude, Codex, Cursor, Gemini nativ |
-
----
+`aos-*` Skills für EOS-/Scaling-Workflows: Daily Huddle, Weekly Scorecard Meeting, Monthly Business Review, Quarterly Sprint Plan, Annual Review, 1-on-1s, Vision.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/gerald-eder/business-aos.git "Business AOS"
-cd "Business AOS"
-# Open in your AI tool (Claude Code, Cursor, etc.)
-# Run the bootstrap playbook to customize for your company
+git clone https://github.com/gerald-eder/business-aos.git "Company Brain"
 ```
 
-Details in [`INSTALL.md`](INSTALL.md).
+Folder in deinem AI-Tool öffnen und das `bootstrap` Playbook starten.
 
----
+## Lizenz
 
-## Frameworks-Integration
-
-| Framework | Integration |
-|---|---|
-| **EOS (Entrepreneurial Operating System)** | `DOCUMENTATION/vision-traction.md` (V/TO), `90-DAY-GOALS/` (90-Day Goals), `SCORECARD/`, `ISSUES/`, `DOCUMENTATION/team/aufstellung.md` (Accountability Chart), `TEAM-MEETINGS/weekly-l10/`, `HIGHLIGHTS/` (Headlines) |
-| **scalable.co Company OS** | 1:1 Folder-Mapping siehe [`docs/notion-mapping.md`](docs/notion-mapping.md) |
-| **Hormozi Core 4** | `PLAYBOOKS/skills/hormozi-core-4.md` (Framework) + per-Channel SOPs in `PLAYBOOKS/sops/` |
-| **Hormozi Value Equation, Grand Slam Offer** | `PLAYBOOKS/skills/hormozi-*.md` |
-| **Karpathy 3-Ops (Ingest/Query/Lint)** | `_rules.md` §6 |
-
----
-
-## Optional: Personal AI Companion
-
-Wer als Solopreneur einen privaten Layer für sich selbst will (Profil, Aufgaben, Tagebuch, Notizen), kann zusätzlich [Personal AI](https://github.com/gerald-eder/personal-ai) als Sibling klonen:
-
-```
-~/ai-os/
-  Business AOS/      # this repo
-  Personal AI/       # github.com/gerald-eder/personal-ai
-```
-
-Beide Repos erkennen den jeweiligen Sibling automatisch. Beide funktionieren auch alleine.
-
----
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).
+MIT. Maintained by [skalierer.com](https://skalierer.com).
